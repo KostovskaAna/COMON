@@ -30,18 +30,27 @@ info:
 
     ## What data is available?
 
-    The COMON KB covers **3 benchmark problems** (COBI1, CRE31, MW1) and **16 algorithm
-    implementations** across platforms including PlatEMO, pymoo, jMetal, jMetalPy, CMA,
-    pyMOODE, and custom author implementations. For each experiment you can retrieve
-    problem structure, algorithm metadata, and per-run performance indicator values
+    The COMON KB covers **3 benchmark problems** (COBI2-2, CRE31, MW1), **15 algorithms**
+    with **16 algorithm implementations** across platforms including PlatEMO, pymoo, jMetal,
+    jMetalPy, pycma, pymoode, SciPy, and custom author implementations, and **47 experiments**.
+    For each experiment you can retrieve problem structure, algorithm metadata, experiment
+    settings such as the population size, and per-run performance indicator values
     (HV, IGD+, CV, ICMOP).
 
     ## Dataset structure
 
     The data is split across three datasets hosted on separate SPARQL endpoints.
-    All metadata (problems, algorithms, experiments) as well as experiment data from 14 algorithms lives in the main **COMON** dataset.
-    Experiment data for GDE3 and DMulti-MADS is stored in separate datasets, **COMON-GDE3** and **COMON-DMulti-MADS**, respectively.
+    All metadata (problems, algorithms, experiments) as well as the experiment data of 41 experiments lives in the main **COMON** dataset.
+    Experiment data for DMulti-MADS-PB and MO-CMA-ES is stored in separate datasets, **COMON_DMulti-MADS-PB** and **COMON_MO-CMA-ES**, respectively.
     The `/comon_experiment_data` endpoint queries all three datasets automatically and merges the results.
+
+    ## Experiment data with and without iterations
+
+    Not every algorithm has a notion of iteration (generation). For generation-based algorithms,
+    each run (algorithm execution) consists of iterations, and each iteration contains solution
+    set evaluations. For evaluation-based algorithms (e.g. DMulti-MADS-PB, ILS, random search),
+    the solution set evaluations belong directly to the run. `/comon_experiment_data` returns
+    both kinds; for the latter, `iterationId` is empty.
 
     ## Where to start
 
@@ -50,7 +59,7 @@ info:
     - [`/comon_algorithms`](#tag/Algorithms/operation/get_/comon_algorithms) — see all available algorithms
     - [`/comon_experiments`](#tag/Experiments/operation/get_/comon_experiments) — see all available experiments
 
-    Then use the labels returned (e.g. `cobi1_problem`, `Bico algorithm`) as input parameters
+    Then use the labels returned (e.g. `COBI2-2_problem`, `BiCo algorithm`) as input parameters
     for the other endpoints.
   version: "1.0"
 
@@ -111,7 +120,7 @@ paths:
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_problem_details?problem=mw1_problem
+        GET http://semanticannotations.ijs.si:8080/comon_problem_details?problem=MW1_problem
         ```
       parameters:
         - $ref: "#/components/parameters/problemParam"
@@ -143,7 +152,7 @@ paths:
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_problem_objectives?problem=mw1_problem
+        GET http://semanticannotations.ijs.si:8080/comon_problem_objectives?problem=MW1_problem
         ```
       parameters:
         - $ref: "#/components/parameters/problemParam"
@@ -171,12 +180,12 @@ paths:
       tags: [Problems]
       summary: Get constraints for a specific problem
       description: |
-        Returns each constraint of the problem with its label, normalization bounds,
-        weight, form (equality / inequality), and strictness (hard / soft).
+        Returns each constraint of the problem with its label, normalization bound,
+        weight, and form (equality / inequality).
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_problem_constraints?problem=cre31_problem
+        GET http://semanticannotations.ijs.si:8080/comon_problem_constraints?problem=CRE31_problem
         ```
       parameters:
         - $ref: "#/components/parameters/problemParam"
@@ -204,12 +213,13 @@ paths:
       tags: [Problems]
       summary: List performance indicators for a specific problem
       description: |
-        Returns all performance indicators defined for the problem (e.g. HV, IGD+),
-        grouped with their input descriptions.
+        Returns all performance indicators defined for the problem (HV, IGD+, CV, ICMOP),
+        one row per indicator, with its short label (e.g. HV), long label
+        (e.g. Hypervolume), and its inputs (reference point, reference set, tau constant).
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_problem_indicators?problem=cre31_problem
+        GET http://semanticannotations.ijs.si:8080/comon_problem_indicators?problem=CRE31_problem
         ```
       parameters:
         - $ref: "#/components/parameters/problemParam"
@@ -269,7 +279,7 @@ paths:
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_algorithm_details?algorithm=Bico algorithm
+        GET http://semanticannotations.ijs.si:8080/comon_algorithm_details?algorithm=BiCo algorithm
         ```
       parameters:
         - name: algorithm
@@ -278,7 +288,7 @@ paths:
           description: Label of the algorithm
           schema:
             type: string
-          example: "Bico algorithm"
+          example: "BiCo algorithm"
       responses:
         "200":
           description: Algorithm details
@@ -303,7 +313,8 @@ paths:
       tags: [Experiments]
       summary: List all CMO experiments
       description: |
-        Returns all experiment instances in the COMON KB with their labels.
+        Returns all experiment instances in the COMON KB with their labels and, for
+        population-based algorithms, the population size used in the experiment.
 
         **Example request:**
         ```
@@ -334,7 +345,7 @@ paths:
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_experiment_provenance?experiment=bico_cobi1_final_platemo_experiment
+        GET http://semanticannotations.ijs.si:8080/comon_experiment_provenance?experiment=BiCO_COBI2-2_gen-pop_PlatEMO_experiment
         ```
       parameters:
         - name: experiment
@@ -343,7 +354,7 @@ paths:
           description: Label of the experiment
           schema:
             type: string
-          example: "bico_cobi1_final_platemo_experiment"
+          example: "BiCO_COBI2-2_gen-pop_PlatEMO_experiment"
       responses:
         "200":
           description: Provenance information
@@ -368,16 +379,28 @@ paths:
       tags: [Experiments]
       summary: Query experiment execution data
       description: |
-        Returns per-run, per-iteration, per-evaluation performance indicator values.
-        All parameters are optional filters. Results are automatically merged from
-        all three COMON datasets (COMON, COMON_gde3, COMON_dmulti-mads).
+        Returns per-run, per-iteration, per-evaluation performance indicator values
+        (at most 100 rows per dataset). All parameters are optional filters. Results are
+        automatically merged from all three COMON datasets (COMON, COMON_DMulti-MADS-PB,
+        COMON_MO-CMA-ES).
+
+        Experiment data comes in two shapes:
+        - **with iterations** (generation-based algorithms): run → iteration → solution set evaluation
+        - **without iterations** (evaluation-based algorithms such as DMulti-MADS-PB, ILS, random search):
+          run → solution set evaluation
+
+        Both are returned. Rows without an iteration have an empty `iterationId`. When the
+        `iterationId` filter is used, only data with iterations can match.
 
         The `indicatorValue` filter uses a comparison operator followed by a number.
         Supported operators: `>=`, `<=`, `>`, `<`, `=`.
 
-        **Example request:**
+        Filtering by `runId` keeps responses fast; requests without any filter can take a long time.
+
+        **Example requests:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_experiment_data?runID=1&iterationId=1&evalId=1&indicatorType=HV&indicatorValue=>0
+        GET http://semanticannotations.ijs.si:8080/comon_experiment_data?runId=1&iterationId=1&indicatorType=HV&indicatorValue=>0
+        GET http://semanticannotations.ijs.si:8080/comon_experiment_data?runId=1&evalId=5
         ```
       parameters:
         - name: runId
@@ -390,14 +413,16 @@ paths:
         - name: iterationId
           in: query
           required: false
-          description: Filter by iteration identifier
+          description: >
+            Filter by iteration (generation) number. Only applies to experiments whose
+            algorithm has iterations; data without iterations is excluded when this filter is set.
           schema:
             type: integer
           example: 1
         - name: evalId
           in: query
           required: false
-          description: Filter by evaluation identifier
+          description: Filter by evaluation number (number of solution evaluations used so far in the run)
           schema:
             type: integer
           example: 1
@@ -420,7 +445,7 @@ paths:
           example: ">0"
       responses:
         "200":
-          description: Experiment execution data merged from all three datasets, COMON, COMON-GDE3, and COMON-DMulti-MADS, filtered by the provided parameters
+          description: Experiment execution data merged from all three datasets, COMON, COMON_DMulti-MADS-PB, and COMON_MO-CMA-ES, filtered by the provided parameters
           content:
             application/json:
               schema:
@@ -449,8 +474,8 @@ components:
       description: Label of the problem
       schema:
         type: string
-        enum: [cobi1_problem, cre31_problem, mw1_problem]
-      example: mw1_problem
+        enum: [COBI2-2_problem, CRE31_problem, MW1_problem]
+      example: MW1_problem
 
   schemas:
 
@@ -460,7 +485,7 @@ components:
         All values are returned as strings because the data originates from RDF literals.
         Numeric fields (e.g. numObjectives) will contain numeric strings such as "2".
       properties:
-        identifier:           { type: string, description: "Unique identifier of the problem, e.g. COBI1" }
+        identifier:           { type: string, description: "Unique identifier of the problem, e.g. COBI2-2" }
         numObjectives:        { type: string, description: "Number of objective functions, e.g. \"2\"" }
         numConstraints:       { type: string, description: "Number of constraints, e.g. \"2\"" }
         dimensionality:       { type: string, description: "Number of decision variables, e.g. \"30\"" }
@@ -490,20 +515,20 @@ components:
         normalization_max: { type: string, description: "Maximum value used for normalization (numeric string)" }
         weight:            { type: string, description: "Weight of the constraint (numeric string)" }
         form:              { type: string, description: "equality or inequality" }
-        strictness:        { type: string, description: "hard or soft" }
 
     PerformanceIndicator:
       type: object
       properties:
-        indicator:     { type: string, description: "Full IRI of the indicator individual" }
-        indicatorType: { type: string, description: "Type of indicator, e.g. Hypervolume indicator, IGD+ indicator" }
-        description:   { type: string, description: "Pipe-separated pairs of input type and value, e.g. reference point: 1.1 | reference set: ..." }
+        indicator:   { type: string, description: "Full IRI of the indicator individual" }
+        shortLabel:  { type: string, description: "Short label of the indicator type, e.g. HV, IGD+, CV, ICMOP" }
+        longLabel:   { type: string, description: "Long label of the indicator type, e.g. Hypervolume, Total constraint violation; same as shortLabel when the indicator type has only one label" }
+        description: { type: string, description: "Pipe-separated pairs of input type and value, e.g. Tau constant: 1 | Reference point: [17.6,-0.26]" }
 
     Algorithm:
       type: object
       properties:
         algorithm:       { type: string, description: "Full IRI of the algorithm individual" }
-        label:           { type: string, description: "Human-readable label, e.g. Bico algorithm" }
+        label:           { type: string, description: "Human-readable label, e.g. BiCo algorithm" }
         algorithm_class: { type: string, description: "Specific subclass of CMO algorithm, e.g. decomposition-based algorithm" }
 
     AlgorithmDetails:
@@ -519,8 +544,9 @@ components:
     Experiment:
       type: object
       properties:
-        experiment: { type: string, description: "Full IRI of the experiment individual" }
-        label:      { type: string, description: "Human-readable label, e.g. bico_cobi1_final_platemo_experiment" }
+        experiment:     { type: string, description: "Full IRI of the experiment individual" }
+        label:          { type: string, description: "Human-readable label, e.g. BiCO_COBI2-2_gen-pop_PlatEMO_experiment" }
+        populationSize: { type: string, nullable: true, description: "Population size used in the experiment (numeric string, e.g. \"100\"); null for algorithms that are not population-based" }
 
     Provenance:
       type: object
@@ -540,8 +566,8 @@ components:
       properties:
         experimentExecution: { type: string, description: "IRI of the experiment execution" }
         runId:               { type: string, description: "Run index, e.g. \"1\"" }
-        iterationId:         { type: string, description: "Iteration index within the run, e.g. \"1\"" }
-        evalId:              { type: string, description: "Evaluation index within the iteration, e.g. \"1\"" }
+        iterationId:         { type: string, nullable: true, description: "Iteration (generation) number within the run, e.g. \"1\"; null for experiments whose algorithm has no iterations" }
+        evalId:              { type: string, description: "Evaluation number within the run (solution evaluations used so far), e.g. \"100\"" }
         indicator:           { type: string, description: "Indicator type label, e.g. HV, IGDPlus" }
         indicatorValue:      { type: string, description: "Numeric value of the performance indicator, e.g. \"0.734\"" }
 

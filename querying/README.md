@@ -4,9 +4,9 @@ The COMON KB consists of **3 separate datasets**, each hosted on its own SPARQL 
 
 | Dataset | SPARQL Endpoint | Contents |
 |---------|----------------|----------|
-| COMON | `http://semanticannotations.ijs.si:3030/COMON/sparql` | All metadata and experiment data for 14 algorithms across 3 problem instances |
-| COMON_gde3 | `http://semanticannotations.ijs.si:3030/COMON_gde3/sparql` | Experiment data for GDE3 on 3 problem instances (3 experiments) |
-| COMON_dmulti-mads | `http://semanticannotations.ijs.si:3030/COMON_dmulti-mads/sparql` | Experiment data for DMulti-MADS on 3 problem instances (3 experiments) |
+| COMON | `http://semanticannotations.ijs.si:3030/COMON/sparql` | All metadata (3 problems, 15 algorithms, 47 experiments) and the experiment data of 41 experiments (13 algorithms, 14 implementations) across 3 problem instances |
+| COMON_DMulti-MADS-PB | `http://semanticannotations.ijs.si:3030/COMON_DMulti-MADS-PB/sparql` | Experiment data for DMulti-MADS-PB on 3 problem instances (3 experiments) |
+| COMON_MO-CMA-ES | `http://semanticannotations.ijs.si:3030/COMON_MO-CMA-ES/sparql` | Experiment data for MO-CMA-ES on 3 problem instances (3 experiments) |
 
 > When querying experiment data, send the same query to each endpoint and merge the results. The COMON REST API does this automatically.
 
@@ -76,16 +76,19 @@ ORDER BY ?label
 
 ### List all CMO experiments
 
+Returns each experiment with its population size (`populationSize`, COMON_000090), which is only set for experiments with population-based algorithms.
+
 ```sparql
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX owl:   <http://www.w3.org/2002/07/owl#>
 PREFIX COMON: <http://w3id.org/COMON/>
 
-SELECT ?experiment ?label
+SELECT ?experiment ?label ?populationSize
 WHERE {
   ?experiment rdf:type COMON:COMON_000002 ;
               rdfs:label ?label .
+  OPTIONAL { ?experiment COMON:COMON_000090 ?populationSize . }   # populationSize
 }
 ORDER BY ?label
 ```
@@ -94,7 +97,7 @@ ORDER BY ?label
 
 ### Get all details for a specific problem
 
-Replace `"cobi1_problem"` with the label of the problem you want to query (e.g. `"cre31_problem"`, `"mw1_problem"`).
+Replace `"COBI2-2_problem"` with the label of the problem you want to query (e.g. `"CRE31_problem"`, `"MW1_problem"`).
 
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -114,7 +117,7 @@ SELECT ?identifier
        (GROUP_CONCAT(DISTINCT CONCAT(?variableLabel, " (", ?variableTypeLabel, ")"); SEPARATOR="; ") AS ?variables)
        ?familyLabel ?suiteLabel
 WHERE {
-  ?problem rdfs:label "cobi1_problem" .
+  ?problem rdfs:label "COBI2-2_problem" .
 
   OPTIONAL { ?problem dc:identifier                ?identifier           . }
   OPTIONAL { ?problem dcat:keyword                 ?keyword              . }
@@ -149,7 +152,7 @@ GROUP BY ?identifier ?numObjectives ?numConstraints ?dimensionality
 
 ### Get objective details for a specific problem
 
-Returns label, normalization bounds, and weight for each objective of the problem. Replace `"cobi1_problem"` with the label of the problem you want to query (e.g. `"cre31_problem"`, `"mw1_problem"`).
+Returns label, normalization bounds, and weight for each objective of the problem. Replace `"COBI2-2_problem"` with the label of the problem you want to query (e.g. `"CRE31_problem"`, `"MW1_problem"`).
 
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -163,7 +166,7 @@ PREFIX dcat:   <http://www.w3.org/ns/dcat#>
 
 SELECT ?objectiveLabel ?normalization_min ?normalization_max ?weight
 WHERE {
-  ?problem rdfs:label "cobi1_problem" .
+  ?problem rdfs:label "COBI2-2_problem" .
   ?problem OBO:BFO_0000051 ?objective .
   ?objective rdf:type COMON:COMON_000026 .
   ?objective rdfs:label ?objectiveLabel .
@@ -179,7 +182,7 @@ ORDER BY ?objectiveLabel
 
 ### Get constraint details for a specific problem
 
-Returns label, normalization bounds, weight, form (equality/inequality), and strictness (hard/soft) for each constraint. Replace `"cobi1_problem"` with the label of the problem you want to query (e.g. `"cre31_problem"`, `"mw1_problem"`).
+Returns label, normalization bound, weight, and form (equality/inequality) for each constraint. Replace `"COBI2-2_problem"` with the label of the problem you want to query (e.g. `"CRE31_problem"`, `"MW1_problem"`).
 
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -191,9 +194,9 @@ PREFIX OPTION: <http://w3id.org/ontoopt/>
 PREFIX dc:     <http://purl.org/dc/elements/1.1/>
 PREFIX dcat:   <http://www.w3.org/ns/dcat#>
 
-SELECT ?constraintLabel ?normalization_max ?weight ?form ?strictness
+SELECT ?constraintLabel ?normalization_max ?weight ?form
 WHERE {
-  ?problem rdfs:label "cobi1_problem" .
+  ?problem rdfs:label "COBI2-2_problem" .
   ?problem OBO:BFO_0000051 ?constraint .
   ?constraint rdf:type COMON:COMON_000027 .
   ?constraint rdfs:label ?constraintLabel .
@@ -205,10 +208,6 @@ WHERE {
     ?constraint COMON:COMON_000054 ?formInd .
     ?formInd rdfs:label ?form .                          # equality / inequality
   }
-  OPTIONAL {
-    ?constraint COMON:COMON_000055 ?strictnessInd .
-    ?strictnessInd rdfs:label ?strictness .              # hard / soft
-  }
 }
 ORDER BY ?constraintLabel
 ```
@@ -217,7 +216,7 @@ ORDER BY ?constraintLabel
 
 ### List all performance indicators for a specific problem
 
-Groups indicator inputs and their values by indicator type. Replace `"cobi1_problem"` with the label of the problem you want to query (e.g. `"cre31_problem"`, `"mw1_problem"`).
+Returns one row per indicator with its inputs and their values. Indicator classes can have a short and a long `rdfs:label` (e.g. `HV` / `Hypervolume`); the query returns the shortest as `?shortLabel` and the longer one as `?longLabel` (or the short one again if the class has only one label). Replace `"COBI2-2_problem"` with the label of the problem you want to query (e.g. `"CRE31_problem"`, `"MW1_problem"`).
 
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -228,16 +227,29 @@ PREFIX OBO:    <http://purl.obolibrary.org/obo/>
 PREFIX OPTION: <http://w3id.org/ontoopt/>
 
 SELECT ?indicator
-       ?indicatorType
+       ?shortLabel
+       ?longLabel
        (GROUP_CONCAT(DISTINCT CONCAT(?inputTypeLabel, ": ", STR(?inputValue)); SEPARATOR=" | ") AS ?description)
 WHERE {
-  ?problem rdfs:label "cobi1_problem" .
+  ?problem rdfs:label "COBI2-2_problem" .
 
   ?indicator OBO:IAO_0000136 ?problem .
 
   ?indicator rdf:type ?indicatorClass .
-  ?indicatorClass rdfs:label ?indicatorType .
   FILTER(?indicatorClass != owl:NamedIndividual)
+
+  # Short label: the shortest rdfs:label of the indicator class (e.g. "HV")
+  ?indicatorClass rdfs:label ?shortLabel .
+  FILTER NOT EXISTS {
+    ?indicatorClass rdfs:label ?shorterLabel .
+    FILTER(STRLEN(?shorterLabel) < STRLEN(?shortLabel))
+  }
+  # Long label: a longer rdfs:label (e.g. "Hypervolume"), or the short one if there is none
+  OPTIONAL {
+    ?indicatorClass rdfs:label ?longerLabel .
+    FILTER(STRLEN(?longerLabel) > STRLEN(?shortLabel))
+  }
+  BIND(COALESCE(?longerLabel, ?shortLabel) AS ?longLabel)
 
   OPTIONAL { ?indicator rdfs:label ?indicatorLabel . }
 
@@ -249,15 +261,15 @@ WHERE {
     OPTIONAL { ?input OPTION:has_value ?inputValue . }
   }
 }
-GROUP BY ?indicator ?indicatorLabel ?indicatorType
-ORDER BY ?indicatorType
+GROUP BY ?indicator ?indicatorLabel ?shortLabel ?longLabel
+ORDER BY ?shortLabel
 ```
 
 ---
 
 ### Get details for a specific algorithm
 
-Returns the algorithm type, implementation platform, programming language, algorithm family, and related algorithms. Replace `"Bico algorithm"` with the label of the algorithm you want.
+Returns the algorithm type, implementation platform, programming language, algorithm family, and related algorithms. Replace `"BiCo algorithm"` with the label of the algorithm you want.
 
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -274,7 +286,7 @@ SELECT ?algorithmLabel
        ?relatedAlgorithmLabel
 WHERE {
   # Anchor: algorithm by label
-  ?algorithm rdfs:label "Bico algorithm" .
+  ?algorithm rdfs:label "BiCo algorithm" .
 
   # Algorithm type (walk up subclass hierarchy to get the label)
   ?algorithm rdf:type ?algorithmClass .
@@ -320,7 +332,7 @@ WHERE {
 
 ### Get provenance information for a specific experiment dataset
 
-Replace `"bico_cobi1_final_platemo_experiment"` with the label of the experiment you want.
+Replace `"BiCO_COBI2-2_gen-pop_PlatEMO_experiment"` with the label of the experiment you want.
 
 ```sparql
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
@@ -339,7 +351,7 @@ SELECT ?dataset ?version
        (GROUP_CONCAT(DISTINCT ?contactName; SEPARATOR="; ") AS ?contacts)
        ?versionNotes
 WHERE {
-  ?experiment rdfs:label "bico_cobi1_final_platemo_experiment" .
+  ?experiment rdfs:label "BiCO_COBI2-2_gen-pop_PlatEMO_experiment" .
 
   ?execution OBO:OBI_0000308 ?implementation .
   ?experiment OBO:OBI_0000297 ?implementation .
@@ -367,8 +379,17 @@ GROUP BY ?dataset ?version ?versionNotes
 
 Retrieves per-run, per-iteration, per-evaluation performance indicator values. Adjust the `FILTER` values and indicator type to narrow the results.
 
+Experiment data comes in two shapes, because not every algorithm has a notion of iteration (generation):
+
+- **With iterations** (generation-based algorithms, e.g. GDE3, NSGA-II, MO-CMA-ES): algorithm execution (run) → `has part` → algorithm generation execution (COMON_000011, numbered with COMON_000031) → `has part` → solution set evaluation.
+- **Without iterations** (evaluation-based algorithms, e.g. DMulti-MADS-PB, ILS, random search): algorithm execution (run) → `has part` → solution set evaluation.
+
+The query covers both with a `UNION`; rows from experiments without iterations have no `?iterationId`. To filter by iteration, uncomment the iteration filter. Rows without an iteration then drop out.
+
+- The evaluation number (`?evalId`) is the `dc:identifier` of the solution set evaluation.
 - Valid indicator types: `"HV"`, `"IGDPlus"`, `"CV"`, `"ICMOP"`
 - Experiment data is distributed across all three endpoints — send the same query to each and merge the results.
+- Filter by run (`?runId`) to keep the query fast; without filters, the `ORDER BY` over all data can take several minutes.
 
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
@@ -386,38 +407,42 @@ SELECT ?experimentExecution
        ?indicator
        ?indicatorValue
 WHERE {
-  # ── Anchor: experiment execution ──────────────────────────────────────────
+  # ── Anchor: experiment execution and run ─────────────────────────────────
   ?experimentExecution OBO:BFO_0000051     ?algorithmExecution .
   ?algorithmExecution  rdf:type            COMON:COMON_000006 .
   ?algorithmExecution  dc:identifier       ?runId .
-  FILTER(?runId = 1)                                            #  filter by run
+  FILTER(xsd:integer(?runId) = 1)                                #  filter by run
 
-  # ── Iteration ─────────────────────────────────────────────────────────────
-  ?algorithmExecution  OBO:BFO_0000051     ?iterationExecution .
-  ?iterationExecution  rdf:type            COMON:COMON_000011 .
-  ?iterationExecution  COMON:COMON_000031  ?iterationId .
-  FILTER(?iterationId = 1)                                    #  filter by iteration
-
-  # ── Solution evaluation ───────────────────────────────────────────────────
-  ?iterationExecution  OBO:BFO_0000051     ?solutionEvaluation .
+  # ── Solution evaluation: with or without an iteration ────────────────────
+  {
+    # algorithms with iterations: run -> iteration -> solution evaluation
+    ?algorithmExecution  OBO:BFO_0000051     ?iterationExecution .
+    ?iterationExecution  rdf:type            COMON:COMON_000011 .
+    ?iterationExecution  COMON:COMON_000031  ?iterationId .
+    # FILTER(xsd:integer(?iterationId) = 1)                      #  filter by iteration
+    ?iterationExecution  OBO:BFO_0000051     ?solutionEvaluation .
+  }
+  UNION
+  {
+    # algorithms without iterations: run -> solution evaluation
+    ?algorithmExecution  OBO:BFO_0000051     ?solutionEvaluation .
+  }
   ?solutionEvaluation  rdf:type            COMON:COMON_000012 .
+  ?solutionEvaluation  dc:identifier       ?evalId .
+  FILTER(xsd:integer(?evalId) = 100)                             #  filter by eval
 
-  # ── Performance indicator execution ───────────────────────────────────────
+  # ── Performance indicator execution ──────────────────────────────────────
   ?solutionEvaluation  OBO:BFO_0000051     ?piExecution .
   ?piExecution         rdf:type            COMON:COMON_000007 .
   ?piExecution         rdfs:label          ?piExecutionLabel .
-  FILTER(CONTAINS(?piExecutionLabel, "HV"))                  #  filter by indicator type: "IGDPlus", "HV", "CV", "ICMOP"
+  FILTER(STRENDS(?piExecutionLabel, "_HV-performance-indicator-execution"))   #  filter by indicator type: "IGDPlus", "HV", "CV", "ICMOP"
 
-  BIND(xsd:integer(REPLACE(?piExecutionLabel, "^.*_eval-([0-9]+)\\.0_.*$", "$1")) AS ?evalId)
-  FILTER(?evalId = 1)                                       #  filter by eval
+  BIND(REPLACE(?piExecutionLabel, "^.*_eval-[0-9.]+_(.+)-performance-indicator-execution$", "$1") AS ?indicator)
 
-  BIND(REPLACE(?piExecutionLabel, "^.*_eval-[0-9]+\\.0_(.+)-performance-indicator-execution$", "$1") AS ?indicator)
-
-  # ── Datum value ───────────────────────────────────────────────────────────
+  # ── Datum value ──────────────────────────────────────────────────────────
   ?piExecution OBO:OBI_0000299  ?datum .
   ?datum       OPTION:has_value ?indicatorValue .
   FILTER(?indicatorValue >= 0.01)                                #  filter by value
-
 }
 ORDER BY ?experimentExecution ?runId ?iterationId ?evalId
 LIMIT 100

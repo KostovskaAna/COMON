@@ -9,7 +9,10 @@ COMON/
 ├── ontology/                  Core OWL ontology
 │   ├── COMON.owl              Ontology in RDF/XML format
 │   ├── COMON-inferred.owl     Inferred version
+│   ├── catalog-v001.xml       Protégé import catalog
+│   ├── README.md
 │   └── external/
+│       ├── catalog-v001.xml
 │       └── iao.owl            Local copy of the IAO dependency
 │
 ├── shapes/                    SHACL validation shapes
@@ -22,9 +25,9 @@ COMON/
 │   │   ├── metadata/          Source metadata in JSON-LD
 │   │   │   ├── algorithm_metadata/
 │   │   │   ├── experiment_metadata/
-│   │   │   └── problem_metadata/
-│   │   ├── experiment_data/   Raw experiment result CSV files
-│   │   └── pf/                Pareto front reference data
+│   │   │   ├── problem_metadata/
+│   │   │   └── pareto_fronts/ Pareto front reference data (.pf)
+│   │   └── experiment_data/   Raw experiment result CSV files
 │   └── annotations/
 │       └── RDFannotations/    Validated and converted RDF/XML files
 │           ├── algorithm_metadata/
@@ -34,7 +37,8 @@ COMON/
 │
 ├── experiments_scripts/        Scripts for implementing algorithms and running experiments
 │
-├── knowledge_base_scripts/            Jupyter notebooks generating inferred version of the ontology and scripts for data annotation
+├── knowledge_base_scripts/    Jupyter notebooks generating inferred version of the ontology and scripts for data annotation
+│   ├── README.md
 │   ├── generate_inferred_ontology_versions.ipynb
 │   ├── convert_jsonld_to_rdf.ipynb
 │   └── experiment_data_annotation.ipynb
@@ -57,7 +61,7 @@ COMON/
 
 **SHACL shapes (`shapes/`)** — Validation constraints for the three main metadata categories (algorithms, experiments, problems). All JSON-LD metadata files are validated against these shapes before being converted to RDF.
 
-**Data (`data/`)** — Raw metadata authored in JSON-LD and raw experiment results stored as CSV, together with their validated RDF/XML annotations comprising the COMON KB.
+**Data (`data/`)** — Raw metadata authored in JSON-LD, Pareto front reference data for the benchmark problems (`data/raw_data/metadata/pareto_fronts/`), and raw experiment results stored as CSV, together with their validated RDF/XML annotations comprising the COMON KB.
 
 **Experiment scripts (`experiments_scripts/`)** — Scripts for implementing CMO algorithms and running experiments to generate the raw data stored in `data/raw_data/`.
 

@@ -137,6 +137,15 @@ COMON:CMOExperimentExecutionShape
         sh:message "A CMO_experiment_execution must have exactly one hasLogLevel." ;
     ] ;
 
+    # --- hasLogMode (Mandatory, exactly 1, IRI - no type check) ---
+    sh:property [
+        sh:path COMON:COMON_000089 ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A CMO_experiment_execution must have exactly one hasLogMode." ;
+    ] ;
+
     # --- realizes (Mandatory, exactly 1, CMO_experiment_implementation) ---
     sh:property [
         sh:path OBO:OBI_0000308 ;

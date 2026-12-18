@@ -15,10 +15,9 @@
      xmlns:terms="http://purl.org/dc/terms/"
      xmlns:protege="http://protege.stanford.edu/plugins/owl/protege#"
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
-    <owl:Ontology rdf:about="http://www.semanticweb.org/anakostovska/ontologies/2025/10/untitled-ontology-229">
+    <owl:Ontology rdf:about="http://w3id.org/COMON/">
         <owl:imports rdf:resource="http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl"/>
         <dc:creator xml:lang="en">Ana Kostovska</dc:creator>
-        <dc:creator xml:lang="en">Andrejaana Andova</dc:creator>
         <dc:creator xml:lang="en">Bogdan Filipič</dc:creator>
         <dc:creator xml:lang="en">Jordan Cork</dc:creator>
         <dc:creator xml:lang="en">Panče Panov</dc:creator>
@@ -57,7 +56,7 @@
     <!-- http://w3id.org/COMON/COMON_000031 -->
 
     <owl:AnnotationProperty rdf:about="http://w3id.org/COMON/COMON_000031">
-        <obo:IAO_0000115 xml:lang="en"></obo:IAO_0000115>
+        <obo:IAO_0000115 xml:lang="en">An annotation property that records the number identifying a particular iteration, generation, or step within an algorithm execution.</obo:IAO_0000115>
         <rdfs:label>algorithm_iteration_number</rdfs:label>
     </owl:AnnotationProperty>
     
@@ -202,15 +201,6 @@
     
 
 
-    <!-- http://w3id.org/COMON/COMON_000055 -->
-
-    <owl:ObjectProperty rdf:about="http://w3id.org/COMON/COMON_000055">
-        <obo:IAO_0000115 xml:lang="en">An object property relating an optimization constraint to the constraint strictness that characterizes it.</obo:IAO_0000115>
-        <rdfs:label>hasConstraintStrictness</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
     <!-- http://w3id.org/COMON/COMON_000066 -->
 
     <owl:ObjectProperty rdf:about="http://w3id.org/COMON/COMON_000066">
@@ -255,6 +245,15 @@
     <owl:ObjectProperty rdf:about="http://w3id.org/COMON/COMON_000081">
         <obo:IAO_0000115 xml:lang="en">An object property relating a CMO experiment, execution, or logger to the log level it has.</obo:IAO_0000115>
         <rdfs:label>hasLogLevel</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://w3id.org/COMON/COMON_000089 -->
+
+    <owl:ObjectProperty rdf:about="http://w3id.org/COMON/COMON_000089">
+        <obo:IAO_0000115>An object property relating a CMO experiment execution to the log mode it has, that is, the type of solution set (archive or population) used to compute its performance indicator values. Its counterpart hasLogLevel (COMON_000081) covers the recording frequency.</obo:IAO_0000115>
+        <rdfs:label>hasLogMode</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -425,6 +424,16 @@
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <obo:IAO_0000115 xml:lang="en">A data property that specifies the parameter values used for the particular algorithm specified in the experiment.</obo:IAO_0000115>
         <rdfs:label>algorithmParameterSettings</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://w3id.org/COMON/COMON_000090 -->
+
+    <owl:DatatypeProperty rdf:about="http://w3id.org/COMON/COMON_000090">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <obo:IAO_0000115>A data property that specifies the number of candidate solutions in the population used by a population-based CMO algorithm during an execution.</obo:IAO_0000115>
+        <rdfs:label>populationSize</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -624,6 +633,12 @@
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000051"/>
+                <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000012"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/OBI_0000308"/>
                 <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000004"/>
             </owl:Restriction>
@@ -725,7 +740,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">The act of computing the objective function values and constraint-related values for a candidate solution of a constrained multi-objective optimization problem.</obo:IAO_0000115>
-        <rdfs:label>CMO solution evaluation</rdfs:label>
+        <rdfs:label>CMO solution set evaluation</rdfs:label>
     </owl:Class>
     
 
@@ -773,6 +788,12 @@
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://w3id.org/COMON/COMON_000081"/>
                 <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000080"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://w3id.org/COMON/COMON_000089"/>
+                <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000086"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A concrete enactment of a CMO experiment implementation in which the specified algorithms, problems, indicators, and settings are actually run.</obo:IAO_0000115>
@@ -891,6 +912,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A CMO performance indicator that measures the size of the objective-space region dominated by a solution set and bounded by a reference point.</obo:IAO_0000115>
+        <rdfs:label>HV</rdfs:label>
         <rdfs:label>Hypervolume</rdfs:label>
     </owl:Class>
     
@@ -933,6 +955,7 @@
     <owl:Class rdf:about="http://w3id.org/COMON/COMON_000023">
         <rdfs:subClassOf rdf:resource="http://w3id.org/COMON/COMON_000025"/>
         <obo:IAO_0000115 xml:lang="en">A measure of the overall amount by which a solution violates the constraints of a constrained optimization problem.</obo:IAO_0000115>
+        <rdfs:label>CV</rdfs:label>
         <rdfs:label>Total constraint violation</rdfs:label>
     </owl:Class>
     
@@ -1018,12 +1041,6 @@
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://w3id.org/COMON/COMON_000054"/>
                 <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000046"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://w3id.org/COMON/COMON_000055"/>
-                <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000047"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -1130,16 +1147,6 @@
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
         <obo:IAO_0000115 xml:lang="en">A class characterizing the mathematical form of an optimization constraint (e.g., equality or inequality).</obo:IAO_0000115>
         <rdfs:label>ConstraintForm</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://w3id.org/COMON/COMON_000047 -->
-
-    <owl:Class rdf:about="http://w3id.org/COMON/COMON_000047">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
-        <obo:IAO_0000115 xml:lang="en">A class of categories that characterize how strictly an optimization constraint must be satisfied.</obo:IAO_0000115>
-        <rdfs:label>ConstraintStrictness</rdfs:label>
     </owl:Class>
     
 
@@ -1312,6 +1319,16 @@
     
 
 
+    <!-- http://w3id.org/COMON/COMON_000086 -->
+
+    <owl:Class rdf:about="http://w3id.org/COMON/COMON_000086">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000033"/>
+        <obo:IAO_0000115>A class of modes that specify which type of solution set is used to compute performance indicator values during a CMO experiment execution. Two modes are distinguished: an archive of all solutions evaluated so far, and the solutions in the current population.</obo:IAO_0000115>
+        <rdfs:label>CMO experiment log mode</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- http://w3id.org/ontoopt/algorithm_execution -->
 
     <owl:Class rdf:about="http://w3id.org/ontoopt/algorithm_execution">
@@ -1438,26 +1455,6 @@
     
 
 
-    <!-- http://w3id.org/COMON/COMON_000050 -->
-
-    <owl:NamedIndividual rdf:about="http://w3id.org/COMON/COMON_000050">
-        <rdf:type rdf:resource="http://w3id.org/COMON/COMON_000047"/>
-        <obo:IAO_0000115 xml:lang="en">An individual of the ConstraintStrictness class representing a constraint strictness in which violations may be tolerated or penalized rather than absolutely forbidden.</obo:IAO_0000115>
-        <rdfs:label>soft</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- http://w3id.org/COMON/COMON_000051 -->
-
-    <owl:NamedIndividual rdf:about="http://w3id.org/COMON/COMON_000051">
-        <rdf:type rdf:resource="http://w3id.org/COMON/COMON_000047"/>
-        <obo:IAO_0000115 xml:lang="en">An individual of the ConstraintStrictness class representing a constraint strictness in which violations are not allowed and infeasible solutions are excluded or strictly disfavored.</obo:IAO_0000115>
-        <rdfs:label>hard</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- http://w3id.org/COMON/COMON_000082 -->
 
     <owl:NamedIndividual rdf:about="http://w3id.org/COMON/COMON_000082">
@@ -1484,6 +1481,26 @@
         <rdf:type rdf:resource="http://w3id.org/COMON/COMON_000080"/>
         <obo:IAO_0000115 xml:lang="en">An individual of the &apos;CMO experiment log level&apos; class representing the log level at which information is recorded for each solution evaluation during an execution.</obo:IAO_0000115>
         <rdfs:label>evaluation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://w3id.org/COMON/COMON_000087 -->
+
+    <owl:NamedIndividual rdf:about="http://w3id.org/COMON/COMON_000087">
+        <rdf:type rdf:resource="http://w3id.org/COMON/COMON_000086"/>
+        <obo:IAO_0000115>An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the archive, i.e. all solutions evaluated so far during an execution (abbreviated arch in the paper).</obo:IAO_0000115>
+        <rdfs:label>archive</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://w3id.org/COMON/COMON_000088 -->
+
+    <owl:NamedIndividual rdf:about="http://w3id.org/COMON/COMON_000088">
+        <rdf:type rdf:resource="http://w3id.org/COMON/COMON_000086"/>
+        <obo:IAO_0000115>An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the current population only, i.e. the solutions in the population at that point in the execution (abbreviated pop in the paper).</obo:IAO_0000115>
+        <rdfs:label>population</rdfs:label>
     </owl:NamedIndividual>
 </rdf:RDF>
 

@@ -8,18 +8,20 @@ Contains the core OWL ontology that defines the COMON vocabulary.
 |------|-------------|
 | `COMON.owl` | Main ontology in RDF/XML format |
 | `COMON-inferred.owl` | Inferred version of the ontology with materialised axioms |
+| `catalog-v001.xml` | Protégé XML catalog that maps the IAO import to the local copy in `external/` |
 | `external/iao.owl` | Local copy of the Information Artifact Ontology (IAO) dependency |
+| `external/catalog-v001.xml` | XML catalog for the `external/` folder |
 
 ## Loading in Protégé
 
-Open `COMON.owl` directly — the local `external/iao.owl` is used instead of fetching it from the network.
+Open `COMON.owl` directly — `catalog-v001.xml` redirects the IAO import (`http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl`) to the local `external/iao.owl`, so it is not fetched from the network.
 
 ## COMON.owl
 
 **IRI:** `http://w3id.org/COMON/`  
 **Version:** 1.0.0
 
-The ontology imports [IAO](http://purl.obolibrary.org/obo/iao.owl) from OBO Foundry and reuses properties from OBI, BFO, Dublin Core, and DCAT.
+The ontology imports [IAO](http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl) (2020-06-10 release) from OBO Foundry and reuses properties from OBI, BFO, Dublin Core, and DCAT.
 
 ### Vocabulary
 
@@ -34,8 +36,8 @@ The ontology imports [IAO](http://purl.obolibrary.org/obo/iao.owl) from OBO Foun
 | COMON_000008 | CMO performance indicator implementation | Class | A software entity that implements a specific CMO performance indicator in a concrete programming language or computational framework.| http://w3id.org/COMON/COMON_000008 |
 | COMON_000009 | Up-to-point CMO performance indicator implementation | Class | A CMO performance indicator implementation that computes an indicator value using the full set of solutions accumulated up to a given point during an algorithm execution (e.g., an archive of all evaluated solutions).| http://w3id.org/COMON/COMON_000009 |
 | COMON_000010 | Current-only CMO performance indicator implementation | Class | A CMO performance indicator implementation that computes an indicator value using only the current solution set (e.g., the current population) available at a given point during an algorithm execution.| http://w3id.org/COMON/COMON_000010 |
-| COMON_000011 | CMO algorithm iteration execution | Class | A single iteration, generation, or step within the execution of a CMO algorithm.| http://w3id.org/COMON/COMON_000011 |
-| COMON_000012 | CMO solution evaluation | Class | The act of computing the objective function values and constraint-related values for a candidate solution of a constrained multi-objective optimization problem.| http://w3id.org/COMON/COMON_000012 |
+| COMON_000011 | CMO algorithm generation execution | Class | A single iteration, generation, or step within the execution of a CMO algorithm.| http://w3id.org/COMON/COMON_000011 |
+| COMON_000012 | CMO solution set evaluation | Class | The act of computing the objective function values and constraint-related values for a candidate solution of a constrained multi-objective optimization problem.| http://w3id.org/COMON/COMON_000012 |
 | COMON_000013 | CMO performance indicator datum | Class | A data item representing the value produced by a CMO performance indicator execution.| http://w3id.org/COMON/COMON_000013 |
 | COMON_000014 | CMO experiment execution | Class | A concrete enactment of a CMO experiment implementation in which the specified algorithms, problems, indicators, and settings are actually run.| http://w3id.org/COMON/COMON_000014 |
 | COMON_000015 | CMO experiment implementation | Class | A software or workflow entity that specifies and operationalizes how a CMO experiment is to be executed.| http://w3id.org/COMON/COMON_000015 |
@@ -43,13 +45,13 @@ The ontology imports [IAO](http://purl.obolibrary.org/obo/iao.owl) from OBO Foun
 | COMON_000017 | Multi-objective optimization problem | Class | An optimization problem that involves two or more objective functions to be optimized simultaneously.| http://w3id.org/COMON/COMON_000017 |
 | COMON_000018 | CMO problem | Class | A multi-objective optimization problem that includes one or more constraints restricting the feasible decision space.| http://w3id.org/COMON/COMON_000018 |
 | COMON_000019 | ICMOP | Class | A CMO performance indicator that measures solution quality over three separate states: infeasible, feasible but within a region of interest, and feasible within the region of interest.| http://w3id.org/COMON/COMON_000019 |
-| COMON_000020 | Hypervolume | Class | A CMO performance indicator that measures the size of the objective-space region dominated by a solution set and bounded by a reference point.| http://w3id.org/COMON/COMON_000020 |
+| COMON_000020 | HV | Class | A CMO performance indicator that measures the size of the objective-space region dominated by a solution set and bounded by a reference point.| http://w3id.org/COMON/COMON_000020 |
 | COMON_000021 | IGD+ | Class | A CMO performance indicator that measures the average distance from points in a reference set to the nearest solution in an approximation set using the IGD+ distance formulation.| http://w3id.org/COMON/COMON_000021 |
 | COMON_000022 | Mixed CMO performance indicator | Class | A CMO performance indicator that captures both objective-space quality and constraint-related aspects of a solution set or algorithm outcome.| http://w3id.org/COMON/COMON_000022 |
-| COMON_000023 | Total constraint violation | Class | A measure of the overall amount by which a solution violates the constraints of a constrained optimization problem.| http://w3id.org/COMON/COMON_000023 |
+| COMON_000023 | CV | Class | A measure of the overall amount by which a solution violates the constraints of a constrained optimization problem.| http://w3id.org/COMON/COMON_000023 |
 | COMON_000024 | Objective-specific CMO performance indicator specification | Class | A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization objective.| http://w3id.org/COMON/COMON_000024 |
 | COMON_000025 | Constraint-specific CMO performance indicator specification | Class | A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization constraint.| http://w3id.org/COMON/COMON_000025 |
-| COMON_000026 | Optimization objective | Class | A function or criterion whose value is to be minimized or maximized in an optimization problem.| http://w3id.org/ontoopt/COMON_000026 |
+| COMON_000026 | Optimization objective | Class | A function or criterion whose value is to be minimized or maximized in an optimization problem.| http://w3id.org/COMON/COMON_000026 |
 | COMON_000027 | Optimization constraint | Class | A function-defined condition that candidate solutions of an optimization problem must satisfy in order to be considered feasible.| http://w3id.org/COMON/COMON_000027 |
 | COMON_000028 | normalization_min | DataProperty | A data property that specifies the minimum value used to normalize an objective or constraint.| http://w3id.org/COMON/COMON_000028 |
 | COMON_000029 | normalization_max | DataProperty | A data property that specifies the maximum value used to normalize an objective or constraint.| http://w3id.org/COMON/COMON_000029 |
@@ -69,15 +71,11 @@ The ontology imports [IAO](http://purl.obolibrary.org/obo/iao.owl) from OBO Foun
 | COMON_000043 | Problem family | Class | A collection of optimization problems that share common structural characteristics, generation rules, or intended use.| http://w3id.org/COMON/COMON_000043 |
 | COMON_000044 | isMemberOfProblemFamily | ObjectProperty | An object property relating an optimization problem to a problem family of which it is a member.| http://w3id.org/COMON/COMON_000044 |
 | COMON_000046 | ConstraintForm | Class | A class characterizing the mathematical form of an optimization constraint (e.g., equality or inequality).| http://w3id.org/COMON/COMON_000046 |
-| COMON_000047 | ConstraintStrictness | Class | A class of categories that characterize how strictly an optimization constraint must be satisfied.| http://w3id.org/COMON/COMON_000047 |
 | COMON_000048 | equality | NamedIndividual | An individual of the ConstraintForm class representing the constraint form in which the constrained expression must equal a specified value.| http://w3id.org/COMON/COMON_000048 |
 | COMON_000049 | inequality | NamedIndividual | An individual of the ConstraintForm class representing the constraint form in which the constrained expression must be less than, greater than, or bounded relative to a specified value.| http://w3id.org/COMON/COMON_000049 |
-| COMON_000050 | soft | NamedIndividual | An individual of the ConstraintStrictness class representing a constraint strictness in which violations may be tolerated or penalized rather than absolutely forbidden.| http://w3id.org/COMON/COMON_000050 |
-| COMON_000051 | hard | NamedIndividual | An individual of the ConstraintStrictness class representing a constraint strictness in which violations are not allowed and infeasible solutions are excluded or strictly disfavored.| http://w3id.org/COMON/COMON_000051 |
 | COMON_000052 | isMemberOfProblemSuite | ObjectProperty | An object property relating an optimization problem to a problem suite of which it is a member.| http://w3id.org/COMON/COMON_000052 |
 | COMON_000053 | Problem suite | Class | A class representing a collection of optimization problems assembled and maintained as a benchmark set for experimentation, evaluation, or comparison.| http://w3id.org/COMON/COMON_000053 |
 | COMON_000054 | hasConstraintForm | ObjectProperty | An object property relating an optimization constraint to the constraint form that characterizes it.| http://w3id.org/COMON/COMON_000054 |
-| COMON_000055 | hasConstraintStrictness | ObjectProperty | An object property relating an optimization constraint to the constraint strictness that characterizes it.| http://w3id.org/COMON/COMON_000055 |
 | COMON_000057 | Single-point CMO algorithm | Class | A CMO algorithm that maintains and updates a single candidate solution at a time during its search process.| http://w3id.org/COMON/COMON_000057 |
 | COMON_000058 | Single-point CMO algorithm that solves multiple CSOPs | Class | A single-point CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems.| http://w3id.org/COMON/COMON_000058 |
 | COMON_000059 | Single-point CMO algorithm that solves the original CMOP | Class | A single-point CMO algorithm that directly searches on the original constrained multi-objective optimization problem rather than decomposing it into multiple constrained single-objective problems.| http://w3id.org/COMON/COMON_000059 |
@@ -85,7 +83,7 @@ The ontology imports [IAO](http://purl.obolibrary.org/obo/iao.owl) from OBO Foun
 | COMON_000061 | Population CMO algorithm that solves multiple CSOPs | Class | A population-based CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems.| http://w3id.org/COMON/COMON_000061 |
 | COMON_000062 | Population CMO algorithm that solves the original CMOP | Class | A population-based CMO algorithm that directly searches on the original constrained multi-objective optimization problem.| http://w3id.org/COMON/COMON_000062 |
 | COMON_000063 | Population algorithm that solves the original CMOP sequentially | Class | A population-based CMO algorithm that solves the original constrained multi-objective optimization problem using a sequential search or update strategy.| http://w3id.org/COMON/COMON_000063 |
-| COMON_000064 | Population algorithms that solve the original CMOP in parallel (using subpopulations) | Class | A population-based CMO algorithm that solves the original constrained multi-objective optimization problem in parallel by dividing the search among multiple subpopulations.| http://w3id.org/COMON/COMON_000064 |
+| COMON_000064 | Population algorithm that solves the original CMOP in parallel (using subpopulations) | Class | A population-based CMO algorithm that solves the original constrained multi-objective optimization problem in parallel by dividing the search among multiple subpopulations.| http://w3id.org/COMON/COMON_000064 |
 | COMON_000065 | Algorithm family | Class | A class representing collection of algorithms that share common design principles, operators, or methodological characteristics.| http://w3id.org/COMON/COMON_000065 |
 | COMON_000066 | isMemberOfAlgorithmFamily | ObjectProperty | An object property relating an algorithm to an algorithm family of which it is a member.| http://w3id.org/COMON/COMON_000066 |
 | COMON_000067 | isRelatedToAlgorithm | ObjectProperty | An object property relating an entity to an algorithm with which it is associated or conceptually connected.| http://w3id.org/COMON/COMON_000067 |
@@ -105,5 +103,10 @@ The ontology imports [IAO](http://purl.obolibrary.org/obo/iao.owl) from OBO Foun
 | COMON_000082 | final | NamedIndividual | An individual of the 'CMO experiment log level' class representing the log level at which information is recorded only at the final stage or outcome of an execution.| http://w3id.org/COMON/COMON_000082 |
 | COMON_000083 | generation | NamedIndividual | An individual of the 'CMO experiment log level' class representing the log level at which information is recorded at the end of each generation or iteration group during an execution.| http://w3id.org/COMON/COMON_000083 |
 | COMON_000084 | evaluation | NamedIndividual | An individual of the 'CMO experiment log level' class representing the log level at which information is recorded for each solution evaluation during an execution.| http://w3id.org/COMON/COMON_000084 |
+| COMON_000086 | CMO experiment log mode | Class | A class of modes that specify which type of solution set is used to compute performance indicator values during a CMO experiment execution. Two modes are distinguished: an archive of all solutions evaluated so far, and the solutions in the current population.| http://w3id.org/COMON/COMON_000086 |
+| COMON_000087 | archive | NamedIndividual | An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the archive, i.e. all solutions evaluated so far during an execution (abbreviated arch in the paper).| http://w3id.org/COMON/COMON_000087 |
+| COMON_000088 | population | NamedIndividual | An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the current population only, i.e. the solutions in the population at that point in the execution (abbreviated pop in the paper).| http://w3id.org/COMON/COMON_000088 |
+| COMON_000089 | hasLogMode | ObjectProperty | An object property relating a CMO experiment execution to the log mode it has, that is, the type of solution set (archive or population) used to compute its performance indicator values. Its counterpart hasLogLevel (COMON_000081) covers the recording frequency.| http://w3id.org/COMON/COMON_000089 |
+| COMON_000090 | populationSize | DataProperty | A data property that specifies the number of candidate solutions in the population used by a population-based CMO algorithm during an execution.| http://w3id.org/COMON/COMON_000090 |
 
 

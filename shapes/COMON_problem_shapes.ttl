@@ -276,14 +276,6 @@ COMON:OptimizationConstraintShape
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "OptimizationConstraint must have exactly one hasConstraintForm (as an IRI)." ;
-    ] ;
-
-    sh:property [
-        sh:path COMON:COMON_000055 ;   # hasConstraintStrictness
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "OptimizationConstraint must have exactly one hasConstraintStrictness (as an IRI)." ;
     ] .
 
 

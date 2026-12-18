@@ -25,8 +25,9 @@ Loads `COMON.owl` with rdflib, applies OWL RL reasoning via `owlrl.DeductiveClos
 Processes three categories of metadata — problems, algorithms, and experiments — stored as JSON-LD files under `data/raw_data/metadata/`. For each file it:
 
 1. Validates the graph against the corresponding SHACL shapes file in `shapes/`.
-2. Skips the file and prints validation errors if SHACL conformance fails.
-3. Parses the JSON-LD and serialises it to RDF/XML in the matching subfolder under `data/annotations/RDFannotations/`.
+2. For experiment metadata only, runs an additional cross-check against the algorithm metadata: if an experiment logs populations (`population` log mode) and uses a population-based algorithm (any subclass of `COMON_000060` in `COMON.owl`), it must declare `populationSize`.
+3. Skips the file and prints validation errors if either check fails.
+4. Parses the JSON-LD and serialises it to RDF/XML (`<name>.owl`, with the `-LD` suffix dropped) in the matching subfolder under `data/annotations/RDFannotations/`.
 
 | Metadata category | Input folder | SHACL shapes file | Output folder |
 |-------------------|-------------|-------------------|---------------|
@@ -42,8 +43,17 @@ Processes three categories of metadata — problems, algorithms, and experiments
 
 Reads raw experiment result CSV files from `data/raw_data/experiment_data/` and converts each one into an RDF graph conforming to the COMON ontology. 
 
-URIs for algorithm implementations and performance indicator implementations are resolved from the corresponding experiment metadata JSON-LD file. Individual URIs are generated deterministically using MD5 hashes of their labels. Large graphs are split into multiple parts at a configurable triple threshold (default 5 000 000) before serialisation.
+Each CSV is matched to its experiment metadata file `<csv_basename>-LD.json` in `data/raw_data/metadata/experiment_metadata/` (exact match first, then case-insensitive). URIs for the experiment execution, algorithm implementation and performance indicator implementations are reused from that file. Individual URIs are generated deterministically using MD5 hashes of their labels.
 
-Output files are written as RDF/XML to `data/annotations/RDFannotations/experiment_data/`, named `experiment_data_<csv_basename>_part<n>.rdf`.
+Expected CSV header: `eval,gen,hv,igd+,icmop,cv,run`. For each row:
+
+- one **CMO algorithm execution** per run (`has part` of the experiment execution, `realizes` the algorithm implementation);
+- if `gen` is present, one **CMO algorithm iteration execution** per run and generation, with the **CMO solution set evaluation** as its part;
+- if `gen` is empty (evaluation-based logging), no iteration execution is created and the solution set evaluation is linked directly to the algorithm execution (`CMO algorithm execution has part CMO solution set evaluation`);
+- one **performance indicator execution** and **datum** for each non-empty indicator value (HV, IGD+, ICMOP, CV), realizing the corresponding implementation.
+
+Large graphs are split into multiple parts at a configurable triple threshold (default 5 000 000) before serialisation.
+
+Output files are written as RDF/XML to `data/annotations/RDFannotations/experiment_data/`, named `experiment_data_<metadata_name>_part<n>.rdf`, where `<metadata_name>` is the matched metadata file name without `-LD.json`.
 
 **Dependencies:** `rdflib`
