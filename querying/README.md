@@ -21,8 +21,16 @@ Full API documentation: [https://kostovskaana.github.io/COMON/querying/index.htm
 ## How to run SPARQL queries directly
 
 1. Go to [YASGUI](https://yasgui.triply.cc/)
-2. Set the endpoint URL — see which endpoint to use below
+2. Set the endpoint URL (the field at the top of the query tab) to one of the URLs below — see which endpoint to use further down
 3. Paste and run a query from the examples below
+
+Endpoint URLs to use in YASGUI:
+
+| Dataset | Endpoint URL |
+|---------|-------------------------------|
+| COMON | `https://proxy.sparnatural.eu/sparql-proxy/sparql?endpoint=http%3A%2F%2Fsemanticannotations.ijs.si%3A3030%2FCOMON%2Fsparql` |
+| COMON_DMulti-MADS-PB | `https://proxy.sparnatural.eu/sparql-proxy/sparql?endpoint=http%3A%2F%2Fsemanticannotations.ijs.si%3A3030%2FCOMON_DMulti-MADS-PB%2Fsparql` |
+| COMON_MO-CMA-ES | `https://proxy.sparnatural.eu/sparql-proxy/sparql?endpoint=http%3A%2F%2Fsemanticannotations.ijs.si%3A3030%2FCOMON_MO-CMA-ES%2Fsparql` |
 
 **Which endpoint to use:**
 - For all metadata queries (problems, algorithms, experiments, provenance) — use the **COMON** endpoint, as it contains the complete metadata.
@@ -388,7 +396,7 @@ The query covers both with a `UNION`; rows from experiments without iterations h
 
 - The evaluation number (`?evalId`) is the `dc:identifier` of the solution set evaluation.
 - Valid indicator types: `"HV"`, `"IGDPlus"`, `"CV"`, `"ICMOP"`
-- Experiment data is distributed across all three endpoints — send the same query to each and merge the results.
+- Experiment data is distributed across all three endpoints — send the same query to each (switch the endpoint URL in YASGUI to each of the three URLs above) and merge the results.
 - Filter by run (`?runId`) to keep the query fast; without filters, the `ORDER BY` over all data can take several minutes.
 
 ```sparql
