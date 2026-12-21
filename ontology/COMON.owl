@@ -376,7 +376,7 @@
     <!-- http://w3id.org/COMON/COMON_000069 -->
 
     <owl:DatatypeProperty rdf:about="http://w3id.org/COMON/COMON_000069">
-        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000014"/>
+        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000002"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
         <obo:IAO_0000115 xml:lang="en">A data property that specifies the maximum number of solution evaluations allowed during an experiment execution.</obo:IAO_0000115>
         <rdfs:label>maxNumberOfSolutionEvaluations</rdfs:label>
@@ -387,7 +387,7 @@
     <!-- http://w3id.org/COMON/COMON_000070 -->
 
     <owl:DatatypeProperty rdf:about="http://w3id.org/COMON/COMON_000070">
-        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000014"/>
+        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000002"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#duration"/>
         <obo:IAO_0000115 xml:lang="en">A data property that specifies the maximum execution time allowed for a single run of an experiment.</obo:IAO_0000115>
         <rdfs:label>maxTimePerRun</rdfs:label>
@@ -398,7 +398,7 @@
     <!-- http://w3id.org/COMON/COMON_000071 -->
 
     <owl:DatatypeProperty rdf:about="http://w3id.org/COMON/COMON_000071">
-        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000014"/>
+        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000002"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <obo:IAO_0000115 xml:lang="en">A data property that specifies the model or convention used to quantify computational cost in an experiment execution.</obo:IAO_0000115>
         <rdfs:label>costModel</rdfs:label>
@@ -409,7 +409,7 @@
     <!-- http://w3id.org/COMON/COMON_000072 -->
 
     <owl:DatatypeProperty rdf:about="http://w3id.org/COMON/COMON_000072">
-        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000014"/>
+        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000002"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <obo:IAO_0000115 xml:lang="en">A data property that specifies the condition or set of conditions under which an algorithm execution is terminated.</obo:IAO_0000115>
         <rdfs:label>stoppingCriteria</rdfs:label>
@@ -420,7 +420,7 @@
     <!-- http://w3id.org/COMON/COMON_000073 -->
 
     <owl:DatatypeProperty rdf:about="http://w3id.org/COMON/COMON_000073">
-        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000014"/>
+        <rdfs:domain rdf:resource="http://w3id.org/COMON/COMON_000002"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
         <obo:IAO_0000115 xml:lang="en">A data property that specifies the parameter values used for the particular algorithm specified in the experiment.</obo:IAO_0000115>
         <rdfs:label>algorithmParameterSettings</rdfs:label>
@@ -693,26 +693,6 @@
     
 
 
-    <!-- http://w3id.org/COMON/COMON_000009 -->
-
-    <owl:Class rdf:about="http://w3id.org/COMON/COMON_000009">
-        <rdfs:subClassOf rdf:resource="http://w3id.org/COMON/COMON_000008"/>
-        <obo:IAO_0000115 xml:lang="en">A CMO performance indicator implementation that computes an indicator value using the full set of solutions accumulated up to a given point during an algorithm execution (e.g., an archive of all evaluated solutions).</obo:IAO_0000115>
-        <rdfs:label>Up-to-point CMO performance indicator implementation</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://w3id.org/COMON/COMON_000010 -->
-
-    <owl:Class rdf:about="http://w3id.org/COMON/COMON_000010">
-        <rdfs:subClassOf rdf:resource="http://w3id.org/COMON/COMON_000008"/>
-        <obo:IAO_0000115 xml:lang="en">A CMO performance indicator implementation that computes an indicator value using only the current solution set (e.g., the current population) available at a given point during an algorithm execution.</obo:IAO_0000115>
-        <rdfs:label>Current-only CMO performance indicator implementation</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- http://w3id.org/COMON/COMON_000011 -->
 
     <owl:Class rdf:about="http://w3id.org/COMON/COMON_000011">
@@ -868,7 +848,7 @@
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000058"/>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/OBI_0000297"/>
                 <owl:someValuesFrom rdf:resource="http://w3id.org/COMON/COMON_000077"/>
             </owl:Restriction>
         </rdfs:subClassOf>

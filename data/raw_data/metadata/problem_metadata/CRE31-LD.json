@@ -53,9 +53,7 @@
     "Hypervolume":               "COMON:COMON_000020",
     "IGD+":                      "COMON:COMON_000021",
     "TotalConstraintViolation":  "COMON:COMON_000023",
-    "CMOPerformanceIndicatorImplementation": "COMON:COMON_000008",
-    "Up-to-point generation CMO performance indicator implementation": "COMON:COMON_000009",
-    "Current-only generation CMO performance indicator implementation": "COMON:COMON_000010"
+    "CMOPerformanceIndicatorImplementation": "COMON:COMON_000008"
   },
     "@graph":[
       { "@id": "OBO:BFO_0000051",    "@type": "owl:ObjectProperty" },
