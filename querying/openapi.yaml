@@ -33,8 +33,8 @@ info:
     The COMON KB covers **3 benchmark problems** (COBI2-2, CRE31, MW1), **15 algorithms**
     with **16 algorithm implementations** across platforms including PlatEMO, pymoo, jMetal,
     jMetalPy, pycma, pymoode, SciPy, and custom author implementations, and **47 experiments**.
-    For each experiment you can retrieve problem structure, algorithm metadata, experiment
-    settings such as the population size, and per-run performance indicator values
+    For each experiment you can retrieve problem structure, algorithm metadata, and
+    per-run performance indicator values
     (HV, IGD+, CV, ICMOP).
 
     ## Dataset structure
@@ -313,8 +313,7 @@ paths:
       tags: [Experiments]
       summary: List all CMO experiments
       description: |
-        Returns all experiment instances in the COMON KB with their labels and, for
-        population-based algorithms, the population size used in the experiment.
+        Returns all experiment instances in the COMON KB with their labels.
 
         **Example request:**
         ```
@@ -392,6 +391,18 @@ paths:
         Both are returned. Rows without an iteration have an empty `iterationId`. When the
         `iterationId` filter is used, only data with iterations can match.
 
+        Every row also carries the **log mode** and **log level** of its experiment execution,
+        and both can be used as filters:
+        - `logMode` — which solution set the indicators were computed on: `archive` (all solutions
+          evaluated so far) or `population` (the current population). Values from the two modes
+          are not directly comparable.
+        - `logLevel` — how often values were recorded: `final` (once, at the end of the run),
+          `generation` (after every generation), or `evaluation` (after every solution evaluation).
+
+        Combinations present in the KB: archive/evaluation, archive/final, archive/generation,
+        population/final, population/generation. A combination without experiments returns 404
+        with the list of available combinations.
+
         The `indicatorValue` filter uses a comparison operator followed by a number.
         Supported operators: `>=`, `<=`, `>`, `<`, `=`.
 
@@ -401,6 +412,7 @@ paths:
         ```
         GET http://semanticannotations.ijs.si:8080/comon_experiment_data?runId=1&iterationId=1&indicatorType=HV&indicatorValue=>0
         GET http://semanticannotations.ijs.si:8080/comon_experiment_data?runId=1&evalId=5
+        GET http://semanticannotations.ijs.si:8080/comon_experiment_data?runId=1&logMode=population&logLevel=final
         ```
       parameters:
         - name: runId
@@ -425,7 +437,27 @@ paths:
           description: Filter by evaluation number (number of solution evaluations used so far in the run)
           schema:
             type: integer
-          example: 1
+          example: 100
+        - name: logMode
+          in: query
+          required: false
+          description: >
+            Filter by the log mode of the experiment execution: `archive` (indicators computed on
+            all solutions evaluated so far) or `population` (indicators computed on the current population)
+          schema:
+            type: string
+            enum: [archive, population]
+          example: archive
+        - name: logLevel
+          in: query
+          required: false
+          description: >
+            Filter by the log level of the experiment execution: `final` (recorded once, at the end
+            of the run), `generation` (after every generation), or `evaluation` (after every solution evaluation)
+          schema:
+            type: string
+            enum: [final, generation, evaluation]
+          example: generation
         - name: indicatorType
           in: query
           required: false
@@ -456,7 +488,15 @@ paths:
                     items:
                       $ref: "#/components/schemas/ExecutionDataRow"
         "400":
-          description: Invalid `indicatorType` or `indicatorValue` format
+          description: Invalid `indicatorType`, `indicatorValue`, `logMode`, or `logLevel`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "404":
+          description: >
+            No experiment executions with the requested `logMode` / `logLevel` combination;
+            `validValues` lists the available combinations
           content:
             application/json:
               schema:
@@ -544,9 +584,8 @@ components:
     Experiment:
       type: object
       properties:
-        experiment:     { type: string, description: "Full IRI of the experiment individual" }
-        label:          { type: string, description: "Human-readable label, e.g. BiCO_COBI2-2_gen-pop_PlatEMO_experiment" }
-        populationSize: { type: string, nullable: true, description: "Population size used in the experiment (numeric string, e.g. \"100\"); null for algorithms that are not population-based" }
+        experiment: { type: string, description: "Full IRI of the experiment individual" }
+        label:      { type: string, description: "Human-readable label, e.g. BiCO_COBI2-2_gen-pop_PlatEMO_experiment" }
 
     Provenance:
       type: object
@@ -565,6 +604,8 @@ components:
         indicatorValue) contain numeric strings.
       properties:
         experimentExecution: { type: string, description: "IRI of the experiment execution" }
+        logMode:             { type: string, enum: [archive, population], description: "Log mode of the experiment execution: archive (indicators computed on all solutions evaluated so far) or population (computed on the current population)" }
+        logLevel:            { type: string, enum: [final, generation, evaluation], description: "Log level of the experiment execution: final, generation, or evaluation (how often values were recorded)" }
         runId:               { type: string, description: "Run index, e.g. \"1\"" }
         iterationId:         { type: string, nullable: true, description: "Iteration (generation) number within the run, e.g. \"1\"; null for experiments whose algorithm has no iterations" }
         evalId:              { type: string, description: "Evaluation number within the run (solution evaluations used so far), e.g. \"100\"" }

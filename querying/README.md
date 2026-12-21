@@ -84,19 +84,16 @@ ORDER BY ?label
 
 ### List all CMO experiments
 
-Returns each experiment with its population size (`populationSize`, COMON_000090), which is only set for experiments with population-based algorithms.
-
 ```sparql
 PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX owl:   <http://www.w3.org/2002/07/owl#>
 PREFIX COMON: <http://w3id.org/COMON/>
 
-SELECT ?experiment ?label ?populationSize
+SELECT ?experiment ?label
 WHERE {
   ?experiment rdf:type COMON:COMON_000002 ;
               rdfs:label ?label .
-  OPTIONAL { ?experiment COMON:COMON_000090 ?populationSize . }   # populationSize
 }
 ORDER BY ?label
 ```
@@ -399,6 +396,41 @@ The query covers both with a `UNION`; rows from experiments without iterations h
 - Experiment data is distributed across all three endpoints — send the same query to each (switch the endpoint URL in YASGUI to each of the three URLs above) and merge the results.
 - Filter by run (`?runId`) to keep the query fast; without filters, the `ORDER BY` over all data can take several minutes.
 
+**Log mode and log level.** Each experiment execution has a log mode (`hasLogMode`, COMON_000089) and a log level (`hasLogLevel`, COMON_000081):
+
+- Log mode: which solution set the performance indicators were computed on: `archive` (all solutions evaluated so far) or `population` (the current population). Values from the two modes are not directly comparable.
+- Log level: how often values were recorded: `final` (once, at the end of the run), `generation` (after every generation), or `evaluation` (after every solution evaluation).
+
+The query returns both as `?logMode` and `?logLevel`; uncomment the two filters to select a mode and/or level.
+
+Log mode and log level are experiment metadata, so they are stored only in the **COMON** dataset. The two data-only datasets do not contain them, and a single SPARQL query cannot see another dataset (federated `SERVICE` queries are not enabled on this server). When querying across all three endpoints:
+
+| Endpoint | Log mode / level | What to do |
+|---|---|---|
+| **COMON** | stored per execution | use the filters as shown |
+| **COMON_DMulti-MADS-PB** | always archive / evaluation | leave the filters commented out; include this endpoint only if you want archive / evaluation |
+| **COMON_MO-CMA-ES** | always archive / generation | leave the filters commented out; include this endpoint only if you want archive / generation |
+
+The REST API (`/comon_experiment_data?logMode=…&logLevel=…`) handles this automatically: it looks the values up in COMON, queries all three datasets, and returns `logMode` and `logLevel` on every row.
+
+To list the log mode and log level of every experiment execution (COMON endpoint):
+
+```sparql
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX COMON: <http://w3id.org/COMON/>
+
+SELECT ?experimentExecution ?logMode ?logLevel
+WHERE {
+  ?experimentExecution rdf:type COMON:COMON_000014 .
+  OPTIONAL { ?experimentExecution COMON:COMON_000089 ?mode .  ?mode  rdfs:label ?logMode . }    # archive / population
+  OPTIONAL { ?experimentExecution COMON:COMON_000081 ?level . ?level rdfs:label ?logLevel . }   # final / generation / evaluation
+}
+ORDER BY ?logMode ?logLevel ?experimentExecution
+```
+
+Experiment data:
+
 ```sparql
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -409,6 +441,8 @@ PREFIX dc:     <http://purl.org/dc/elements/1.1/>
 PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?experimentExecution
+       ?logMode
+       ?logLevel
        ?runId
        ?iterationId
        ?evalId
@@ -420,6 +454,12 @@ WHERE {
   ?algorithmExecution  rdf:type            COMON:COMON_000006 .
   ?algorithmExecution  dc:identifier       ?runId .
   FILTER(xsd:integer(?runId) = 1)                                #  filter by run
+
+  # ── Log mode and log level of the experiment execution (COMON endpoint only) ──
+  OPTIONAL { ?experimentExecution COMON:COMON_000089 ?mode .  ?mode  rdfs:label ?logMode . }
+  OPTIONAL { ?experimentExecution COMON:COMON_000081 ?level . ?level rdfs:label ?logLevel . }
+  # FILTER(?logMode = "archive")                                 #  filter by log mode: "archive", "population"
+  # FILTER(?logLevel = "generation")                             #  filter by log level: "final", "generation", "evaluation"
 
   # ── Solution evaluation: with or without an iteration ────────────────────
   {
