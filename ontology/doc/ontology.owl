@@ -22,7 +22,7 @@
         <dc:creator xml:lang="en">Anonymous</dc:creator>
         <dc:language xml:lang="en">English</dc:language>
         <dc:title xml:lang="en">COMON - COnstrained Multi-objective optimization ONtology</dc:title>
-        <terms:created>2025-10-01</terms:created>
+        <terms:created>2026-12-23</terms:created>
         <terms:description xml:lang="en">COMON is an ontology for describing constrained multi-objective optimization (CMO): problems with their objectives and constraints, algorithms and their implementations, experiments and their executions, and performance indicators and their values. It provides a shared, machine-readable vocabulary for annotating CMO benchmarking data so that it can be integrated, queried and reused.</terms:description>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <vann:preferredNamespacePrefix>COMON</vann:preferredNamespacePrefix>

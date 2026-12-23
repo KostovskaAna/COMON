@@ -25,7 +25,7 @@
         <owl:versionIRI rdf:resource="http://w3id.org/COMON/1.0.0"/>
         <terms:description xml:lang="en">COMON is an ontology for describing constrained multi-objective optimization (CMO): problems with their objectives and constraints, algorithms and their implementations, experiments and their executions, and performance indicators and their values. It provides a shared, machine-readable vocabulary for annotating CMO benchmarking data so that it can be integrated, queried and reused.</terms:description>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-        <terms:created>2025-10-01</terms:created>
+        <terms:created>2026-12-23</terms:created>
         <vann:preferredNamespacePrefix>COMON</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>http://w3id.org/COMON/</vann:preferredNamespaceUri>
     </owl:Ontology>

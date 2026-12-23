@@ -4,7 +4,7 @@
 <http://w3id.org/COMON/> <http://purl.org/dc/elements/1.1/creator> "Anonymous"@en .
 <http://w3id.org/COMON/> <http://purl.org/dc/elements/1.1/language> "English"@en .
 <http://w3id.org/COMON/> <http://purl.org/dc/elements/1.1/title> "COMON - COnstrained Multi-objective optimization ONtology"@en .
-<http://w3id.org/COMON/> <http://purl.org/dc/terms/created> "2025-10-01" .
+<http://w3id.org/COMON/> <http://purl.org/dc/terms/created> "2026-12-23" .
 <http://w3id.org/COMON/> <http://purl.org/dc/terms/description> "COMON is an ontology for describing constrained multi-objective optimization (CMO): problems with their objectives and constraints, algorithms and their implementations, experiments and their executions, and performance indicators and their values. It provides a shared, machine-readable vocabulary for annotating CMO benchmarking data so that it can be integrated, queried and reused."@en .
 <http://w3id.org/COMON/> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
 <http://w3id.org/COMON/> <http://purl.org/vocab/vann/preferredNamespacePrefix> "COMON" .
