@@ -5,6 +5,9 @@
 @prefix dc:     <http://purl.org/dc/elements/1.1/> .
 @prefix dcat:   <http://www.w3.org/ns/dcat#> .
 @prefix OBO:    <http://purl.obolibrary.org/obo/> .
+@prefix RO:     <http://purl.obolibrary.org/obo/RO_> .
+@prefix IAO:    <http://purl.obolibrary.org/obo/IAO_> .
+@prefix BFO:    <http://purl.obolibrary.org/obo/BFO_> .
 @prefix COMON:  <http://w3id.org/COMON/> .
 @prefix OPTION: <http://w3id.org/ontoopt/> .
 
@@ -141,7 +144,7 @@ COMON:CMOProblemShape
 
     # --- is_concretized_as (Mandatory, exactly 1, CMOProblemImplementation) ---
     sh:property [
-        sh:path OBO:OBI_0000297 ;
+        sh:path RO:0000058 ;
         sh:class COMON:COMON_000077 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -168,7 +171,7 @@ COMON:CMOProblemShape
 
     # --- hasPart: OptimizationObjective (Mandatory, at least 2) ---
     sh:property [
-        sh:path OBO:BFO_0000051 ;
+        sh:path BFO:0000051 ;
         sh:qualifiedValueShape [ sh:class COMON:COMON_000026 ] ;
         sh:qualifiedMinCount 2 ;
         sh:message "A CMOProblem must have at least 2 OptimizationObjectives via hasPart." ;
@@ -176,7 +179,7 @@ COMON:CMOProblemShape
 
     # --- hasPart: OptimizationConstraint (Mandatory, at least 1) ---
     sh:property [
-        sh:path OBO:BFO_0000051 ;
+        sh:path BFO:0000051 ;
         sh:qualifiedValueShape [ sh:class COMON:COMON_000027 ] ;
         sh:qualifiedMinCount 1 ;
         sh:message "A CMOProblem must have at least 1 OptimizationConstraint via hasPart." ;
@@ -184,7 +187,7 @@ COMON:CMOProblemShape
 
     # --- hasPart: ProblemVariable (Mandatory, at least 1) ---
     sh:property [
-        sh:path OBO:BFO_0000051 ;
+        sh:path BFO:0000051 ;
         sh:qualifiedValueShape [
             sh:or (
                 [ sh:class COMON:COMON_000040 ]   # ContinuousProblemVariable
@@ -339,7 +342,7 @@ COMON:ICMOPShape
 
     # --- is_about (Mandatory, exactly 1, CMOProblem) ---
     sh:property [
-        sh:path OBO:IAO_0000136 ;
+        sh:path IAO:0000136 ;
         sh:class COMON:COMON_000018 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -348,7 +351,7 @@ COMON:ICMOPShape
 
     # --- is_concretized_as (Mandatory, exactly 1, CMOPerformanceIndicatorImplementation) ---
     sh:property [
-        sh:path OBO:OBI_0000297 ;
+        sh:path RO:0000058 ;
         sh:class COMON:COMON_000008 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -392,7 +395,7 @@ COMON:HypervolumeShape
 
     # --- is_about (Mandatory, exactly 1, CMOProblem) ---
     sh:property [
-        sh:path OBO:IAO_0000136 ;
+        sh:path IAO:0000136 ;
         sh:class COMON:COMON_000018 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -401,7 +404,7 @@ COMON:HypervolumeShape
 
     # --- is_concretized_as (Mandatory, exactly 1, CMOPerformanceIndicatorImplementation) ---
     sh:property [
-        sh:path OBO:OBI_0000297 ;
+        sh:path RO:0000058 ;
         sh:class COMON:COMON_000008 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -428,7 +431,7 @@ COMON:IGDPlusShape
 
     # --- is_about (Mandatory, exactly 1, CMOProblem) ---
     sh:property [
-        sh:path OBO:IAO_0000136 ;
+        sh:path IAO:0000136 ;
         sh:class COMON:COMON_000018 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -437,7 +440,7 @@ COMON:IGDPlusShape
 
     # --- is_concretized_as (Mandatory, exactly 1, CMOPerformanceIndicatorImplementation) ---
     sh:property [
-        sh:path OBO:OBI_0000297 ;
+        sh:path RO:0000058 ;
         sh:class COMON:COMON_000008 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -464,7 +467,7 @@ COMON:TotalConstraintViolationShape
 
     # --- is_about (Mandatory, exactly 1, CMOProblem) ---
     sh:property [
-        sh:path OBO:IAO_0000136 ;
+        sh:path IAO:0000136 ;
         sh:class COMON:COMON_000018 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -473,7 +476,7 @@ COMON:TotalConstraintViolationShape
 
     # --- is_concretized_as (Mandatory, exactly 1, CMOPerformanceIndicatorImplementation) ---
     sh:property [
-        sh:path OBO:OBI_0000297 ;
+        sh:path RO:0000058 ;
         sh:class COMON:COMON_000008 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -547,7 +550,7 @@ COMON:CMOPerformanceIndicatorImplementationShape
     # --- implementedInLanguage (Optional, 0 or 1, ProgrammingLanguage) ---
     sh:property [
         sh:path COMON:COMON_000068 ;
-        sh:class OBO:IAO_0000025 ;
+        sh:class IAO:0000025 ;
         sh:maxCount 1 ;
         sh:message "CMOPerformanceIndicatorImplementation may have at most one implementedInLanguage linking to a ProgrammingLanguage." ;
     ] .

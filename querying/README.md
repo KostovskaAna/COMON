@@ -301,9 +301,9 @@ WHERE {
 
   OPTIONAL { ?algorithm rdfs:label ?algorithmLabel . }
 
-  # Implementation (has-specified-output OBI_0000297)
+  # Implementation (is concretized as, RO_0000058)
   OPTIONAL {
-    ?algorithm OBO:OBI_0000297 ?implementation .
+    ?algorithm OBO:RO_0000058 ?implementation .
     ?implementation rdfs:label ?implementationLabel .
 
     # Platform that is-about this implementation (IAO_0000136)
@@ -358,8 +358,8 @@ SELECT ?dataset ?version
 WHERE {
   ?experiment rdfs:label "BiCO_COBI2-2_gen-pop_PlatEMO_experiment" .
 
-  ?execution OBO:OBI_0000308 ?implementation .
-  ?experiment OBO:OBI_0000297 ?implementation .
+  ?execution OBO:BFO_0000055 ?implementation .
+  ?experiment OBO:RO_0000058 ?implementation .
   ?execution OBO:OBI_0000299 ?dataset .
 
   OPTIONAL { ?dataset dcat:version      ?version      . }

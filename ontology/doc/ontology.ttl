@@ -1,0 +1,1013 @@
+@prefix : <http://w3id.org/COMON/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://w3id.org/COMON/> .
+
+<http://w3id.org/COMON/> rdf:type owl:Ontology ;
+                          owl:versionIRI <http://w3id.org/COMON/1.0.0> ;
+                          owl:imports <http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl> ;
+                          <http://purl.org/dc/elements/1.1/creator> "Anonymous"@en ;
+                          <http://purl.org/dc/elements/1.1/language> "English"@en ;
+                          <http://purl.org/dc/elements/1.1/title> "COMON - COnstrained Multi-objective optimization ONtology"@en ;
+                          <http://purl.org/dc/terms/created> "2025-10-01" ;
+                          <http://purl.org/dc/terms/description> "COMON is an ontology for describing constrained multi-objective optimization (CMO): problems with their objectives and constraints, algorithms and their implementations, experiments and their executions, and performance indicators and their values. It provides a shared, machine-readable vocabulary for annotating CMO benchmarking data so that it can be integrated, queried and reused."@en ;
+                          <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                          <http://purl.org/vocab/vann/preferredNamespacePrefix> "COMON" ;
+                          <http://purl.org/vocab/vann/preferredNamespaceUri> "http://w3id.org/COMON/" ;
+                          owl:versionInfo "1.0.0"@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/identifier
+<http://purl.org/dc/terms/identifier> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://w3id.org/COMON/COMON_000031
+:COMON_000031 rdf:type owl:AnnotationProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An annotation property that records the number identifying a particular iteration, generation, or step within an algorithm execution."@en ;
+              rdfs:label "algorithm_iteration_number" .
+
+
+###  http://www.w3.org/ns/adms#versionNotes
+<http://www.w3.org/ns/adms#versionNotes> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/ns/dcat#keyword
+<http://www.w3.org/ns/dcat#keyword> rdf:type owl:AnnotationProperty ;
+                                    rdfs:range rdfs:Literal .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#duration
+xsd:duration rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://purl.obolibrary.org/obo/BFO_0000054
+<http://purl.obolibrary.org/obo/BFO_0000054> rdf:type owl:ObjectProperty ;
+                                             rdfs:subPropertyOf owl:topObjectProperty ;
+                                             owl:inverseOf <http://purl.obolibrary.org/obo/BFO_0000055> ;
+                                             rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000017> ;
+                                             rdfs:range <http://purl.obolibrary.org/obo/BFO_0000015> ;
+                                             rdfs:label "realized in" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000055
+<http://purl.obolibrary.org/obo/BFO_0000055> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000015> ;
+                                             rdfs:range <http://purl.obolibrary.org/obo/BFO_0000017> ;
+                                             rdfs:label "realizes" .
+
+
+###  http://purl.obolibrary.org/obo/RO_0000058
+<http://purl.obolibrary.org/obo/RO_0000058> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <http://purl.obolibrary.org/obo/IAO_0000033> ;
+                                            rdfs:label "is concretized as" .
+
+
+###  http://purl.obolibrary.org/obo/RO_0000059
+<http://purl.obolibrary.org/obo/RO_0000059> rdf:type owl:ObjectProperty ;
+                                            owl:inverseOf <http://purl.obolibrary.org/obo/RO_0000058> ;
+                                            rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000020> ;
+                                            rdfs:range <http://purl.obolibrary.org/obo/IAO_0000033> ;
+                                            rdfs:label "concretizes"@en .
+
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:ObjectProperty ;
+                                   rdfs:range <http://xmlns.com/foaf/0.1/Agent> .
+
+
+###  http://purl.org/dc/terms/references
+<http://purl.org/dc/terms/references> rdf:type owl:ObjectProperty ;
+                                      rdfs:domain <https://www.w3.org/ns/dcat#Dataset> ;
+                                      rdfs:range <http://purl.org/dc/terms/BibliographicResource> .
+
+
+###  http://purl.org/dc/terms/relation
+<http://purl.org/dc/terms/relation> rdf:type owl:ObjectProperty ;
+                                    rdfs:domain <https://www.w3.org/ns/dcat#Dataset> ;
+                                    rdfs:range <https://www.w3.org/ns/dcat#Dataset> .
+
+
+###  http://w3id.org/COMON/COMON_000044
+:COMON_000044 rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002350> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an optimization problem to a problem family of which it is a member."@en ;
+              rdfs:label "isMemberOfProblemFamily" .
+
+
+###  http://w3id.org/COMON/COMON_000052
+:COMON_000052 rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002350> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an optimization problem to a problem suite of which it is a member."@en ;
+              rdfs:label "isMemberOfProblemSuite" .
+
+
+###  http://w3id.org/COMON/COMON_000054
+:COMON_000054 rdf:type owl:ObjectProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an optimization constraint to the constraint form that characterizes it."@en ;
+              rdfs:label "hasConstraintForm" .
+
+
+###  http://w3id.org/COMON/COMON_000066
+:COMON_000066 rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf <http://purl.obolibrary.org/obo/RO_0002350> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an algorithm to an algorithm family of which it is a member."@en ;
+              rdfs:label "isMemberOfAlgorithmFamily" .
+
+
+###  http://w3id.org/COMON/COMON_000067
+:COMON_000067 rdf:type owl:ObjectProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an entity to an algorithm with which it is associated or conceptually connected."@en ;
+              rdfs:label "isRelatedToAlgorithm" .
+
+
+###  http://w3id.org/COMON/COMON_000068
+:COMON_000068 rdf:type owl:ObjectProperty ;
+              rdfs:domain <http://purl.obolibrary.org/obo/IAO_0000593> ;
+              rdfs:range <http://purl.obolibrary.org/obo/IAO_0000025> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating a software implementation to the programming language in which it is implemented."@en ;
+              rdfs:label "implementedInLanguage" .
+
+
+###  http://w3id.org/COMON/COMON_000078
+:COMON_000078 rdf:type owl:ObjectProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an entity to another entity that it employs, depends on, or makes use of."@en ;
+              rdfs:label "uses" .
+
+
+###  http://w3id.org/COMON/COMON_000081
+:COMON_000081 rdf:type owl:ObjectProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating a CMO experiment, execution, or logger to the log level it has."@en ;
+              rdfs:label "hasLogLevel" .
+
+
+###  http://w3id.org/COMON/COMON_000089
+:COMON_000089 rdf:type owl:ObjectProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating a CMO experiment execution to the log mode it has, that is, the type of solution set (archive or population) used to compute its performance indicator values. Its counterpart hasLogLevel (COMON_000081) covers the recording frequency." ;
+              rdfs:label "hasLogMode" .
+
+
+###  http://www.w3.org/ns/dcat#contactPoint
+<http://www.w3.org/ns/dcat#contactPoint> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <https://www.w3.org/ns/dcat#Dataset> ;
+                                         rdfs:range <http://www.w3.org/2006/vcard/ns#Individual> ,
+                                                    <http://www.w3.org/2006/vcard/ns#Organization> .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://w3id.org/COMON/COMON_000028
+:COMON_000028 rdf:type owl:DatatypeProperty ;
+              rdfs:range xsd:double ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the minimum value used to normalize an objective or  constraint."@en ;
+              rdfs:label "normalization_min" .
+
+
+###  http://w3id.org/COMON/COMON_000029
+:COMON_000029 rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdfs:range xsd:double ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the maximum value used to normalize an objective or  constraint."@en ;
+              rdfs:label "normalization_max" .
+
+
+###  http://w3id.org/COMON/COMON_000030
+:COMON_000030 rdf:type owl:DatatypeProperty ;
+              rdfs:range xsd:double ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the relative importance assigned to an objective or  constraint."@en ;
+              rdfs:label "weight" .
+
+
+###  http://w3id.org/COMON/COMON_000032
+:COMON_000032 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that indicates whether gradient information is available for an optimization problem."@en ;
+              rdfs:label "gradientAvailability" .
+
+
+###  http://w3id.org/COMON/COMON_000033
+:COMON_000033 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies how many fidelity levels are available in a multi-fidelity optimization problem."@en ;
+              rdfs:label "numberOfFidelityLevels" .
+
+
+###  http://w3id.org/COMON/COMON_000034
+:COMON_000034 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that indicates whether an optimization problem is affected by stochastic noise."@en ;
+              rdfs:label "noise" .
+
+
+###  http://w3id.org/COMON/COMON_000035
+:COMON_000035 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies an approximation of the Pareto front associated with a problem or solution set."@en ;
+              rdfs:label "paretoFrontApproximation" .
+
+
+###  http://w3id.org/COMON/COMON_000036
+:COMON_000036 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies an approximation of the Pareto set associated with a problem or solution set."@en ;
+              rdfs:label "paretoSetApproximation" .
+
+
+###  http://w3id.org/COMON/COMON_000037
+:COMON_000037 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the nadir point, namely the vector of worst objective values among the Pareto-optimal solutions under consideration."@en ;
+              rdfs:label "nadir" .
+
+
+###  http://w3id.org/COMON/COMON_000038
+:COMON_000038 rdf:type owl:DatatypeProperty ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the ideal point, namely the vector of best objective values attainable for each objective under consideration."@en ;
+              rdfs:label "ideal" .
+
+
+###  http://w3id.org/COMON/COMON_000069
+:COMON_000069 rdf:type owl:DatatypeProperty ;
+              rdfs:domain :COMON_000002 ;
+              rdfs:range xsd:integer ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the maximum number of solution evaluations allowed during an experiment execution."@en ;
+              rdfs:label "maxNumberOfSolutionEvaluations" .
+
+
+###  http://w3id.org/COMON/COMON_000070
+:COMON_000070 rdf:type owl:DatatypeProperty ;
+              rdfs:domain :COMON_000002 ;
+              rdfs:range xsd:duration ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the maximum execution time allowed for a single run of an experiment."@en ;
+              rdfs:label "maxTimePerRun" .
+
+
+###  http://w3id.org/COMON/COMON_000071
+:COMON_000071 rdf:type owl:DatatypeProperty ;
+              rdfs:domain :COMON_000002 ;
+              rdfs:range xsd:string ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the model or convention used to quantify computational cost in an experiment execution."@en ;
+              rdfs:label "costModel" .
+
+
+###  http://w3id.org/COMON/COMON_000072
+:COMON_000072 rdf:type owl:DatatypeProperty ;
+              rdfs:domain :COMON_000002 ;
+              rdfs:range xsd:string ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the condition or set of conditions under which an algorithm execution is terminated."@en ;
+              rdfs:label "stoppingCriteria" .
+
+
+###  http://w3id.org/COMON/COMON_000073
+:COMON_000073 rdf:type owl:DatatypeProperty ;
+              rdfs:domain :COMON_000002 ;
+              rdfs:range xsd:string ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the parameter values used for the particular algorithm specified in the experiment."@en ;
+              rdfs:label "algorithmParameterSettings" .
+
+
+###  http://w3id.org/COMON/COMON_000090
+:COMON_000090 rdf:type owl:DatatypeProperty ;
+              rdfs:range xsd:integer ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the number of candidate solutions in the population used by a population-based CMO algorithm during an execution." ;
+              rdfs:label "populationSize" .
+
+
+###  http://w3id.org/ontoopt/has_dimensionality
+<http://w3id.org/ontoopt/has_dimensionality> rdf:type owl:DatatypeProperty .
+
+
+###  http://w3id.org/ontoopt/has_value
+<http://w3id.org/ontoopt/has_value> rdf:type owl:DatatypeProperty ;
+                                    rdfs:range rdfs:Literal .
+
+
+###  http://w3id.org/ontoopt/number_of_constraints
+<http://w3id.org/ontoopt/number_of_constraints> rdf:type owl:DatatypeProperty .
+
+
+###  http://w3id.org/ontoopt/number_of_objectives
+<http://w3id.org/ontoopt/number_of_objectives> rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/2006/vcard/ns#fn
+<http://www.w3.org/2006/vcard/ns#fn> rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/ns/dcat#keyword
+<http://www.w3.org/ns/dcat#keyword> rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/ns/dcat#version
+<http://www.w3.org/ns/dcat#version> rdf:type owl:DatatypeProperty ;
+                                    rdfs:subPropertyOf owl:topDataProperty ;
+                                    rdfs:range rdfs:Literal .
+
+
+###  http://xmlns.com/foaf/0.1/name
+<http://xmlns.com/foaf/0.1/name> rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://purl.obofoundry.org/obo/OBI_0000260
+<http://purl.obofoundry.org/obo/OBI_0000260> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000017> ;
+                                             rdfs:label "plan" .
+
+
+###  http://purl.obolibrary.org/obo/COB_0000035
+<http://purl.obolibrary.org/obo/COB_0000035> rdf:type owl:Class .
+
+
+###  http://purl.obolibrary.org/obo/IAO_0000064
+<http://purl.obolibrary.org/obo/IAO_0000064> rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                               owl:onProperty <http://purl.obolibrary.org/obo/RO_0000058> ;
+                                                               owl:someValuesFrom <http://www.ontodm.com/OntoDM-core/OntoDM_112569>
+                                                             ] .
+
+
+###  http://purl.org/dc/terms/BibliographicResource
+<http://purl.org/dc/terms/BibliographicResource> rdf:type owl:Class .
+
+
+###  http://w3id.org/COMON/COMON_000001
+:COMON_000001 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000064> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000058> ;
+                                owl:someValuesFrom :COMON_000004
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000066 ;
+                                owl:someValuesFrom :COMON_000065
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000067 ;
+                                owl:someValuesFrom :COMON_000001
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An algorithm that is designed to solve constrained multi-objective optimization (CMO) problems by simultaneously optimizing two or more conflicting objective functions subject to one or more constraints, producing a set of feasible trade-off solutions that approximate the constrained Pareto front."@en ;
+              rdfs:label "CMO algorithm"@en ;
+              rdfs:seeAlso "https://w3id.org/BIGOWLAlgorithms/Algorithm"@en .
+
+
+###  http://w3id.org/COMON/COMON_000002
+:COMON_000002 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000104> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000003
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000058> ;
+                                owl:someValuesFrom :COMON_000015
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A planned study in which a CMO algorithm is applied to a multi-objective optimization problem under specified conditions in order to assess, compare, or analyze their behavior and performance."@en ;
+              rdfs:label "CMO experiment"@en ;
+              rdfs:seeAlso "https://w3id.org/moody#Experiment"@en .
+
+
+###  http://w3id.org/COMON/COMON_000003
+:COMON_000003 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000104> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000058> ;
+                                owl:someValuesFrom :COMON_000008
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A measure used to quantify some aspect of the performance of a CMO algorithm or of the quality of the solutions it produces when solving constrained multi-objective optimization problems."@en ;
+              rdfs:label "CMO performance indicator"@en ;
+              rdfs:seeAlso "https://w3id.org/moody#QualityIndicator"@en .
+
+
+###  http://w3id.org/COMON/COMON_000004
+:COMON_000004 rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.ontodm.com/OntoDM-core/OntoDM_112569> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000054> ;
+                                owl:someValuesFrom :COMON_000006
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000059> ;
+                                owl:someValuesFrom :COMON_000001
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A software entity that implements a specific CMO algorithm in a concrete programming language or computational framework."@en ;
+              rdfs:label "CMO algorithm implementation" .
+
+
+###  http://w3id.org/COMON/COMON_000006
+:COMON_000006 rdf:type owl:Class ;
+              rdfs:subClassOf <http://w3id.org/ontoopt/algorithm_execution> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000011
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000012
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000055> ;
+                                owl:someValuesFrom :COMON_000004
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A concrete run of a CMO algorithm implementation on a given CMO problem implementation under specified parameter settings and computational conditions."@en ;
+              rdfs:label "CMO algorithm execution" .
+
+
+###  http://w3id.org/COMON/COMON_000007
+:COMON_000007 rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.ebi.ac.uk/efo/swo/SWO_0000393> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000055> ;
+                                owl:someValuesFrom :COMON_000008
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000299> ;
+                                owl:someValuesFrom :COMON_000013
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A concrete computation in which a CMO performance indicator implementation is applied to one or more solution sets or execution results in order to produce a performance indicator value."@en ;
+              rdfs:label "CMO performance indicator execution" .
+
+
+###  http://w3id.org/COMON/COMON_000008
+:COMON_000008 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obofoundry.org/obo/OBI_0000260> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000054> ;
+                                owl:someValuesFrom :COMON_000007
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000059> ;
+                                owl:someValuesFrom :COMON_000003
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A software entity that implements a specific CMO performance indicator in a concrete programming language or computational framework."@en ;
+              rdfs:label "CMO performance indicator implementation" .
+
+
+###  http://w3id.org/COMON/COMON_000011
+:COMON_000011 rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.ebi.ac.uk/efo/swo/SWO_0000393> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000012
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A single iteration, generation, or step within the execution of a CMO algorithm."@en ;
+              rdfs:label "CMO algorithm generation execution" .
+
+
+###  http://w3id.org/COMON/COMON_000012
+:COMON_000012 rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.ebi.ac.uk/efo/swo/SWO_0000393> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000007
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "The act of computing the objective function values and constraint-related values for a candidate solution of a constrained multi-objective optimization problem."@en ;
+              rdfs:label "CMO solution set evaluation" .
+
+
+###  http://w3id.org/COMON/COMON_000013
+:COMON_000013 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000109> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://w3id.org/ontoopt/has_value> ;
+                                owl:someValuesFrom xsd:double
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A data item representing the value produced by a CMO performance indicator execution."@en ;
+              rdfs:label "CMO performance indicator datum"@en ;
+              rdfs:seeAlso "https://w3id.org/moody#QualityIndicatorValue"@en .
+
+
+###  http://w3id.org/COMON/COMON_000014
+:COMON_000014 rdf:type owl:Class ;
+              rdfs:subClassOf <http://www.ebi.ac.uk/efo/swo/SWO_0000393> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000006
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000293> ;
+                                owl:someValuesFrom :COMON_000017
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000299> ;
+                                owl:someValuesFrom <https://www.w3.org/ns/dcat#Dataset>
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000081 ;
+                                owl:someValuesFrom :COMON_000080
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000089 ;
+                                owl:someValuesFrom :COMON_000086
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A concrete enactment of a CMO experiment implementation in which the specified algorithms, problems, indicators, and settings are actually run."@en ;
+              rdfs:label "CMO experiment execution" .
+
+
+###  http://w3id.org/COMON/COMON_000015
+:COMON_000015 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obofoundry.org/obo/OBI_0000260> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000054> ;
+                                owl:someValuesFrom :COMON_000014
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000059> ;
+                                owl:someValuesFrom :COMON_000002
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A software or workflow entity that specifies and operationalizes how a CMO experiment is to be executed."@en ;
+              rdfs:label "CMO experiment implementation" .
+
+
+###  http://w3id.org/COMON/COMON_000016
+:COMON_000016 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000026
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000044 ;
+                                owl:someValuesFrom :COMON_000043
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A problem in which one seeks values for decision variables that optimize one or more objective functions, possibly subject to constraints."@en ;
+              rdfs:label "Optimization problem" .
+
+
+###  http://w3id.org/COMON/COMON_000017
+:COMON_000017 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000016 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An optimization problem that involves two or more objective functions to be optimized simultaneously."@en ;
+              rdfs:label "Multi-objective optimization problem" .
+
+
+###  http://w3id.org/COMON/COMON_000018
+:COMON_000018 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000017 ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000051> ;
+                                owl:someValuesFrom :COMON_000027
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/RO_0000058> ;
+                                owl:someValuesFrom :COMON_000077
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000052 ;
+                                owl:someValuesFrom :COMON_000053
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A multi-objective optimization problem that includes one or more constraints restricting the feasible decision space."@en ;
+              rdfs:label "CMO problem" ;
+              rdfs:seeAlso "https://w3id.org/BIGOWLProblems/Problem"@en .
+
+
+###  http://w3id.org/COMON/COMON_000019
+:COMON_000019 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000022 ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000293> ;
+                                owl:someValuesFrom :COMON_000075
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that measures solution quality over three separate states: infeasible, feasible but within a region of interest, and feasible within the region of interest."@en ;
+              rdfs:label "ICMOP" .
+
+
+###  http://w3id.org/COMON/COMON_000020
+:COMON_000020 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000024 ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000293> ;
+                                owl:someValuesFrom :COMON_000075
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that measures the size of the objective-space region dominated by a solution set and bounded by a reference point."@en ;
+              rdfs:label "HV" ,
+                         "Hypervolume" .
+
+
+###  http://w3id.org/COMON/COMON_000021
+:COMON_000021 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000024 ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000293> ;
+                                owl:someValuesFrom :COMON_000074
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that measures the average distance from points in a reference set to the nearest solution in an approximation set using the IGD+ distance formulation."@en ;
+              rdfs:label "IGD+" .
+
+
+###  http://w3id.org/COMON/COMON_000022
+:COMON_000022 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000003 ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://purl.obolibrary.org/obo/OBI_0000293> ;
+                                owl:someValuesFrom :COMON_000076
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that captures both objective-space quality and constraint-related aspects of a solution set or algorithm outcome."@en ;
+              rdfs:label "Mixed CMO performance indicator" .
+
+
+###  http://w3id.org/COMON/COMON_000023
+:COMON_000023 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000025 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A measure of the overall amount by which a solution violates the constraints of a constrained optimization problem."@en ;
+              rdfs:label "CV" ,
+                         "Total constraint violation" .
+
+
+###  http://w3id.org/COMON/COMON_000024
+:COMON_000024 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000003 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization objective."@en ;
+              rdfs:label "Objective-specific CMO performance indicator specification" .
+
+
+###  http://w3id.org/COMON/COMON_000025
+:COMON_000025 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000003 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization constraint."@en ;
+              rdfs:label "Constraint-specific CMO performance indicator specification" .
+
+
+###  http://w3id.org/COMON/COMON_000026
+:COMON_000026 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000028 ;
+                                owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                     owl:onDatatype xsd:double ;
+                                                     owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:double
+                                                                            ]
+                                                                            [ xsd:maxInclusive "1.0"^^xsd:double
+                                                                            ]
+                                                                          )
+                                                   ]
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000029 ;
+                                owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                     owl:onDatatype xsd:double ;
+                                                     owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:double
+                                                                            ]
+                                                                            [ xsd:maxInclusive "1.0"^^xsd:double
+                                                                            ]
+                                                                          )
+                                                   ]
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000030 ;
+                                owl:someValuesFrom xsd:double
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A function or criterion whose value is to be minimized or maximized in an optimization problem."@en ;
+              rdfs:label "Optimization objective" .
+
+
+###  http://w3id.org/COMON/COMON_000027
+:COMON_000027 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000054 ;
+                                owl:someValuesFrom :COMON_000046
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000028 ;
+                                owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                     owl:onDatatype xsd:double ;
+                                                     owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:double
+                                                                            ]
+                                                                            [ xsd:maxInclusive "1.0"^^xsd:double
+                                                                            ]
+                                                                          )
+                                                   ]
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000029 ;
+                                owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                     owl:onDatatype xsd:double ;
+                                                     owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:double
+                                                                            ]
+                                                                            [ xsd:maxInclusive "1.0"^^xsd:double
+                                                                            ]
+                                                                          )
+                                                   ]
+                              ] ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty :COMON_000030 ;
+                                owl:someValuesFrom xsd:double
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A function-defined condition that candidate solutions of an optimization problem must satisfy in order to be considered feasible."@en ;
+              rdfs:label "Optimization constraint" .
+
+
+###  http://w3id.org/COMON/COMON_000039
+:COMON_000039 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A decision variable whose value is to be determined in order to define a candidate solution to an optimization problem."@en ;
+              rdfs:label "Problem variable" .
+
+
+###  http://w3id.org/COMON/COMON_000040
+:COMON_000040 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000039 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A problem variable that can take values from a continuous domain."@en ;
+              rdfs:label "Continuous problem variable" .
+
+
+###  http://w3id.org/COMON/COMON_000041
+:COMON_000041 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000039 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A problem variable whose possible values are discrete but possess a natural ordering."@en ;
+              rdfs:label "Ordered problem variable" .
+
+
+###  http://w3id.org/COMON/COMON_000042
+:COMON_000042 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000039 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A problem variable whose possible values are chosen from a set of categories without an inherent numerical ordering."@en ;
+              rdfs:label "Categorical problem variable" .
+
+
+###  http://w3id.org/COMON/COMON_000043
+:COMON_000043 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A collection of optimization problems that share common structural characteristics, generation rules, or intended use."@en ;
+              rdfs:label "Problem family" .
+
+
+###  http://w3id.org/COMON/COMON_000046
+:COMON_000046 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000033> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A class characterizing the mathematical form of an optimization constraint (e.g., equality or inequality)."@en ;
+              rdfs:label "ConstraintForm" .
+
+
+###  http://w3id.org/COMON/COMON_000053
+:COMON_000053 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A class representing a collection of optimization problems assembled and maintained as a benchmark set for experimentation, evaluation, or comparison."@en ;
+              rdfs:label "Problem suite" .
+
+
+###  http://w3id.org/COMON/COMON_000057
+:COMON_000057 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000001 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO algorithm that maintains and updates a single candidate solution at a time during its search process."@en ;
+              rdfs:label "Single-point CMO algorithm" .
+
+
+###  http://w3id.org/COMON/COMON_000058
+:COMON_000058 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000057 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A single-point CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems."@en ;
+              rdfs:label "Single-point CMO algorithm that solves multiple CSOPs" .
+
+
+###  http://w3id.org/COMON/COMON_000059
+:COMON_000059 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000057 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A single-point CMO algorithm that directly searches on the original constrained multi-objective optimization problem rather than decomposing it into multiple constrained single-objective problems."@en ;
+              rdfs:label "Single-point CMO algorithm that solves the original CMOP" .
+
+
+###  http://w3id.org/COMON/COMON_000060
+:COMON_000060 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000001 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO algorithm that maintains and evolves a population of candidate solutions during its search process."@en ;
+              rdfs:label "Population-based CMO algorithm" .
+
+
+###  http://w3id.org/COMON/COMON_000061
+:COMON_000061 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000060 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems."@en ;
+              rdfs:label "Population CMO algorithm that solves multiple CSOPs" .
+
+
+###  http://w3id.org/COMON/COMON_000062
+:COMON_000062 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000060 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that directly searches on the original constrained multi-objective optimization problem."@en ;
+              rdfs:label "Population CMO algorithm that solves the original CMOP" .
+
+
+###  http://w3id.org/COMON/COMON_000063
+:COMON_000063 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000062 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that solves the original constrained multi-objective optimization problem using a sequential search or update strategy."@en ;
+              rdfs:label "Population algorithm that solves the original CMOP sequentially" .
+
+
+###  http://w3id.org/COMON/COMON_000064
+:COMON_000064 rdf:type owl:Class ;
+              rdfs:subClassOf :COMON_000062 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that solves the original constrained multi-objective optimization problem in parallel by dividing the search among multiple subpopulations."@en ;
+              rdfs:label "Population algorithm that solves the original CMOP in parallel (using subpopulations)" .
+
+
+###  http://w3id.org/COMON/COMON_000065
+:COMON_000065 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A class representing collection of algorithms that share common design principles, operators, or methodological characteristics."@en ;
+              rdfs:label "Algorithm family" .
+
+
+###  http://w3id.org/COMON/COMON_000074
+:COMON_000074 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000027> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://w3id.org/ontoopt/has_value> ;
+                                owl:someValuesFrom rdfs:Literal
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A set of solutions, points, or vectors used as a standard of comparison in computing one or more performance indicators."@en ;
+              rdfs:label "Reference set" .
+
+
+###  http://w3id.org/COMON/COMON_000075
+:COMON_000075 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000027> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://w3id.org/ontoopt/has_value> ;
+                                owl:someValuesFrom rdfs:Literal
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A point in objective space used as a parameter or bound in the computation of a performance indicator."@en ;
+              rdfs:label "Reference point" .
+
+
+###  http://w3id.org/COMON/COMON_000076
+:COMON_000076 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000027> ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty <http://w3id.org/ontoopt/has_value> ;
+                                owl:someValuesFrom rdfs:Literal
+                              ] ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A constant parameter, denoted tau, used in the definition or computation of a the ICMOP performance indicator."@en ;
+              rdfs:label "Tau constant" .
+
+
+###  http://w3id.org/COMON/COMON_000077
+:COMON_000077 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obofoundry.org/obo/OBI_0000260> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A software entity that implements a specific constrained multi-objective optimization problem in a concrete programming language or computational framework."@en ;
+              rdfs:label "CMO problem implementation" .
+
+
+###  http://w3id.org/COMON/COMON_000080
+:COMON_000080 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000033> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A class of levels that characterize the amount or granularity of information recorded during a CMO experiment or execution."@en ;
+              rdfs:label "CMO experiment log level" .
+
+
+###  http://w3id.org/COMON/COMON_000086
+:COMON_000086 rdf:type owl:Class ;
+              rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000033> ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "A class of modes that specify which type of solution set is used to compute performance indicator values during a CMO experiment execution. Two modes are distinguished: an archive of all solutions evaluated so far, and the solutions in the current population." ;
+              rdfs:label "CMO experiment log mode" .
+
+
+###  http://w3id.org/ontoopt/algorithm_execution
+<http://w3id.org/ontoopt/algorithm_execution> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://www.ebi.ac.uk/efo/swo/SWO_0000393> ,
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000055> ;
+                                                                owl:someValuesFrom <http://www.ontodm.com/OntoDM-core/OntoDM_112569>
+                                                              ] ;
+                                              rdfs:label "algorithm execution"@en .
+
+
+###  http://www.ebi.ac.uk/efo/swo/SWO_0000393
+<http://www.ebi.ac.uk/efo/swo/SWO_0000393> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://purl.obolibrary.org/obo/COB_0000035> ;
+                                           rdfs:label "information processing"@en .
+
+
+###  http://www.ontodm.com/OntoDM-core/OntoDM_112569
+<http://www.ontodm.com/OntoDM-core/OntoDM_112569> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://purl.obofoundry.org/obo/OBI_0000260> ,
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000054> ;
+                                                                    owl:someValuesFrom <http://w3id.org/ontoopt/algorithm_execution>
+                                                                  ] ,
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty <http://purl.obolibrary.org/obo/RO_0000059> ;
+                                                                    owl:someValuesFrom <http://purl.obolibrary.org/obo/IAO_0000064>
+                                                                  ] ;
+                                                  rdfs:label "algorithm implementation" .
+
+
+###  http://www.w3.org/2006/vcard/ns#Individual
+<http://www.w3.org/2006/vcard/ns#Individual> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://www.w3.org/2006/vcard/ns#Kind> .
+
+
+###  http://www.w3.org/2006/vcard/ns#Kind
+<http://www.w3.org/2006/vcard/ns#Kind> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2006/vcard/ns#Organization
+<http://www.w3.org/2006/vcard/ns#Organization> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://www.w3.org/2006/vcard/ns#Kind> .
+
+
+###  http://xmlns.com/foaf/0.1/Agent
+<http://xmlns.com/foaf/0.1/Agent> rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/Organization
+<http://xmlns.com/foaf/0.1/Organization> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://xmlns.com/foaf/0.1/Agent> .
+
+
+###  http://xmlns.com/foaf/0.1/Person
+<http://xmlns.com/foaf/0.1/Person> rdf:type owl:Class ;
+                                   rdfs:subClassOf <http://xmlns.com/foaf/0.1/Agent> .
+
+
+###  https://www.w3.org/ns/dcat#Dataset
+<https://www.w3.org/ns/dcat#Dataset> rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://w3id.org/COMON/COMON_000048
+:COMON_000048 rdf:type owl:NamedIndividual ,
+                       :COMON_000046 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the ConstraintForm class representing the constraint form in which the constrained expression must equal a specified value."@en ;
+              rdfs:label "equality" .
+
+
+###  http://w3id.org/COMON/COMON_000049
+:COMON_000049 rdf:type owl:NamedIndividual ,
+                       :COMON_000046 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the ConstraintForm class representing the constraint form in which the constrained expression must be less than, greater than, or bounded relative to a specified value."@en ;
+              rdfs:label "inequality" .
+
+
+###  http://w3id.org/COMON/COMON_000082
+:COMON_000082 rdf:type owl:NamedIndividual ,
+                       :COMON_000080 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the 'CMO experiment log level' class representing the log level at which information is recorded only at the final stage or outcome of an execution."@en ;
+              rdfs:label "final" .
+
+
+###  http://w3id.org/COMON/COMON_000083
+:COMON_000083 rdf:type owl:NamedIndividual ,
+                       :COMON_000080 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the 'CMO experiment log level' class representing the log level at which information is recorded at the end of each generation or iteration group during an execution."@en ;
+              rdfs:label "generation" .
+
+
+###  http://w3id.org/COMON/COMON_000084
+:COMON_000084 rdf:type owl:NamedIndividual ,
+                       :COMON_000080 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the 'CMO experiment log level' class representing the log level at which information is recorded for each solution evaluation during an execution."@en ;
+              rdfs:label "evaluation" .
+
+
+###  http://w3id.org/COMON/COMON_000087
+:COMON_000087 rdf:type owl:NamedIndividual ,
+                       :COMON_000086 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the archive, i.e. all solutions evaluated so far during an execution (abbreviated arch in the paper)." ;
+              rdfs:label "archive" .
+
+
+###  http://w3id.org/COMON/COMON_000088
+:COMON_000088 rdf:type owl:NamedIndividual ,
+                       :COMON_000086 ;
+              <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the current population only, i.e. the solutions in the population at that point in the execution (abbreviated pop in the paper)." ;
+              rdfs:label "population" .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

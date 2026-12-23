@@ -1,5 +1,6 @@
 {
     "@context": {
+        "@version": 1.1,
         "owl": "http://www.w3.org/2002/07/owl#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -7,6 +8,9 @@
         "dc": "http://purl.org/dc/elements/1.1/",
         "dcat": "http://www.w3.org/ns/dcat#",
         "OBO": "http://purl.obolibrary.org/obo/",
+        "RO": {"@id": "http://purl.obolibrary.org/obo/RO_", "@prefix": true},
+        "IAO": {"@id": "http://purl.obolibrary.org/obo/IAO_", "@prefix": true},
+        "BFO": {"@id": "http://purl.obolibrary.org/obo/BFO_", "@prefix": true},
         "COMON": "http://w3id.org/COMON/",
         "adms": "http://www.w3.org/ns/adms#",
         "dcterms": "http://purl.org/dc/terms/",
@@ -44,8 +48,8 @@
         },
         "has-specified-output": "OBO:OBI_0000299",
         "has-specified-input": "OBO:OBI_0000293",
-        "is_concretized_as": "OBO:OBI_0000297",
-        "realizes": "OBO:OBI_0000308",
+        "is_concretized_as": "RO:0000058",
+        "realizes": "BFO:0000055",
         "uses": "COMON:COMON_000078",
         "hasLogLevel": "COMON:COMON_000081",
         "hasLogMode": "COMON:COMON_000089"
@@ -90,11 +94,11 @@
             "@type": "owl:ObjectProperty"
         },
         {
-            "@id": "OBO:OBI_0000297",
+            "@id": "RO:0000058",
             "@type": "owl:ObjectProperty"
         },
         {
-            "@id": "OBO:OBI_0000308",
+            "@id": "BFO:0000055",
             "@type": "owl:ObjectProperty"
         },
         {

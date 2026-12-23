@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>COMON - COnstrained Multi-objective optimization ONtology</title>
+
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"http://w3id.org/COMON/","image":"http://vowl.visualdataweb.org/webvowl/#iri=http://w3id.org/COMON/","name":"COMON - COnstrained Multi-objective optimization ONtology", "headline":"COMON (COnstrained Multi-objective optimization ONtology) is an OWL ontology that formally represents the domain of constrained multi-objective optimization (CMO) benchmarking. It captures CMO problems with their objectives and constraints, the algorithms that solve them, the experimental processes through which those algorithms are executed and evaluated, the performance indicators used to assess them, and the provenance of the resulting data. By giving every entity in a CMO dataset a machine-readable, agreed-upon meaning, COMON enables experimental data produced on different platforms to be integrated, queried and compared without manual data matching.", "datePublished":"2025-10-01", "version":"1.0.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Anonymous"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
+<h1>COMON - COnstrained Multi-objective optimization ONtology</h1>
+<h2>Release: 2025-10-01</h2>
+
+
+<dl>
+<dt>This version:</dt>
+<dd><a href="http://w3id.org/COMON/1.0.0">http://w3id.org/COMON/1.0.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="http://w3id.org/COMON/">http://w3id.org/COMON/</a></dd>
+<dt>Revision:</dt>
+<dd>1.0.0</dd>
+<dt>Authors:</dt>
+<dd>Anonymous</dd>
+
+<dt>Imported Ontologies:</dt>
+<dd><a href="http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl">Information Artifact Ontology (IAO)</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-CC%20BY%204.0-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="license" target="_blank">
+<img src="https://licensebuttons.net/l/by/4.0/88x31.png" style="border-width:0" alt="License" />
+</a>
+<br/></dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Anonymous. COMON - COnstrained Multi-objective optimization ONtology. Revision: 1.0.0. Retrieved from: http://w3id.org/COMON/1.0.0</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a><hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification</span>
+</div>
+</div>     <div id="abstract"><h2>Abstract</h2><span class="markdown">
+COMON (COnstrained Multi-objective optimization ONtology) is an OWL ontology that formally represents the domain of constrained multi-objective optimization (CMO) benchmarking. It captures CMO problems with their objectives and constraints, the algorithms that solve them, the experimental processes through which those algorithms are executed and evaluated, the performance indicators used to assess them, and the provenance of the resulting data. By giving every entity in a CMO dataset a machine-readable, agreed-upon meaning, COMON enables experimental data produced on different platforms to be integrated, queried and compared without manual data matching.</span>
+</div>
+<div id="toc"></div> 
+
+<!--INTRODUCTION SECTION-->
+    <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown"><p>Constrained multi-objective optimization (CMO) is concerned with finding solutions that simultaneously optimize multiple conflicting objectives while satisfying a set of constraints. A key part of CMO research is the empirical evaluation of algorithms through benchmarking: running algorithms on benchmark problems, assessing their performance with quality indicators, and systematically comparing the results. Platforms such as pymoo, jMetal, jMetalPy and PlatEMO greatly reduce the effort required to run such experiments, but there is no shared data format or common vocabulary across them, and performance data are rarely accompanied by the metadata needed to interpret them correctly. For example, a hypervolume value is meaningless without knowing the reference point used to compute it. As a result, combining results produced on different platforms or by different researchers remains largely a manual process.</p><p>COMON addresses this by providing a shared vocabulary for describing CMO problems, the algorithms that solve them, the experimental processes through which those algorithms are evaluated, and the provenance of the resulting data. It follows the OBO Foundry principles and reuses established vocabularies, including the Information Artifact Ontology (IAO), the Basic Formal Ontology (BFO), the Relation Ontology (RO), the Ontology for Biomedical Investigations (OBI), Dublin Core Terms (DCTERMS), the Data Catalog Vocabulary (DCAT) and Friend of a Friend (FOAF).</p><p>Central to the design of COMON is a three-layer <i>specification&ndash;implementation&ndash;execution</i> pattern. The <i>specification</i> layer captures the abstract, platform-independent description of an entity (e.g., a CMO algorithm or experiment); the <i>implementation</i> layer represents its software concretization; and the <i>execution</i> layer records the actual computational process carried out at runtime. This separates <i>what</i> is intended from <i>how</i> it is implemented and <i>how</i> it is run, enabling precise provenance tracking and comparisons across heterogeneous implementations of the same algorithm or experiment design.</p><p>The ontology is organized around four interconnected areas: (i) the experiment pipeline, which describes how a CMO experiment is specified, implemented and executed; (ii) the CMO problem and performance indicator representation, which captures the structure of CMO problems and the metrics used to evaluate algorithm performance on them; (iii) the algorithm taxonomy and algorithm metadata; and (iv) the experiment provenance metadata model, which records metadata for experiment outputs.</p></span>
+<div id="namespacedeclarations">
+<h3 id="ns" class="list">Namespace declarations</h3>
+<div id="ns" align="center">
+<table>
+<caption> <a href="#ns"> Table 1</a>: Namespaces used in the document </caption>
+<tbody>
+<tr><td><b>COMON</b></td><td>&lt;http://w3id.org/COMON/&gt;</td></tr>
+<tr><td><b>OntoDM-core</b></td><td>&lt;http://www.ontodm.com/OntoDM-core/&gt;</td></tr>
+<tr><td><b>adms</b></td><td>&lt;http://www.w3.org/ns/adms#&gt;</td></tr>
+<tr><td><b>dc</b></td><td>&lt;http://purl.org/dc/elements/1.1/&gt;</td></tr>
+<tr><td><b>dcat</b></td><td>&lt;http://www.w3.org/ns/dcat#&gt;</td></tr>
+<tr><td><b>dcat1</b></td><td>&lt;https://www.w3.org/ns/dcat#&gt;</td></tr>
+<tr><td><b>foaf</b></td><td>&lt;http://xmlns.com/foaf/0.1/&gt;</td></tr>
+<tr><td><b>ns</b></td><td>&lt;http://www.w3.org/2006/vcard/ns#&gt;</td></tr>
+<tr><td><b>obo</b></td><td>&lt;http://purl.obolibrary.org/obo/&gt;</td></tr>
+<tr><td><b>obo2</b></td><td>&lt;http://purl.obofoundry.org/obo/&gt;</td></tr>
+<tr><td><b>oboInOwl</b></td><td>&lt;http://www.geneontology.org/formats/oboInOwl#&gt;</td></tr>
+<tr><td><b>ontoopt</b></td><td>&lt;http://w3id.org/ontoopt/&gt;</td></tr>
+<tr><td><b>owl</b></td><td>&lt;http://www.w3.org/2002/07/owl#&gt;</td></tr>
+<tr><td><b>protege</b></td><td>&lt;http://protege.stanford.edu/plugins/owl/protege#&gt;</td></tr>
+<tr><td><b>rdf</b></td><td>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</td></tr>
+<tr><td><b>rdfs</b></td><td>&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</td></tr>
+<tr><td><b>swo</b></td><td>&lt;http://www.ebi.ac.uk/efo/swo/&gt;</td></tr>
+<tr><td><b>terms</b></td><td>&lt;http://purl.org/dc/terms/&gt;</td></tr>
+<tr><td><b>vann</b></td><td>&lt;http://purl.org/vocab/vann/&gt;</td></tr>
+<tr><td><b>xml</b></td><td>&lt;http://www.w3.org/XML/1998/namespace&gt;</td></tr>
+<tr><td><b>xsd</b></td><td>&lt;http://www.w3.org/2001/XMLSchema#&gt;</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+  
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">COMON - COnstrained Multi-objective optimization ONtology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#http://w3id.org/ontoopt/algorithm_execution" title="http://w3id.org/ontoopt/algorithm_execution">algorithm execution</a>
+   </li>
+   <li>
+      <a href="#COMON_000065" title="http://w3id.org/COMON/COMON_000065">Algorithm family</a>
+   </li>
+   <li>
+      <a href="#http://www.ontodm.com/OntoDM-core/OntoDM_112569" title="http://www.ontodm.com/OntoDM-core/OntoDM_112569">algorithm implementation</a>
+   </li>
+   <li>
+      <a href="#COMON_000042" title="http://w3id.org/COMON/COMON_000042">Categorical problem variable</a>
+   </li>
+   <li>
+      <a href="#COMON_000001" title="http://w3id.org/COMON/COMON_000001">CMO algorithm</a>
+   </li>
+   <li>
+      <a href="#COMON_000006" title="http://w3id.org/COMON/COMON_000006">CMO algorithm execution</a>
+   </li>
+   <li>
+      <a href="#COMON_000011" title="http://w3id.org/COMON/COMON_000011">CMO algorithm generation execution</a>
+   </li>
+   <li>
+      <a href="#COMON_000004" title="http://w3id.org/COMON/COMON_000004">CMO algorithm implementation</a>
+   </li>
+   <li>
+      <a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a>
+   </li>
+   <li>
+      <a href="#COMON_000014" title="http://w3id.org/COMON/COMON_000014">CMO experiment execution</a>
+   </li>
+   <li>
+      <a href="#COMON_000015" title="http://w3id.org/COMON/COMON_000015">CMO experiment implementation</a>
+   </li>
+   <li>
+      <a href="#COMON_000080" title="http://w3id.org/COMON/COMON_000080">CMO experiment log level</a>
+   </li>
+   <li>
+      <a href="#COMON_000086" title="http://w3id.org/COMON/COMON_000086">CMO experiment log mode</a>
+   </li>
+   <li>
+      <a href="#COMON_000003" title="http://w3id.org/COMON/COMON_000003">CMO performance indicator</a>
+   </li>
+   <li>
+      <a href="#COMON_000013" title="http://w3id.org/COMON/COMON_000013">CMO performance indicator datum</a>
+   </li>
+   <li>
+      <a href="#COMON_000007" title="http://w3id.org/COMON/COMON_000007">CMO performance indicator execution</a>
+   </li>
+   <li>
+      <a href="#COMON_000008" title="http://w3id.org/COMON/COMON_000008">CMO performance indicator implementation</a>
+   </li>
+   <li>
+      <a href="#COMON_000018" title="http://w3id.org/COMON/COMON_000018">CMO problem</a>
+   </li>
+   <li>
+      <a href="#COMON_000077" title="http://w3id.org/COMON/COMON_000077">CMO problem implementation</a>
+   </li>
+   <li>
+      <a href="#COMON_000012" title="http://w3id.org/COMON/COMON_000012">CMO solution set evaluation</a>
+   </li>
+   <li>
+      <a href="#COMON_000025" title="http://w3id.org/COMON/COMON_000025">Constraint-specific CMO performance indicator specification</a>
+   </li>
+   <li>
+      <a href="#COMON_000046" title="http://w3id.org/COMON/COMON_000046">ConstraintForm</a>
+   </li>
+   <li>
+      <a href="#COMON_000040" title="http://w3id.org/COMON/COMON_000040">Continuous problem variable</a>
+   </li>
+   <li>
+      <a href="#COMON_000023" title="http://w3id.org/COMON/COMON_000023">CV</a>
+   </li>
+   <li>
+      <a href="#COMON_000020" title="http://w3id.org/COMON/COMON_000020">HV</a>
+   </li>
+   <li>
+      <a href="#COMON_000019" title="http://w3id.org/COMON/COMON_000019">ICMOP</a>
+   </li>
+   <li>
+      <a href="#COMON_000021" title="http://w3id.org/COMON/COMON_000021">IGD+</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2006/vcard/ns#Individual" title="http://www.w3.org/2006/vcard/ns#Individual">
+         <span>Individual</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a>
+   </li>
+   <li>
+      <a href="#COMON_000022" title="http://w3id.org/COMON/COMON_000022">Mixed CMO performance indicator</a>
+   </li>
+   <li>
+      <a href="#COMON_000017" title="http://w3id.org/COMON/COMON_000017">Multi-objective optimization problem</a>
+   </li>
+   <li>
+      <a href="#COMON_000024" title="http://w3id.org/COMON/COMON_000024">Objective-specific CMO performance indicator specification</a>
+   </li>
+   <li>
+      <a href="#COMON_000027" title="http://w3id.org/COMON/COMON_000027">Optimization constraint</a>
+   </li>
+   <li>
+      <a href="#COMON_000026" title="http://w3id.org/COMON/COMON_000026">Optimization objective</a>
+   </li>
+   <li>
+      <a href="#COMON_000016" title="http://w3id.org/COMON/COMON_000016">Optimization problem</a>
+   </li>
+   <li>
+      <a href="#COMON_000041" title="http://w3id.org/COMON/COMON_000041">Ordered problem variable</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/2006/vcard/ns#Organization" title="http://www.w3.org/2006/vcard/ns#Organization">
+         <span>Organization</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://xmlns.com/foaf/0.1/Organization" title="http://xmlns.com/foaf/0.1/Organization">
+         <span>Organization</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://xmlns.com/foaf/0.1/Person" title="http://xmlns.com/foaf/0.1/Person">
+         <span>Person</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.obofoundry.org/obo/OBI_0000260" title="http://purl.obofoundry.org/obo/OBI_0000260">plan</a>
+   </li>
+   <li>
+      <a href="#COMON_000064" title="http://w3id.org/COMON/COMON_000064">Population algorithm that solves the original CMOP in parallel (using subpopulations)</a>
+   </li>
+   <li>
+      <a href="#COMON_000063" title="http://w3id.org/COMON/COMON_000063">Population algorithm that solves the original CMOP sequentially</a>
+   </li>
+   <li>
+      <a href="#COMON_000061" title="http://w3id.org/COMON/COMON_000061">Population CMO algorithm that solves multiple CSOPs</a>
+   </li>
+   <li>
+      <a href="#COMON_000062" title="http://w3id.org/COMON/COMON_000062">Population CMO algorithm that solves the original CMOP</a>
+   </li>
+   <li>
+      <a href="#COMON_000060" title="http://w3id.org/COMON/COMON_000060">Population-based CMO algorithm</a>
+   </li>
+   <li>
+      <a href="#COMON_000043" title="http://w3id.org/COMON/COMON_000043">Problem family</a>
+   </li>
+   <li>
+      <a href="#COMON_000053" title="http://w3id.org/COMON/COMON_000053">Problem suite</a>
+   </li>
+   <li>
+      <a href="#COMON_000039" title="http://w3id.org/COMON/COMON_000039">Problem variable</a>
+   </li>
+   <li>
+      <a href="#COMON_000075" title="http://w3id.org/COMON/COMON_000075">Reference point</a>
+   </li>
+   <li>
+      <a href="#COMON_000074" title="http://w3id.org/COMON/COMON_000074">Reference set</a>
+   </li>
+   <li>
+      <a href="#COMON_000057" title="http://w3id.org/COMON/COMON_000057">Single-point CMO algorithm</a>
+   </li>
+   <li>
+      <a href="#COMON_000058" title="http://w3id.org/COMON/COMON_000058">Single-point CMO algorithm that solves multiple CSOPs</a>
+   </li>
+   <li>
+      <a href="#COMON_000059" title="http://w3id.org/COMON/COMON_000059">Single-point CMO algorithm that solves the original CMOP</a>
+   </li>
+   <li>
+      <a href="#COMON_000076" title="http://w3id.org/COMON/COMON_000076">Tau constant</a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#http://purl.obolibrary.org/obo/RO_0000059" title="http://purl.obolibrary.org/obo/RO_0000059">concretizes</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/dcat#contactPoint" title="http://www.w3.org/ns/dcat#contactPoint">
+         <span>contact Point</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator">
+         <span>creator</span>
+      </a>
+   </li>
+   <li>
+      <a href="#COMON_000054" title="http://w3id.org/COMON/COMON_000054">hasConstraintForm</a>
+   </li>
+   <li>
+      <a href="#COMON_000081" title="http://w3id.org/COMON/COMON_000081">hasLogLevel</a>
+   </li>
+   <li>
+      <a href="#COMON_000089" title="http://w3id.org/COMON/COMON_000089">hasLogMode</a>
+   </li>
+   <li>
+      <a href="#COMON_000068" title="http://w3id.org/COMON/COMON_000068">implementedInLanguage</a>
+   </li>
+   <li>
+      <a href="#http://purl.obolibrary.org/obo/RO_0000058" title="http://purl.obolibrary.org/obo/RO_0000058">is concretized as</a>
+   </li>
+   <li>
+      <a href="#COMON_000066" title="http://w3id.org/COMON/COMON_000066">isMemberOfAlgorithmFamily</a>
+   </li>
+   <li>
+      <a href="#COMON_000044" title="http://w3id.org/COMON/COMON_000044">isMemberOfProblemFamily</a>
+   </li>
+   <li>
+      <a href="#COMON_000052" title="http://w3id.org/COMON/COMON_000052">isMemberOfProblemSuite</a>
+   </li>
+   <li>
+      <a href="#COMON_000067" title="http://w3id.org/COMON/COMON_000067">isRelatedToAlgorithm</a>
+   </li>
+   <li>
+      <a href="#http://purl.obolibrary.org/obo/BFO_0000054" title="http://purl.obolibrary.org/obo/BFO_0000054">realized in</a>
+   </li>
+   <li>
+      <a href="#http://purl.obolibrary.org/obo/BFO_0000055" title="http://purl.obolibrary.org/obo/BFO_0000055">realizes</a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/references" title="http://purl.org/dc/terms/references">
+         <span>references</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/relation" title="http://purl.org/dc/terms/relation">
+         <span>relation</span>
+      </a>
+   </li>
+   <li>
+      <a href="#COMON_000078" title="http://w3id.org/COMON/COMON_000078">uses</a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#COMON_000073" title="http://w3id.org/COMON/COMON_000073">algorithmParameterSettings</a>
+   </li>
+   <li>
+      <a href="#COMON_000071" title="http://w3id.org/COMON/COMON_000071">costModel</a>
+   </li>
+   <li>
+      <a href="#COMON_000032" title="http://w3id.org/COMON/COMON_000032">gradientAvailability</a>
+   </li>
+   <li>
+      <a href="#http://w3id.org/ontoopt/has_value" title="http://w3id.org/ontoopt/has_value">
+         <span>has value</span>
+      </a>
+   </li>
+   <li>
+      <a href="#COMON_000038" title="http://w3id.org/COMON/COMON_000038">ideal</a>
+   </li>
+   <li>
+      <a href="#COMON_000069" title="http://w3id.org/COMON/COMON_000069">maxNumberOfSolutionEvaluations</a>
+   </li>
+   <li>
+      <a href="#COMON_000070" title="http://w3id.org/COMON/COMON_000070">maxTimePerRun</a>
+   </li>
+   <li>
+      <a href="#COMON_000037" title="http://w3id.org/COMON/COMON_000037">nadir</a>
+   </li>
+   <li>
+      <a href="#COMON_000034" title="http://w3id.org/COMON/COMON_000034">noise</a>
+   </li>
+   <li>
+      <a href="#COMON_000029" title="http://w3id.org/COMON/COMON_000029">normalization_max</a>
+   </li>
+   <li>
+      <a href="#COMON_000028" title="http://w3id.org/COMON/COMON_000028">normalization_min</a>
+   </li>
+   <li>
+      <a href="#COMON_000033" title="http://w3id.org/COMON/COMON_000033">numberOfFidelityLevels</a>
+   </li>
+   <li>
+      <a href="#COMON_000035" title="http://w3id.org/COMON/COMON_000035">paretoFrontApproximation</a>
+   </li>
+   <li>
+      <a href="#COMON_000036" title="http://w3id.org/COMON/COMON_000036">paretoSetApproximation</a>
+   </li>
+   <li>
+      <a href="#COMON_000090" title="http://w3id.org/COMON/COMON_000090">populationSize</a>
+   </li>
+   <li>
+      <a href="#COMON_000072" title="http://w3id.org/COMON/COMON_000072">stoppingCriteria</a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/dcat#version" title="http://www.w3.org/ns/dcat#version">
+         <span>version</span>
+      </a>
+   </li>
+   <li>
+      <a href="#COMON_000030" title="http://w3id.org/COMON/COMON_000030">weight</a>
+   </li>
+</ul>
+<h4>Annotation Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#COMON_000031" title="http://w3id.org/COMON/COMON_000031">algorithm_iteration_number</a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created">
+         <span>created</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description">
+         <span>description</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/identifier" title="http://purl.org/dc/terms/identifier">
+         <span>identifier</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/dcat#keyword" title="http://www.w3.org/ns/dcat#keyword">
+         <span>keyword</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/vocab/vann/preferredNamespacePrefix"
+         title="http://purl.org/vocab/vann/preferredNamespacePrefix">
+         <span>preferred Namespace Prefix</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri">
+         <span>preferred Namespace Uri</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title">
+         <span>title</span>
+      </a>
+   </li>
+   <li>
+      <a href="#http://www.w3.org/ns/adms#versionNotes" title="http://www.w3.org/ns/adms#versionNotes">
+         <span>version Notes</span>
+      </a>
+   </li>
+</ul>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#COMON_000087" title="http://w3id.org/COMON/COMON_000087">archive</a>
+   </li>
+   <li>
+      <a href="#COMON_000048" title="http://w3id.org/COMON/COMON_000048">equality</a>
+   </li>
+   <li>
+      <a href="#COMON_000084" title="http://w3id.org/COMON/COMON_000084">evaluation</a>
+   </li>
+   <li>
+      <a href="#COMON_000082" title="http://w3id.org/COMON/COMON_000082">final</a>
+   </li>
+   <li>
+      <a href="#COMON_000083" title="http://w3id.org/COMON/COMON_000083">generation</a>
+   </li>
+   <li>
+      <a href="#COMON_000049" title="http://w3id.org/COMON/COMON_000049">inequality</a>
+   </li>
+   <li>
+      <a href="#COMON_000088" title="http://w3id.org/COMON/COMON_000088">population</a>
+   </li>
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+  
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">COMON - COnstrained Multi-objective optimization ONtology: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">COMON is an ontology for describing constrained multi-objective optimization (CMO): problems with their objectives and constraints, algorithms and their implementations, experiments and their executions, and performance indicators and their values. It provides a shared, machine-readable vocabulary for annotating CMO benchmarking data so that it can be integrated, queried and reused.</span></div>
+   
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for COMON - COnstrained Multi-objective optimization ONtology classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by COMON - COnstrained Multi-objective optimization ONtology.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  <li><a href="#http://w3id.org/ontoopt/algorithm_execution" title="http://w3id.org/ontoopt/algorithm_execution">algorithm execution</a></li>
+  <li><a href="#COMON_000065" title="http://w3id.org/COMON/COMON_000065">Algorithm family</a></li>
+  <li><a href="#http://www.ontodm.com/OntoDM-core/OntoDM_112569" title="http://www.ontodm.com/OntoDM-core/OntoDM_112569">algorithm implementation</a></li>
+  <li><a href="#COMON_000042" title="http://w3id.org/COMON/COMON_000042">Categorical problem variable</a></li>
+  <li><a href="#COMON_000001" title="http://w3id.org/COMON/COMON_000001">CMO algorithm</a></li>
+  <li><a href="#COMON_000006" title="http://w3id.org/COMON/COMON_000006">CMO algorithm execution</a></li>
+  <li><a href="#COMON_000011" title="http://w3id.org/COMON/COMON_000011">CMO algorithm generation execution</a></li>
+  <li><a href="#COMON_000004" title="http://w3id.org/COMON/COMON_000004">CMO algorithm implementation</a></li>
+  <li><a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a></li>
+  <li><a href="#COMON_000014" title="http://w3id.org/COMON/COMON_000014">CMO experiment execution</a></li>
+  <li><a href="#COMON_000015" title="http://w3id.org/COMON/COMON_000015">CMO experiment implementation</a></li>
+  <li><a href="#COMON_000080" title="http://w3id.org/COMON/COMON_000080">CMO experiment log level</a></li>
+  <li><a href="#COMON_000086" title="http://w3id.org/COMON/COMON_000086">CMO experiment log mode</a></li>
+  <li><a href="#COMON_000003" title="http://w3id.org/COMON/COMON_000003">CMO performance indicator</a></li>
+  <li><a href="#COMON_000013" title="http://w3id.org/COMON/COMON_000013">CMO performance indicator datum</a></li>
+  <li><a href="#COMON_000007" title="http://w3id.org/COMON/COMON_000007">CMO performance indicator execution</a></li>
+  <li><a href="#COMON_000008" title="http://w3id.org/COMON/COMON_000008">CMO performance indicator implementation</a></li>
+  <li><a href="#COMON_000018" title="http://w3id.org/COMON/COMON_000018">CMO problem</a></li>
+  <li><a href="#COMON_000077" title="http://w3id.org/COMON/COMON_000077">CMO problem implementation</a></li>
+  <li><a href="#COMON_000012" title="http://w3id.org/COMON/COMON_000012">CMO solution set evaluation</a></li>
+  <li><a href="#COMON_000025" title="http://w3id.org/COMON/COMON_000025">Constraint-specific CMO performance indicator specification</a></li>
+  <li><a href="#COMON_000046" title="http://w3id.org/COMON/COMON_000046">ConstraintForm</a></li>
+  <li><a href="#COMON_000040" title="http://w3id.org/COMON/COMON_000040">Continuous problem variable</a></li>
+  <li><a href="#COMON_000023" title="http://w3id.org/COMON/COMON_000023">CV</a></li>
+  <li><a href="#COMON_000020" title="http://w3id.org/COMON/COMON_000020">HV</a></li>
+  <li><a href="#COMON_000019" title="http://w3id.org/COMON/COMON_000019">ICMOP</a></li>
+  <li><a href="#COMON_000021" title="http://w3id.org/COMON/COMON_000021">IGD+</a></li>
+  <li><a href="#http://www.w3.org/2006/vcard/ns#Individual" title="http://www.w3.org/2006/vcard/ns#Individual"> <span>Individual</span> </a></li>
+  <li><a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a></li>
+  <li><a href="#COMON_000022" title="http://w3id.org/COMON/COMON_000022">Mixed CMO performance indicator</a></li>
+  <li><a href="#COMON_000017" title="http://w3id.org/COMON/COMON_000017">Multi-objective optimization problem</a></li>
+  <li><a href="#COMON_000024" title="http://w3id.org/COMON/COMON_000024">Objective-specific CMO performance indicator specification</a></li>
+  <li><a href="#COMON_000027" title="http://w3id.org/COMON/COMON_000027">Optimization constraint</a></li>
+  <li><a href="#COMON_000026" title="http://w3id.org/COMON/COMON_000026">Optimization objective</a></li>
+  <li><a href="#COMON_000016" title="http://w3id.org/COMON/COMON_000016">Optimization problem</a></li>
+  <li><a href="#COMON_000041" title="http://w3id.org/COMON/COMON_000041">Ordered problem variable</a></li>
+  <li><a href="#http://www.w3.org/2006/vcard/ns#Organization" title="http://www.w3.org/2006/vcard/ns#Organization"> <span>Organization</span> </a></li>
+  <li><a href="#http://xmlns.com/foaf/0.1/Organization" title="http://xmlns.com/foaf/0.1/Organization"> <span>Organization</span> </a></li>
+  <li><a href="#http://xmlns.com/foaf/0.1/Person" title="http://xmlns.com/foaf/0.1/Person"> <span>Person</span> </a></li>
+  <li><a href="#http://purl.obofoundry.org/obo/OBI_0000260" title="http://purl.obofoundry.org/obo/OBI_0000260">plan</a></li>
+  <li><a href="#COMON_000064" title="http://w3id.org/COMON/COMON_000064">Population algorithm that solves the original CMOP in parallel (using subpopulations)</a></li>
+  <li><a href="#COMON_000063" title="http://w3id.org/COMON/COMON_000063">Population algorithm that solves the original CMOP sequentially</a></li>
+  <li><a href="#COMON_000061" title="http://w3id.org/COMON/COMON_000061">Population CMO algorithm that solves multiple CSOPs</a></li>
+  <li><a href="#COMON_000062" title="http://w3id.org/COMON/COMON_000062">Population CMO algorithm that solves the original CMOP</a></li>
+  <li><a href="#COMON_000060" title="http://w3id.org/COMON/COMON_000060">Population-based CMO algorithm</a></li>
+  <li><a href="#COMON_000043" title="http://w3id.org/COMON/COMON_000043">Problem family</a></li>
+  <li><a href="#COMON_000053" title="http://w3id.org/COMON/COMON_000053">Problem suite</a></li>
+  <li><a href="#COMON_000039" title="http://w3id.org/COMON/COMON_000039">Problem variable</a></li>
+  <li><a href="#COMON_000075" title="http://w3id.org/COMON/COMON_000075">Reference point</a></li>
+  <li><a href="#COMON_000074" title="http://w3id.org/COMON/COMON_000074">Reference set</a></li>
+  <li><a href="#COMON_000057" title="http://w3id.org/COMON/COMON_000057">Single-point CMO algorithm</a></li>
+  <li><a href="#COMON_000058" title="http://w3id.org/COMON/COMON_000058">Single-point CMO algorithm that solves multiple CSOPs</a></li>
+  <li><a href="#COMON_000059" title="http://w3id.org/COMON/COMON_000059">Single-point CMO algorithm that solves the original CMOP</a></li>
+  <li><a href="#COMON_000076" title="http://w3id.org/COMON/COMON_000076">Tau constant</a></li>
+ </ul>
+ <div class="entity" id="http://w3id.org/ontoopt/algorithm_execution">
+  <h3>algorithm execution<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/ontoopt/algorithm_execution</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000006" title="http://w3id.org/COMON/COMON_000006">CMO algorithm execution</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000065">
+  <h3>Algorithm family<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000065</p>
+  <div class="comment">
+   <span class="markdown">A class representing collection of algorithms that share common design principles, operators, or methodological characteristics.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.ontodm.com/OntoDM-core/OntoDM_112569">
+  <h3>algorithm implementation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.ontodm.com/OntoDM-core/OntoDM_112569</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://purl.obofoundry.org/obo/OBI_0000260" title="http://purl.obofoundry.org/obo/OBI_0000260">plan</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000004" title="http://w3id.org/COMON/COMON_000004">CMO algorithm implementation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000042">
+  <h3>Categorical problem variable<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000042</p>
+  <div class="comment">
+   <span class="markdown">A problem variable whose possible values are chosen from a set of categories without an inherent numerical ordering.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000039" title="http://w3id.org/COMON/COMON_000039">Problem variable</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000001">
+  <h3>CMO algorithm<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000001</p>
+  <div class="comment">
+   <span class="markdown">An algorithm that is designed to solve constrained multi-objective optimization (CMO) problems by simultaneously optimizing two or more conflicting objective functions subject to one or more constraints, producing a set of feasible trade-off solutions that approximate the constrained Pareto front.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000064" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000064">I A O 0000064</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000060" title="http://w3id.org/COMON/COMON_000060">Population-based CMO algorithm</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000057" title="http://w3id.org/COMON/COMON_000057">Single-point CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000006">
+  <h3>CMO algorithm execution<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000006</p>
+  <div class="comment">
+   <span class="markdown">A concrete run of a CMO algorithm implementation on a given CMO problem implementation under specified parameter settings and computational conditions.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://w3id.org/ontoopt/algorithm_execution" title="http://w3id.org/ontoopt/algorithm_execution">algorithm execution</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000011">
+  <h3>CMO algorithm generation execution<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000011</p>
+  <div class="comment">
+   <span class="markdown">A single iteration, generation, or step within the execution of a CMO algorithm.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000004">
+  <h3>CMO algorithm implementation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000004</p>
+  <div class="comment">
+   <span class="markdown">A software entity that implements a specific CMO algorithm in a concrete programming language or computational framework.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.ontodm.com/OntoDM-core/OntoDM_112569" title="http://www.ontodm.com/OntoDM-core/OntoDM_112569">algorithm implementation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000002">
+  <h3>CMO experiment<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000002</p>
+  <div class="comment">
+   <span class="markdown">A planned study in which a CMO algorithm is applied to a multi-objective optimization problem under specified conditions in order to assess, compare, or analyze their behavior and performance.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000104" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000104">I A O 0000104</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#COMON_000073" title="http://w3id.org/COMON/COMON_000073">algorithmParameterSettings</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#COMON_000071" title="http://w3id.org/COMON/COMON_000071">costModel</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#COMON_000069" title="http://w3id.org/COMON/COMON_000069">maxNumberOfSolutionEvaluations</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#COMON_000070" title="http://w3id.org/COMON/COMON_000070">maxTimePerRun</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#COMON_000072" title="http://w3id.org/COMON/COMON_000072">stoppingCriteria</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000014">
+  <h3>CMO experiment execution<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000014</p>
+  <div class="comment">
+   <span class="markdown">A concrete enactment of a CMO experiment implementation in which the specified algorithms, problems, indicators, and settings are actually run.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000015">
+  <h3>CMO experiment implementation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000015</p>
+  <div class="comment">
+   <span class="markdown">A software or workflow entity that specifies and operationalizes how a CMO experiment is to be executed.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://purl.obofoundry.org/obo/OBI_0000260" title="http://purl.obofoundry.org/obo/OBI_0000260">plan</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000080">
+  <h3>CMO experiment log level<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000080</p>
+  <div class="comment">
+   <span class="markdown">A class of levels that characterize the amount or granularity of information recorded during a CMO experiment or execution.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000033" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000033">I A O 0000033</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#COMON_000084" title="http://w3id.org/COMON/COMON_000084">evaluation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#COMON_000082" title="http://w3id.org/COMON/COMON_000082">final</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#COMON_000083" title="http://w3id.org/COMON/COMON_000083">generation</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000086">
+  <h3>CMO experiment log mode<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000086</p>
+  <div class="comment">
+   <span class="markdown">A class of modes that specify which type of solution set is used to compute performance indicator values during a CMO experiment execution. Two modes are distinguished: an archive of all solutions evaluated so far, and the solutions in the current population.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000033" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000033">I A O 0000033</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#COMON_000087" title="http://w3id.org/COMON/COMON_000087">archive</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#COMON_000088" title="http://w3id.org/COMON/COMON_000088">population</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000003">
+  <h3>CMO performance indicator<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000003</p>
+  <div class="comment">
+   <span class="markdown">A measure used to quantify some aspect of the performance of a CMO algorithm or of the quality of the solutions it produces when solving constrained multi-objective optimization problems.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000104" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000104">I A O 0000104</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000025" title="http://w3id.org/COMON/COMON_000025">Constraint-specific CMO performance indicator specification</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000022" title="http://w3id.org/COMON/COMON_000022">Mixed CMO performance indicator</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000024" title="http://w3id.org/COMON/COMON_000024">Objective-specific CMO performance indicator specification</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000013">
+  <h3>CMO performance indicator datum<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000013</p>
+  <div class="comment">
+   <span class="markdown">A data item representing the value produced by a CMO performance indicator execution.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000109" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000109">I A O 0000109</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000007">
+  <h3>CMO performance indicator execution<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000007</p>
+  <div class="comment">
+   <span class="markdown">A concrete computation in which a CMO performance indicator implementation is applied to one or more solution sets or execution results in order to produce a performance indicator value.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000008">
+  <h3>CMO performance indicator implementation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000008</p>
+  <div class="comment">
+   <span class="markdown">A software entity that implements a specific CMO performance indicator in a concrete programming language or computational framework.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://purl.obofoundry.org/obo/OBI_0000260" title="http://purl.obofoundry.org/obo/OBI_0000260">plan</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000018">
+  <h3>CMO problem<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000018</p>
+  <div class="comment">
+   <span class="markdown">A multi-objective optimization problem that includes one or more constraints restricting the feasible decision space.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000017" title="http://w3id.org/COMON/COMON_000017">Multi-objective optimization problem</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000077">
+  <h3>CMO problem implementation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000077</p>
+  <div class="comment">
+   <span class="markdown">A software entity that implements a specific constrained multi-objective optimization problem in a concrete programming language or computational framework.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://purl.obofoundry.org/obo/OBI_0000260" title="http://purl.obofoundry.org/obo/OBI_0000260">plan</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000012">
+  <h3>CMO solution set evaluation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000012</p>
+  <div class="comment">
+   <span class="markdown">The act of computing the objective function values and constraint-related values for a candidate solution of a constrained multi-objective optimization problem.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#http://www.ebi.ac.uk/efo/swo/SWO_0000393" title="http://www.ebi.ac.uk/efo/swo/SWO_0000393">information processing</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000025">
+  <h3>Constraint-specific CMO performance indicator specification<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000025</p>
+  <div class="comment">
+   <span class="markdown">A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization constraint.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000003" title="http://w3id.org/COMON/COMON_000003">CMO performance indicator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000023" title="http://w3id.org/COMON/COMON_000023">CV</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000046">
+  <h3>ConstraintForm<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000046</p>
+  <div class="comment">
+   <span class="markdown">A class characterizing the mathematical form of an optimization constraint (e.g., equality or inequality).</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000033" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000033">I A O 0000033</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has members</dt>
+   <dd>
+    <a href="#COMON_000048" title="http://w3id.org/COMON/COMON_000048">equality</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#COMON_000049" title="http://w3id.org/COMON/COMON_000049">inequality</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000040">
+  <h3>Continuous problem variable<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000040</p>
+  <div class="comment">
+   <span class="markdown">A problem variable that can take values from a continuous domain.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000039" title="http://w3id.org/COMON/COMON_000039">Problem variable</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000023">
+  <h3>CV<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000023</p>
+  <div class="comment">
+   <span class="markdown">A measure of the overall amount by which a solution violates the constraints of a constrained optimization problem.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000025" title="http://w3id.org/COMON/COMON_000025">Constraint-specific CMO performance indicator specification</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000020">
+  <h3>HV<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000020</p>
+  <div class="comment">
+   <span class="markdown">A CMO performance indicator that measures the size of the objective-space region dominated by a solution set and bounded by a reference point.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000024" title="http://w3id.org/COMON/COMON_000024">Objective-specific CMO performance indicator specification</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000019">
+  <h3>ICMOP<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000019</p>
+  <div class="comment">
+   <span class="markdown">A CMO performance indicator that measures solution quality over three separate states: infeasible, feasible but within a region of interest, and feasible within the region of interest.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000022" title="http://w3id.org/COMON/COMON_000022">Mixed CMO performance indicator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000021">
+  <h3>IGD+<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000021</p>
+  <div class="comment">
+   <span class="markdown">A CMO performance indicator that measures the average distance from points in a reference set to the nearest solution in an approximation set using the IGD+ distance formulation.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000024" title="http://w3id.org/COMON/COMON_000024">Objective-specific CMO performance indicator specification</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/2006/vcard/ns#Individual">
+  <h3>Individual<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2006/vcard/ns#Individual</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2006/vcard/ns#Kind" target="_blank" title="http://www.w3.org/2006/vcard/ns#Kind">Kind</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/dcat#contactPoint" title="http://www.w3.org/ns/dcat#contactPoint">contact Point</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.ebi.ac.uk/efo/swo/SWO_0000393">
+  <h3>information processing<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.ebi.ac.uk/efo/swo/SWO_0000393</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/COB_0000035" target="_blank" title="http://purl.obolibrary.org/obo/COB_0000035">C O B 0000035</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000011" title="http://w3id.org/COMON/COMON_000011">CMO algorithm generation execution</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000014" title="http://w3id.org/COMON/COMON_000014">CMO experiment execution</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000007" title="http://w3id.org/COMON/COMON_000007">CMO performance indicator execution</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000012" title="http://w3id.org/COMON/COMON_000012">CMO solution set evaluation</a> <sup class="type-c" title="class">c</sup>, <a href="#http://w3id.org/ontoopt/algorithm_execution" title="http://w3id.org/ontoopt/algorithm_execution">algorithm execution</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000022">
+  <h3>Mixed CMO performance indicator<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000022</p>
+  <div class="comment">
+   <span class="markdown">A CMO performance indicator that captures both objective-space quality and constraint-related aspects of a solution set or algorithm outcome.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000003" title="http://w3id.org/COMON/COMON_000003">CMO performance indicator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000019" title="http://w3id.org/COMON/COMON_000019">ICMOP</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000017">
+  <h3>Multi-objective optimization problem<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000017</p>
+  <div class="comment">
+   <span class="markdown">An optimization problem that involves two or more objective functions to be optimized simultaneously.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000016" title="http://w3id.org/COMON/COMON_000016">Optimization problem</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000018" title="http://w3id.org/COMON/COMON_000018">CMO problem</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000024">
+  <h3>Objective-specific CMO performance indicator specification<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000024</p>
+  <div class="comment">
+   <span class="markdown">A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization objective.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000003" title="http://w3id.org/COMON/COMON_000003">CMO performance indicator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000020" title="http://w3id.org/COMON/COMON_000020">HV</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000021" title="http://w3id.org/COMON/COMON_000021">IGD+</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000027">
+  <h3>Optimization constraint<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000027</p>
+  <div class="comment">
+   <span class="markdown">A function-defined condition that candidate solutions of an optimization problem must satisfy in order to be considered feasible.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000026">
+  <h3>Optimization objective<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000026</p>
+  <div class="comment">
+   <span class="markdown">A function or criterion whose value is to be minimized or maximized in an optimization problem.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000016">
+  <h3>Optimization problem<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000016</p>
+  <div class="comment">
+   <span class="markdown">A problem in which one seeks values for decision variables that optimize one or more objective functions, possibly subject to constraints.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000017" title="http://w3id.org/COMON/COMON_000017">Multi-objective optimization problem</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000041">
+  <h3>Ordered problem variable<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000041</p>
+  <div class="comment">
+   <span class="markdown">A problem variable whose possible values are discrete but possess a natural ordering.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000039" title="http://w3id.org/COMON/COMON_000039">Problem variable</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://www.w3.org/2006/vcard/ns#Organization">
+  <h3>Organization<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/2006/vcard/ns#Organization</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/2006/vcard/ns#Kind" target="_blank" title="http://www.w3.org/2006/vcard/ns#Kind">Kind</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#http://www.w3.org/ns/dcat#contactPoint" title="http://www.w3.org/ns/dcat#contactPoint">contact Point</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://xmlns.com/foaf/0.1/Organization">
+  <h3>Organization<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://xmlns.com/foaf/0.1/Organization</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://xmlns.com/foaf/0.1/Agent" target="_blank" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://xmlns.com/foaf/0.1/Person">
+  <h3>Person<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://xmlns.com/foaf/0.1/Person</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://xmlns.com/foaf/0.1/Agent" target="_blank" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://purl.obofoundry.org/obo/OBI_0000260">
+  <h3>plan<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.obofoundry.org/obo/OBI_0000260</p>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/BFO_0000017" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000017">B F O 0000017</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000015" title="http://w3id.org/COMON/COMON_000015">CMO experiment implementation</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000008" title="http://w3id.org/COMON/COMON_000008">CMO performance indicator implementation</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000077" title="http://w3id.org/COMON/COMON_000077">CMO problem implementation</a> <sup class="type-c" title="class">c</sup>, <a href="#http://www.ontodm.com/OntoDM-core/OntoDM_112569" title="http://www.ontodm.com/OntoDM-core/OntoDM_112569">algorithm implementation</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000064">
+  <h3>Population algorithm that solves the original CMOP in parallel (using subpopulations)<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000064</p>
+  <div class="comment">
+   <span class="markdown">A population-based CMO algorithm that solves the original constrained multi-objective optimization problem in parallel by dividing the search among multiple subpopulations.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000062" title="http://w3id.org/COMON/COMON_000062">Population CMO algorithm that solves the original CMOP</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000063">
+  <h3>Population algorithm that solves the original CMOP sequentially<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000063</p>
+  <div class="comment">
+   <span class="markdown">A population-based CMO algorithm that solves the original constrained multi-objective optimization problem using a sequential search or update strategy.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000062" title="http://w3id.org/COMON/COMON_000062">Population CMO algorithm that solves the original CMOP</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000061">
+  <h3>Population CMO algorithm that solves multiple CSOPs<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000061</p>
+  <div class="comment">
+   <span class="markdown">A population-based CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000060" title="http://w3id.org/COMON/COMON_000060">Population-based CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000062">
+  <h3>Population CMO algorithm that solves the original CMOP<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000062</p>
+  <div class="comment">
+   <span class="markdown">A population-based CMO algorithm that directly searches on the original constrained multi-objective optimization problem.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000060" title="http://w3id.org/COMON/COMON_000060">Population-based CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000064" title="http://w3id.org/COMON/COMON_000064">Population algorithm that solves the original CMOP in parallel (using subpopulations)</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000063" title="http://w3id.org/COMON/COMON_000063">Population algorithm that solves the original CMOP sequentially</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000060">
+  <h3>Population-based CMO algorithm<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000060</p>
+  <div class="comment">
+   <span class="markdown">A CMO algorithm that maintains and evolves a population of candidate solutions during its search process.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000001" title="http://w3id.org/COMON/COMON_000001">CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000061" title="http://w3id.org/COMON/COMON_000061">Population CMO algorithm that solves multiple CSOPs</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000062" title="http://w3id.org/COMON/COMON_000062">Population CMO algorithm that solves the original CMOP</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000043">
+  <h3>Problem family<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000043</p>
+  <div class="comment">
+   <span class="markdown">A collection of optimization problems that share common structural characteristics, generation rules, or intended use.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000053">
+  <h3>Problem suite<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000053</p>
+  <div class="comment">
+   <span class="markdown">A class representing a collection of optimization problems assembled and maintained as a benchmark set for experimentation, evaluation, or comparison.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000039">
+  <h3>Problem variable<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000039</p>
+  <div class="comment">
+   <span class="markdown">A decision variable whose value is to be determined in order to define a candidate solution to an optimization problem.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000030" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000030">I A O 0000030</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000042" title="http://w3id.org/COMON/COMON_000042">Categorical problem variable</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000040" title="http://w3id.org/COMON/COMON_000040">Continuous problem variable</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000041" title="http://w3id.org/COMON/COMON_000041">Ordered problem variable</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000075">
+  <h3>Reference point<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000075</p>
+  <div class="comment">
+   <span class="markdown">A point in objective space used as a parameter or bound in the computation of a performance indicator.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000027" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000027">I A O 0000027</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000074">
+  <h3>Reference set<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000074</p>
+  <div class="comment">
+   <span class="markdown">A set of solutions, points, or vectors used as a standard of comparison in computing one or more performance indicators.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000027" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000027">I A O 0000027</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000057">
+  <h3>Single-point CMO algorithm<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000057</p>
+  <div class="comment">
+   <span class="markdown">A CMO algorithm that maintains and updates a single candidate solution at a time during its search process.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000001" title="http://w3id.org/COMON/COMON_000001">CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#COMON_000058" title="http://w3id.org/COMON/COMON_000058">Single-point CMO algorithm that solves multiple CSOPs</a> <sup class="type-c" title="class">c</sup>, <a href="#COMON_000059" title="http://w3id.org/COMON/COMON_000059">Single-point CMO algorithm that solves the original CMOP</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000058">
+  <h3>Single-point CMO algorithm that solves multiple CSOPs<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000058</p>
+  <div class="comment">
+   <span class="markdown">A single-point CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000057" title="http://w3id.org/COMON/COMON_000057">Single-point CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000059">
+  <h3>Single-point CMO algorithm that solves the original CMOP<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000059</p>
+  <div class="comment">
+   <span class="markdown">A single-point CMO algorithm that directly searches on the original constrained multi-objective optimization problem rather than decomposing it into multiple constrained single-objective problems.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#COMON_000057" title="http://w3id.org/COMON/COMON_000057">Single-point CMO algorithm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000076">
+  <h3>Tau constant<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000076</p>
+  <div class="comment">
+   <span class="markdown">A constant parameter, denoted tau, used in the definition or computation of a the ICMOP performance indicator.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000027" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000027">I A O 0000027</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#http://purl.obolibrary.org/obo/RO_0000059" title="http://purl.obolibrary.org/obo/RO_0000059">concretizes</a></li>
+  <li><a href="#http://www.w3.org/ns/dcat#contactPoint" title="http://www.w3.org/ns/dcat#contactPoint"> <span>contact Point</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/creator" title="http://purl.org/dc/terms/creator"> <span>creator</span> </a></li>
+  <li><a href="#COMON_000054" title="http://w3id.org/COMON/COMON_000054">hasConstraintForm</a></li>
+  <li><a href="#COMON_000081" title="http://w3id.org/COMON/COMON_000081">hasLogLevel</a></li>
+  <li><a href="#COMON_000089" title="http://w3id.org/COMON/COMON_000089">hasLogMode</a></li>
+  <li><a href="#COMON_000068" title="http://w3id.org/COMON/COMON_000068">implementedInLanguage</a></li>
+  <li><a href="#http://purl.obolibrary.org/obo/RO_0000058" title="http://purl.obolibrary.org/obo/RO_0000058">is concretized as</a></li>
+  <li><a href="#COMON_000066" title="http://w3id.org/COMON/COMON_000066">isMemberOfAlgorithmFamily</a></li>
+  <li><a href="#COMON_000044" title="http://w3id.org/COMON/COMON_000044">isMemberOfProblemFamily</a></li>
+  <li><a href="#COMON_000052" title="http://w3id.org/COMON/COMON_000052">isMemberOfProblemSuite</a></li>
+  <li><a href="#COMON_000067" title="http://w3id.org/COMON/COMON_000067">isRelatedToAlgorithm</a></li>
+  <li><a href="#http://purl.obolibrary.org/obo/BFO_0000054" title="http://purl.obolibrary.org/obo/BFO_0000054">realized in</a></li>
+  <li><a href="#http://purl.obolibrary.org/obo/BFO_0000055" title="http://purl.obolibrary.org/obo/BFO_0000055">realizes</a></li>
+  <li><a href="#http://purl.org/dc/terms/references" title="http://purl.org/dc/terms/references"> <span>references</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/relation" title="http://purl.org/dc/terms/relation"> <span>relation</span> </a></li>
+  <li><a href="#COMON_000078" title="http://w3id.org/COMON/COMON_000078">uses</a></li>
+ </ul>
+ <div class="entity" id="http://purl.obolibrary.org/obo/RO_0000059">
+  <h3>concretizes<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.obolibrary.org/obo/RO_0000059</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/BFO_0000020" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000020">B F O 0000020</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/IAO_0000033" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000033">I A O 0000033</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#http://purl.obolibrary.org/obo/RO_0000058" title="http://purl.obolibrary.org/obo/RO_0000058">is concretized as</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/dcat#contactPoint">
+  <h3>contact Point<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/dcat#contactPoint</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://www.w3.org/ns/dcat#Dataset" target="_blank" title="https://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#http://www.w3.org/2006/vcard/ns#Individual" title="http://www.w3.org/2006/vcard/ns#Individual">Individual</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dd>
+     <a href="#http://www.w3.org/2006/vcard/ns#Organization" title="http://www.w3.org/2006/vcard/ns#Organization">Organization</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/creator">
+  <h3>creator<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/creator</p>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://xmlns.com/foaf/0.1/Agent" target="_blank" title="http://xmlns.com/foaf/0.1/Agent">Agent</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000054">
+  <h3>hasConstraintForm<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000054</p>
+  <div class="comment">
+   <span class="markdown">An object property relating an optimization constraint to the constraint form that characterizes it.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000081">
+  <h3>hasLogLevel<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000081</p>
+  <div class="comment">
+   <span class="markdown">An object property relating a CMO experiment, execution, or logger to the log level it has.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000089">
+  <h3>hasLogMode<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000089</p>
+  <div class="comment">
+   <span class="markdown">An object property relating a CMO experiment execution to the log mode it has, that is, the type of solution set (archive or population) used to compute its performance indicator values. Its counterpart hasLogLevel (COMON_000081) covers the recording frequency.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000068">
+  <h3>implementedInLanguage<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000068</p>
+  <div class="comment">
+   <span class="markdown">An object property relating a software implementation to the programming language in which it is implemented.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/IAO_0000593" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000593">I A O 0000593</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/IAO_0000025" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000025">I A O 0000025</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.obolibrary.org/obo/RO_0000058">
+  <h3>is concretized as<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.obolibrary.org/obo/RO_0000058</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/IAO_0000033" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000033">I A O 0000033</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#http://purl.obolibrary.org/obo/RO_0000059" title="http://purl.obolibrary.org/obo/RO_0000059">concretizes</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000066">
+  <h3>isMemberOfAlgorithmFamily<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000066</p>
+  <div class="comment">
+   <span class="markdown">An object property relating an algorithm to an algorithm family of which it is a member.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/RO_0002350" target="_blank" title="http://purl.obolibrary.org/obo/RO_0002350">R O 0002350</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000044">
+  <h3>isMemberOfProblemFamily<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000044</p>
+  <div class="comment">
+   <span class="markdown">An object property relating an optimization problem to a problem family of which it is a member.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/RO_0002350" target="_blank" title="http://purl.obolibrary.org/obo/RO_0002350">R O 0002350</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000052">
+  <h3>isMemberOfProblemSuite<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000052</p>
+  <div class="comment">
+   <span class="markdown">An object property relating an optimization problem to a problem suite of which it is a member.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/RO_0002350" target="_blank" title="http://purl.obolibrary.org/obo/RO_0002350">R O 0002350</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000067">
+  <h3>isRelatedToAlgorithm<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000067</p>
+  <div class="comment">
+   <span class="markdown">An object property relating an entity to an algorithm with which it is associated or conceptually connected.</span>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.obolibrary.org/obo/BFO_0000054">
+  <h3>realized in<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.obolibrary.org/obo/BFO_0000054</p>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topObjectProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topObjectProperty">top Object Property</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/BFO_0000017" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000017">B F O 0000017</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/BFO_0000015" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000015">B F O 0000015</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#http://purl.obolibrary.org/obo/BFO_0000055" title="http://purl.obolibrary.org/obo/BFO_0000055">realizes</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.obolibrary.org/obo/BFO_0000055">
+  <h3>realizes<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.obolibrary.org/obo/BFO_0000055</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/BFO_0000015" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000015">B F O 0000015</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://purl.obolibrary.org/obo/BFO_0000017" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000017">B F O 0000017</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#http://purl.obolibrary.org/obo/BFO_0000054" title="http://purl.obolibrary.org/obo/BFO_0000054">realized in</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/references">
+  <h3>references<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/references</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://www.w3.org/ns/dcat#Dataset" target="_blank" title="https://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://purl.org/dc/terms/BibliographicResource" target="_blank" title="http://purl.org/dc/terms/BibliographicResource">Bibliographic Resource</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/relation">
+  <h3>relation<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/relation</p>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="https://www.w3.org/ns/dcat#Dataset" target="_blank" title="https://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="https://www.w3.org/ns/dcat#Dataset" target="_blank" title="https://www.w3.org/ns/dcat#Dataset">Dataset</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000078">
+  <h3>uses<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000078</p>
+  <div class="comment">
+   <span class="markdown">An object property relating an entity to another entity that it employs, depends on, or makes use of.</span>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+  <li><a href="#COMON_000073" title="http://w3id.org/COMON/COMON_000073">algorithmParameterSettings</a></li>
+  <li><a href="#COMON_000071" title="http://w3id.org/COMON/COMON_000071">costModel</a></li>
+  <li><a href="#COMON_000032" title="http://w3id.org/COMON/COMON_000032">gradientAvailability</a></li>
+  <li><a href="#http://w3id.org/ontoopt/has_value" title="http://w3id.org/ontoopt/has_value"> <span>has value</span> </a></li>
+  <li><a href="#COMON_000038" title="http://w3id.org/COMON/COMON_000038">ideal</a></li>
+  <li><a href="#COMON_000069" title="http://w3id.org/COMON/COMON_000069">maxNumberOfSolutionEvaluations</a></li>
+  <li><a href="#COMON_000070" title="http://w3id.org/COMON/COMON_000070">maxTimePerRun</a></li>
+  <li><a href="#COMON_000037" title="http://w3id.org/COMON/COMON_000037">nadir</a></li>
+  <li><a href="#COMON_000034" title="http://w3id.org/COMON/COMON_000034">noise</a></li>
+  <li><a href="#COMON_000029" title="http://w3id.org/COMON/COMON_000029">normalization_max</a></li>
+  <li><a href="#COMON_000028" title="http://w3id.org/COMON/COMON_000028">normalization_min</a></li>
+  <li><a href="#COMON_000033" title="http://w3id.org/COMON/COMON_000033">numberOfFidelityLevels</a></li>
+  <li><a href="#COMON_000035" title="http://w3id.org/COMON/COMON_000035">paretoFrontApproximation</a></li>
+  <li><a href="#COMON_000036" title="http://w3id.org/COMON/COMON_000036">paretoSetApproximation</a></li>
+  <li><a href="#COMON_000090" title="http://w3id.org/COMON/COMON_000090">populationSize</a></li>
+  <li><a href="#COMON_000072" title="http://w3id.org/COMON/COMON_000072">stoppingCriteria</a></li>
+  <li><a href="#http://www.w3.org/ns/dcat#version" title="http://www.w3.org/ns/dcat#version"> <span>version</span> </a></li>
+  <li><a href="#COMON_000030" title="http://w3id.org/COMON/COMON_000030">weight</a></li>
+ </ul>
+ <div class="entity" id="COMON_000073">
+  <h3>algorithmParameterSettings<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000073</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the parameter values used for the particular algorithm specified in the experiment.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000071">
+  <h3>costModel<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000071</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the model or convention used to quantify computational cost in an experiment execution.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000032">
+  <h3>gradientAvailability<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000032</p>
+  <div class="comment">
+   <span class="markdown">A data property that indicates whether gradient information is available for an optimization problem.</span>
+  </div>
+ </div>
+ <div class="entity" id="http://w3id.org/ontoopt/has_value">
+  <h3>has value<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/ontoopt/has_value</p>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000038">
+  <h3>ideal<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000038</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the ideal point, namely the vector of best objective values attainable for each objective under consideration.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000069">
+  <h3>maxNumberOfSolutionEvaluations<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000069</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the maximum number of solution evaluations allowed during an experiment execution.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000070">
+  <h3>maxTimePerRun<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000070</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the maximum execution time allowed for a single run of an experiment.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#duration" target="_blank" title="http://www.w3.org/2001/XMLSchema#duration">duration</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000037">
+  <h3>nadir<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000037</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the nadir point, namely the vector of worst objective values among the Pareto-optimal solutions under consideration.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000034">
+  <h3>noise<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000034</p>
+  <div class="comment">
+   <span class="markdown">A data property that indicates whether an optimization problem is affected by stochastic noise.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000029">
+  <h3>normalization_max<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000029</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the maximum value used to normalize an objective or constraint.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000028">
+  <h3>normalization_min<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000028</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the minimum value used to normalize an objective or constraint.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000033">
+  <h3>numberOfFidelityLevels<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000033</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies how many fidelity levels are available in a multi-fidelity optimization problem.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000035">
+  <h3>paretoFrontApproximation<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000035</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies an approximation of the Pareto front associated with a problem or solution set.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000036">
+  <h3>paretoSetApproximation<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000036</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies an approximation of the Pareto set associated with a problem or solution set.</span>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000090">
+  <h3>populationSize<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000090</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the number of candidate solutions in the population used by a population-based CMO algorithm during an execution.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000072">
+  <h3>stoppingCriteria<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000072</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the condition or set of conditions under which an algorithm execution is terminated.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#COMON_000002" title="http://w3id.org/COMON/COMON_000002">CMO experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/dcat#version">
+  <h3>version<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/dcat#version</p>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/2002/07/owl#topDataProperty" target="_blank" title="http://www.w3.org/2002/07/owl#topDataProperty">top Data Property</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="COMON_000030">
+  <h3>weight<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000030</p>
+  <div class="comment">
+   <span class="markdown">A data property that specifies the relative importance assigned to an objective or constraint.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="annotationproperties">
+ <h3 id="annotationproperties" class="list">Annotation Properties</h3>
+ <ul class="hlist">
+  <li><a href="#COMON_000031" title="http://w3id.org/COMON/COMON_000031">algorithm_iteration_number</a></li>
+  <li><a href="#http://purl.org/dc/terms/created" title="http://purl.org/dc/terms/created"> <span>created</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/description" title="http://purl.org/dc/terms/description"> <span>description</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/identifier" title="http://purl.org/dc/terms/identifier"> <span>identifier</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/dcat#keyword" title="http://www.w3.org/ns/dcat#keyword"> <span>keyword</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespacePrefix" title="http://purl.org/vocab/vann/preferredNamespacePrefix"> <span>preferred Namespace Prefix</span> </a></li>
+  <li><a href="#http://purl.org/vocab/vann/preferredNamespaceUri" title="http://purl.org/vocab/vann/preferredNamespaceUri"> <span>preferred Namespace Uri</span> </a></li>
+  <li><a href="#http://purl.org/dc/terms/title" title="http://purl.org/dc/terms/title"> <span>title</span> </a></li>
+  <li><a href="#http://www.w3.org/ns/adms#versionNotes" title="http://www.w3.org/ns/adms#versionNotes"> <span>version Notes</span> </a></li>
+ </ul>
+ <div class="entity" id="COMON_000031">
+  <h3>algorithm_iteration_number<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000031</p>
+  <div class="comment">
+   <span class="markdown">An annotation property that records the number identifying a particular iteration, generation, or step within an algorithm execution.</span>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/created">
+  <h3>created<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/created</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/description">
+  <h3>description<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/description</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/identifier">
+  <h3>identifier<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/identifier</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/dcat#keyword">
+  <h3>keyword<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/dcat#keyword</p>
+  <div class="description">
+   <dl>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+    <dt>is also defined as</dt>
+    <dd>data property</dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespacePrefix">
+  <h3>preferred Namespace Prefix<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespacePrefix</p>
+ </div>
+ <div class="entity" id="http://purl.org/vocab/vann/preferredNamespaceUri">
+  <h3>preferred Namespace Uri<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/vocab/vann/preferredNamespaceUri</p>
+ </div>
+ <div class="entity" id="http://purl.org/dc/terms/title">
+  <h3>title<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.org/dc/terms/title</p>
+ </div>
+ <div class="entity" id="http://www.w3.org/ns/adms#versionNotes">
+  <h3>version Notes<sup class="type-ap" title="annotation property">ap</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#annotationproperties">Annotation Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://www.w3.org/ns/adms#versionNotes</p>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+  <li><a href="#COMON_000087" title="http://w3id.org/COMON/COMON_000087">archive</a></li>
+  <li><a href="#COMON_000048" title="http://w3id.org/COMON/COMON_000048">equality</a></li>
+  <li><a href="#COMON_000084" title="http://w3id.org/COMON/COMON_000084">evaluation</a></li>
+  <li><a href="#COMON_000082" title="http://w3id.org/COMON/COMON_000082">final</a></li>
+  <li><a href="#COMON_000083" title="http://w3id.org/COMON/COMON_000083">generation</a></li>
+  <li><a href="#COMON_000049" title="http://w3id.org/COMON/COMON_000049">inequality</a></li>
+  <li><a href="#COMON_000088" title="http://w3id.org/COMON/COMON_000088">population</a></li>
+ </ul>
+ <div class="entity" id="COMON_000087">
+  <h3>archive<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000087</p>
+  <div class="comment">
+   <span class="markdown">An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the archive, i.e. all solutions evaluated so far during an execution (abbreviated arch in the paper).</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000086" title="http://w3id.org/COMON/COMON_000086">CMO experiment log mode</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the archive, i.e. all solutions evaluated so far during an execution (abbreviated arch in the paper)."</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000048">
+  <h3>equality<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000048</p>
+  <div class="comment">
+   <span class="markdown">An individual of the ConstraintForm class representing the constraint form in which the constrained expression must equal a specified value.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000046" title="http://w3id.org/COMON/COMON_000046">ConstraintForm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the ConstraintForm class representing the constraint form in which the constrained expression must equal a specified value."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000084">
+  <h3>evaluation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000084</p>
+  <div class="comment">
+   <span class="markdown">An individual of the 'CMO experiment log level' class representing the log level at which information is recorded for each solution evaluation during an execution.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000080" title="http://w3id.org/COMON/COMON_000080">CMO experiment log level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the 'CMO experiment log level' class representing the log level at which information is recorded for each solution evaluation during an execution."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000082">
+  <h3>final<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000082</p>
+  <div class="comment">
+   <span class="markdown">An individual of the 'CMO experiment log level' class representing the log level at which information is recorded only at the final stage or outcome of an execution.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000080" title="http://w3id.org/COMON/COMON_000080">CMO experiment log level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the 'CMO experiment log level' class representing the log level at which information is recorded only at the final stage or outcome of an execution."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000083">
+  <h3>generation<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000083</p>
+  <div class="comment">
+   <span class="markdown">An individual of the 'CMO experiment log level' class representing the log level at which information is recorded at the end of each generation or iteration group during an execution.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000080" title="http://w3id.org/COMON/COMON_000080">CMO experiment log level</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the 'CMO experiment log level' class representing the log level at which information is recorded at the end of each generation or iteration group during an execution."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000049">
+  <h3>inequality<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000049</p>
+  <div class="comment">
+   <span class="markdown">An individual of the ConstraintForm class representing the constraint form in which the constrained expression must be less than, greater than, or bounded relative to a specified value.</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000046" title="http://w3id.org/COMON/COMON_000046">ConstraintForm</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the ConstraintForm class representing the constraint form in which the constrained expression must be less than, greater than, or bounded relative to a specified value."@en</span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="COMON_000088">
+  <h3>population<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://w3id.org/COMON/COMON_000088</p>
+  <div class="comment">
+   <span class="markdown">An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the current population only, i.e. the solutions in the population at that point in the execution (abbreviated pop in the paper).</span>
+  </div>
+  <dl class="description">
+   <dt>belongs to</dt>
+   <dd>
+    <a href="#COMON_000086" title="http://w3id.org/COMON/COMON_000086">CMO experiment log mode</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/IAO_0000115" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000115">I A O 0000115</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the current population only, i.e. the solutions in the population at that point in the execution (abbreviated pop in the paper)."</span>
+   </dd>
+  </dl>
+ </div>
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+</div>
+</div>
+</div>
+    
+
+<!--REFERENCES SECTION-->
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,932 @@
+<http://w3id.org/COMON/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://w3id.org/COMON/> <http://www.w3.org/2002/07/owl#versionIRI> <http://w3id.org/COMON/1.0.0> .
+<http://w3id.org/COMON/> <http://www.w3.org/2002/07/owl#imports> <http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl> .
+<http://w3id.org/COMON/> <http://purl.org/dc/elements/1.1/creator> "Anonymous"@en .
+<http://w3id.org/COMON/> <http://purl.org/dc/elements/1.1/language> "English"@en .
+<http://w3id.org/COMON/> <http://purl.org/dc/elements/1.1/title> "COMON - COnstrained Multi-objective optimization ONtology"@en .
+<http://w3id.org/COMON/> <http://purl.org/dc/terms/created> "2025-10-01" .
+<http://w3id.org/COMON/> <http://purl.org/dc/terms/description> "COMON is an ontology for describing constrained multi-objective optimization (CMO): problems with their objectives and constraints, algorithms and their implementations, experiments and their executions, and performance indicators and their values. It provides a shared, machine-readable vocabulary for annotating CMO benchmarking data so that it can be integrated, queried and reused."@en .
+<http://w3id.org/COMON/> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<http://w3id.org/COMON/> <http://purl.org/vocab/vann/preferredNamespacePrefix> "COMON" .
+<http://w3id.org/COMON/> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://w3id.org/COMON/" .
+<http://w3id.org/COMON/> <http://www.w3.org/2002/07/owl#versionInfo> "1.0.0"@en .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/identifier
+<http://purl.org/dc/terms/identifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://w3id.org/COMON/COMON_000031
+<http://w3id.org/COMON/COMON_000031> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://w3id.org/COMON/COMON_000031> <http://purl.obolibrary.org/obo/IAO_0000115> "An annotation property that records the number identifying a particular iteration, generation, or step within an algorithm execution."@en .
+<http://w3id.org/COMON/COMON_000031> <http://www.w3.org/2000/01/rdf-schema#label> "algorithm_iteration_number" .
+# 
+# http://www.w3.org/ns/adms#versionNotes
+<http://www.w3.org/ns/adms#versionNotes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://www.w3.org/ns/dcat#keyword
+<http://www.w3.org/ns/dcat#keyword> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://www.w3.org/ns/dcat#keyword> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#duration
+<http://www.w3.org/2001/XMLSchema#duration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://purl.obolibrary.org/obo/BFO_0000054
+<http://purl.obolibrary.org/obo/BFO_0000054> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.obolibrary.org/obo/BFO_0000054> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
+<http://purl.obolibrary.org/obo/BFO_0000054> <http://www.w3.org/2002/07/owl#inverseOf> <http://purl.obolibrary.org/obo/BFO_0000055> .
+<http://purl.obolibrary.org/obo/BFO_0000054> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/BFO_0000017> .
+<http://purl.obolibrary.org/obo/BFO_0000054> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/BFO_0000015> .
+<http://purl.obolibrary.org/obo/BFO_0000054> <http://www.w3.org/2000/01/rdf-schema#label> "realized in" .
+# 
+# http://purl.obolibrary.org/obo/BFO_0000055
+<http://purl.obolibrary.org/obo/BFO_0000055> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.obolibrary.org/obo/BFO_0000055> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/BFO_0000015> .
+<http://purl.obolibrary.org/obo/BFO_0000055> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/BFO_0000017> .
+<http://purl.obolibrary.org/obo/BFO_0000055> <http://www.w3.org/2000/01/rdf-schema#label> "realizes" .
+# 
+# http://purl.obolibrary.org/obo/RO_0000058
+<http://purl.obolibrary.org/obo/RO_0000058> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.obolibrary.org/obo/RO_0000058> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/IAO_0000033> .
+<http://purl.obolibrary.org/obo/RO_0000058> <http://www.w3.org/2000/01/rdf-schema#label> "is concretized as" .
+# 
+# http://purl.obolibrary.org/obo/RO_0000059
+<http://purl.obolibrary.org/obo/RO_0000059> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.obolibrary.org/obo/RO_0000059> <http://www.w3.org/2002/07/owl#inverseOf> <http://purl.obolibrary.org/obo/RO_0000058> .
+<http://purl.obolibrary.org/obo/RO_0000059> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/BFO_0000020> .
+<http://purl.obolibrary.org/obo/RO_0000059> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/IAO_0000033> .
+<http://purl.obolibrary.org/obo/RO_0000059> <http://www.w3.org/2000/01/rdf-schema#label> "concretizes"@en .
+# 
+# http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.org/dc/terms/creator> <http://www.w3.org/2000/01/rdf-schema#range> <http://xmlns.com/foaf/0.1/Agent> .
+# 
+# http://purl.org/dc/terms/references
+<http://purl.org/dc/terms/references> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.org/dc/terms/references> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.w3.org/ns/dcat#Dataset> .
+<http://purl.org/dc/terms/references> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.org/dc/terms/BibliographicResource> .
+# 
+# http://purl.org/dc/terms/relation
+<http://purl.org/dc/terms/relation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://purl.org/dc/terms/relation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.w3.org/ns/dcat#Dataset> .
+<http://purl.org/dc/terms/relation> <http://www.w3.org/2000/01/rdf-schema#range> <https://www.w3.org/ns/dcat#Dataset> .
+# 
+# http://w3id.org/COMON/COMON_000044
+<http://w3id.org/COMON/COMON_000044> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000044> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.obolibrary.org/obo/RO_0002350> .
+<http://w3id.org/COMON/COMON_000044> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an optimization problem to a problem family of which it is a member."@en .
+<http://w3id.org/COMON/COMON_000044> <http://www.w3.org/2000/01/rdf-schema#label> "isMemberOfProblemFamily" .
+# 
+# http://w3id.org/COMON/COMON_000052
+<http://w3id.org/COMON/COMON_000052> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000052> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.obolibrary.org/obo/RO_0002350> .
+<http://w3id.org/COMON/COMON_000052> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an optimization problem to a problem suite of which it is a member."@en .
+<http://w3id.org/COMON/COMON_000052> <http://www.w3.org/2000/01/rdf-schema#label> "isMemberOfProblemSuite" .
+# 
+# http://w3id.org/COMON/COMON_000054
+<http://w3id.org/COMON/COMON_000054> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000054> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an optimization constraint to the constraint form that characterizes it."@en .
+<http://w3id.org/COMON/COMON_000054> <http://www.w3.org/2000/01/rdf-schema#label> "hasConstraintForm" .
+# 
+# http://w3id.org/COMON/COMON_000066
+<http://w3id.org/COMON/COMON_000066> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000066> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.obolibrary.org/obo/RO_0002350> .
+<http://w3id.org/COMON/COMON_000066> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an algorithm to an algorithm family of which it is a member."@en .
+<http://w3id.org/COMON/COMON_000066> <http://www.w3.org/2000/01/rdf-schema#label> "isMemberOfAlgorithmFamily" .
+# 
+# http://w3id.org/COMON/COMON_000067
+<http://w3id.org/COMON/COMON_000067> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000067> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an entity to an algorithm with which it is associated or conceptually connected."@en .
+<http://w3id.org/COMON/COMON_000067> <http://www.w3.org/2000/01/rdf-schema#label> "isRelatedToAlgorithm" .
+# 
+# http://w3id.org/COMON/COMON_000068
+<http://w3id.org/COMON/COMON_000068> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000068> <http://www.w3.org/2000/01/rdf-schema#domain> <http://purl.obolibrary.org/obo/IAO_0000593> .
+<http://w3id.org/COMON/COMON_000068> <http://www.w3.org/2000/01/rdf-schema#range> <http://purl.obolibrary.org/obo/IAO_0000025> .
+<http://w3id.org/COMON/COMON_000068> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating a software implementation to the programming language in which it is implemented."@en .
+<http://w3id.org/COMON/COMON_000068> <http://www.w3.org/2000/01/rdf-schema#label> "implementedInLanguage" .
+# 
+# http://w3id.org/COMON/COMON_000078
+<http://w3id.org/COMON/COMON_000078> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000078> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating an entity to another entity that it employs, depends on, or makes use of."@en .
+<http://w3id.org/COMON/COMON_000078> <http://www.w3.org/2000/01/rdf-schema#label> "uses" .
+# 
+# http://w3id.org/COMON/COMON_000081
+<http://w3id.org/COMON/COMON_000081> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000081> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating a CMO experiment, execution, or logger to the log level it has."@en .
+<http://w3id.org/COMON/COMON_000081> <http://www.w3.org/2000/01/rdf-schema#label> "hasLogLevel" .
+# 
+# http://w3id.org/COMON/COMON_000089
+<http://w3id.org/COMON/COMON_000089> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://w3id.org/COMON/COMON_000089> <http://purl.obolibrary.org/obo/IAO_0000115> "An object property relating a CMO experiment execution to the log mode it has, that is, the type of solution set (archive or population) used to compute its performance indicator values. Its counterpart hasLogLevel (COMON_000081) covers the recording frequency." .
+<http://w3id.org/COMON/COMON_000089> <http://www.w3.org/2000/01/rdf-schema#label> "hasLogMode" .
+# 
+# http://www.w3.org/ns/dcat#contactPoint
+<http://www.w3.org/ns/dcat#contactPoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/dcat#contactPoint> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.w3.org/ns/dcat#Dataset> .
+<http://www.w3.org/ns/dcat#contactPoint> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/vcard/ns#Individual> .
+<http://www.w3.org/ns/dcat#contactPoint> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/vcard/ns#Organization> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://w3id.org/COMON/COMON_000028
+<http://w3id.org/COMON/COMON_000028> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000028> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://w3id.org/COMON/COMON_000028> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the minimum value used to normalize an objective or  constraint."@en .
+<http://w3id.org/COMON/COMON_000028> <http://www.w3.org/2000/01/rdf-schema#label> "normalization_min" .
+# 
+# http://w3id.org/COMON/COMON_000029
+<http://w3id.org/COMON/COMON_000029> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000029> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://w3id.org/COMON/COMON_000029> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://w3id.org/COMON/COMON_000029> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the maximum value used to normalize an objective or  constraint."@en .
+<http://w3id.org/COMON/COMON_000029> <http://www.w3.org/2000/01/rdf-schema#label> "normalization_max" .
+# 
+# http://w3id.org/COMON/COMON_000030
+<http://w3id.org/COMON/COMON_000030> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000030> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<http://w3id.org/COMON/COMON_000030> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the relative importance assigned to an objective or  constraint."@en .
+<http://w3id.org/COMON/COMON_000030> <http://www.w3.org/2000/01/rdf-schema#label> "weight" .
+# 
+# http://w3id.org/COMON/COMON_000032
+<http://w3id.org/COMON/COMON_000032> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000032> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that indicates whether gradient information is available for an optimization problem."@en .
+<http://w3id.org/COMON/COMON_000032> <http://www.w3.org/2000/01/rdf-schema#label> "gradientAvailability" .
+# 
+# http://w3id.org/COMON/COMON_000033
+<http://w3id.org/COMON/COMON_000033> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000033> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies how many fidelity levels are available in a multi-fidelity optimization problem."@en .
+<http://w3id.org/COMON/COMON_000033> <http://www.w3.org/2000/01/rdf-schema#label> "numberOfFidelityLevels" .
+# 
+# http://w3id.org/COMON/COMON_000034
+<http://w3id.org/COMON/COMON_000034> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000034> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that indicates whether an optimization problem is affected by stochastic noise."@en .
+<http://w3id.org/COMON/COMON_000034> <http://www.w3.org/2000/01/rdf-schema#label> "noise" .
+# 
+# http://w3id.org/COMON/COMON_000035
+<http://w3id.org/COMON/COMON_000035> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000035> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies an approximation of the Pareto front associated with a problem or solution set."@en .
+<http://w3id.org/COMON/COMON_000035> <http://www.w3.org/2000/01/rdf-schema#label> "paretoFrontApproximation" .
+# 
+# http://w3id.org/COMON/COMON_000036
+<http://w3id.org/COMON/COMON_000036> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000036> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies an approximation of the Pareto set associated with a problem or solution set."@en .
+<http://w3id.org/COMON/COMON_000036> <http://www.w3.org/2000/01/rdf-schema#label> "paretoSetApproximation" .
+# 
+# http://w3id.org/COMON/COMON_000037
+<http://w3id.org/COMON/COMON_000037> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000037> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the nadir point, namely the vector of worst objective values among the Pareto-optimal solutions under consideration."@en .
+<http://w3id.org/COMON/COMON_000037> <http://www.w3.org/2000/01/rdf-schema#label> "nadir" .
+# 
+# http://w3id.org/COMON/COMON_000038
+<http://w3id.org/COMON/COMON_000038> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000038> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the ideal point, namely the vector of best objective values attainable for each objective under consideration."@en .
+<http://w3id.org/COMON/COMON_000038> <http://www.w3.org/2000/01/rdf-schema#label> "ideal" .
+# 
+# http://w3id.org/COMON/COMON_000069
+<http://w3id.org/COMON/COMON_000069> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000069> <http://www.w3.org/2000/01/rdf-schema#domain> <http://w3id.org/COMON/COMON_000002> .
+<http://w3id.org/COMON/COMON_000069> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://w3id.org/COMON/COMON_000069> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the maximum number of solution evaluations allowed during an experiment execution."@en .
+<http://w3id.org/COMON/COMON_000069> <http://www.w3.org/2000/01/rdf-schema#label> "maxNumberOfSolutionEvaluations" .
+# 
+# http://w3id.org/COMON/COMON_000070
+<http://w3id.org/COMON/COMON_000070> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000070> <http://www.w3.org/2000/01/rdf-schema#domain> <http://w3id.org/COMON/COMON_000002> .
+<http://w3id.org/COMON/COMON_000070> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#duration> .
+<http://w3id.org/COMON/COMON_000070> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the maximum execution time allowed for a single run of an experiment."@en .
+<http://w3id.org/COMON/COMON_000070> <http://www.w3.org/2000/01/rdf-schema#label> "maxTimePerRun" .
+# 
+# http://w3id.org/COMON/COMON_000071
+<http://w3id.org/COMON/COMON_000071> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000071> <http://www.w3.org/2000/01/rdf-schema#domain> <http://w3id.org/COMON/COMON_000002> .
+<http://w3id.org/COMON/COMON_000071> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://w3id.org/COMON/COMON_000071> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the model or convention used to quantify computational cost in an experiment execution."@en .
+<http://w3id.org/COMON/COMON_000071> <http://www.w3.org/2000/01/rdf-schema#label> "costModel" .
+# 
+# http://w3id.org/COMON/COMON_000072
+<http://w3id.org/COMON/COMON_000072> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000072> <http://www.w3.org/2000/01/rdf-schema#domain> <http://w3id.org/COMON/COMON_000002> .
+<http://w3id.org/COMON/COMON_000072> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://w3id.org/COMON/COMON_000072> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the condition or set of conditions under which an algorithm execution is terminated."@en .
+<http://w3id.org/COMON/COMON_000072> <http://www.w3.org/2000/01/rdf-schema#label> "stoppingCriteria" .
+# 
+# http://w3id.org/COMON/COMON_000073
+<http://w3id.org/COMON/COMON_000073> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000073> <http://www.w3.org/2000/01/rdf-schema#domain> <http://w3id.org/COMON/COMON_000002> .
+<http://w3id.org/COMON/COMON_000073> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://w3id.org/COMON/COMON_000073> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the parameter values used for the particular algorithm specified in the experiment."@en .
+<http://w3id.org/COMON/COMON_000073> <http://www.w3.org/2000/01/rdf-schema#label> "algorithmParameterSettings" .
+# 
+# http://w3id.org/COMON/COMON_000090
+<http://w3id.org/COMON/COMON_000090> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/COMON/COMON_000090> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://w3id.org/COMON/COMON_000090> <http://purl.obolibrary.org/obo/IAO_0000115> "A data property that specifies the number of candidate solutions in the population used by a population-based CMO algorithm during an execution." .
+<http://w3id.org/COMON/COMON_000090> <http://www.w3.org/2000/01/rdf-schema#label> "populationSize" .
+# 
+# http://w3id.org/ontoopt/has_dimensionality
+<http://w3id.org/ontoopt/has_dimensionality> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# http://w3id.org/ontoopt/has_value
+<http://w3id.org/ontoopt/has_value> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://w3id.org/ontoopt/has_value> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+# 
+# http://w3id.org/ontoopt/number_of_constraints
+<http://w3id.org/ontoopt/number_of_constraints> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# http://w3id.org/ontoopt/number_of_objectives
+<http://w3id.org/ontoopt/number_of_objectives> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# http://www.w3.org/2006/vcard/ns#fn
+<http://www.w3.org/2006/vcard/ns#fn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# http://www.w3.org/ns/dcat#keyword
+<http://www.w3.org/ns/dcat#keyword> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# http://www.w3.org/ns/dcat#version
+<http://www.w3.org/ns/dcat#version> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.w3.org/ns/dcat#version> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topDataProperty> .
+<http://www.w3.org/ns/dcat#version> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+# 
+# http://xmlns.com/foaf/0.1/name
+<http://xmlns.com/foaf/0.1/name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://purl.obofoundry.org/obo/OBI_0000260
+<http://purl.obofoundry.org/obo/OBI_0000260> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://purl.obofoundry.org/obo/OBI_0000260> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/BFO_0000017> .
+<http://purl.obofoundry.org/obo/OBI_0000260> <http://www.w3.org/2000/01/rdf-schema#label> "plan" .
+# 
+# http://purl.obolibrary.org/obo/COB_0000035
+<http://purl.obolibrary.org/obo/COB_0000035> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://purl.obolibrary.org/obo/IAO_0000064
+<http://purl.obolibrary.org/obo/IAO_0000064> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.ontodm.com/OntoDM-core/OntoDM_112569> .
+_:genid1 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000058> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+# 
+# http://purl.org/dc/terms/BibliographicResource
+<http://purl.org/dc/terms/BibliographicResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://w3id.org/COMON/COMON_000001
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000064> .
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid2 .
+_:genid2 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000004> .
+_:genid2 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000058> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid3 .
+_:genid3 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000065> .
+_:genid3 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000066> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid4 .
+_:genid4 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000001> .
+_:genid4 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000067> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000001> <http://purl.obolibrary.org/obo/IAO_0000115> "An algorithm that is designed to solve constrained multi-objective optimization (CMO) problems by simultaneously optimizing two or more conflicting objective functions subject to one or more constraints, producing a set of feasible trade-off solutions that approximate the constrained Pareto front."@en .
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/2000/01/rdf-schema#label> "CMO algorithm"@en .
+<http://w3id.org/COMON/COMON_000001> <http://www.w3.org/2000/01/rdf-schema#seeAlso> "https://w3id.org/BIGOWLAlgorithms/Algorithm"@en .
+# 
+# http://w3id.org/COMON/COMON_000002
+<http://w3id.org/COMON/COMON_000002> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000002> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000104> .
+<http://w3id.org/COMON/COMON_000002> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid5 .
+_:genid5 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000003> .
+_:genid5 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000002> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid6 .
+_:genid6 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000015> .
+_:genid6 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000058> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000002> <http://purl.obolibrary.org/obo/IAO_0000115> "A planned study in which a CMO algorithm is applied to a multi-objective optimization problem under specified conditions in order to assess, compare, or analyze their behavior and performance."@en .
+<http://w3id.org/COMON/COMON_000002> <http://www.w3.org/2000/01/rdf-schema#label> "CMO experiment"@en .
+<http://w3id.org/COMON/COMON_000002> <http://www.w3.org/2000/01/rdf-schema#seeAlso> "https://w3id.org/moody#Experiment"@en .
+# 
+# http://w3id.org/COMON/COMON_000003
+<http://w3id.org/COMON/COMON_000003> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000003> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000104> .
+<http://w3id.org/COMON/COMON_000003> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid7 .
+_:genid7 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000008> .
+_:genid7 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000058> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000003> <http://purl.obolibrary.org/obo/IAO_0000115> "A measure used to quantify some aspect of the performance of a CMO algorithm or of the quality of the solutions it produces when solving constrained multi-objective optimization problems."@en .
+<http://w3id.org/COMON/COMON_000003> <http://www.w3.org/2000/01/rdf-schema#label> "CMO performance indicator"@en .
+<http://w3id.org/COMON/COMON_000003> <http://www.w3.org/2000/01/rdf-schema#seeAlso> "https://w3id.org/moody#QualityIndicator"@en .
+# 
+# http://w3id.org/COMON/COMON_000004
+<http://w3id.org/COMON/COMON_000004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000004> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.ontodm.com/OntoDM-core/OntoDM_112569> .
+<http://w3id.org/COMON/COMON_000004> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid8 .
+_:genid8 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000006> .
+_:genid8 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000054> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000004> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid9 .
+_:genid9 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000001> .
+_:genid9 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000059> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000004> <http://purl.obolibrary.org/obo/IAO_0000115> "A software entity that implements a specific CMO algorithm in a concrete programming language or computational framework."@en .
+<http://w3id.org/COMON/COMON_000004> <http://www.w3.org/2000/01/rdf-schema#label> "CMO algorithm implementation" .
+# 
+# http://w3id.org/COMON/COMON_000006
+<http://w3id.org/COMON/COMON_000006> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000006> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/ontoopt/algorithm_execution> .
+<http://w3id.org/COMON/COMON_000006> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid10 .
+_:genid10 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000011> .
+_:genid10 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000006> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid11 .
+_:genid11 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000012> .
+_:genid11 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000006> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid12 .
+_:genid12 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000004> .
+_:genid12 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000055> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000006> <http://purl.obolibrary.org/obo/IAO_0000115> "A concrete run of a CMO algorithm implementation on a given CMO problem implementation under specified parameter settings and computational conditions."@en .
+<http://w3id.org/COMON/COMON_000006> <http://www.w3.org/2000/01/rdf-schema#label> "CMO algorithm execution" .
+# 
+# http://w3id.org/COMON/COMON_000007
+<http://w3id.org/COMON/COMON_000007> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000007> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.ebi.ac.uk/efo/swo/SWO_0000393> .
+<http://w3id.org/COMON/COMON_000007> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid13 .
+_:genid13 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000008> .
+_:genid13 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000055> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000007> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid14 .
+_:genid14 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000013> .
+_:genid14 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000299> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000007> <http://purl.obolibrary.org/obo/IAO_0000115> "A concrete computation in which a CMO performance indicator implementation is applied to one or more solution sets or execution results in order to produce a performance indicator value."@en .
+<http://w3id.org/COMON/COMON_000007> <http://www.w3.org/2000/01/rdf-schema#label> "CMO performance indicator execution" .
+# 
+# http://w3id.org/COMON/COMON_000008
+<http://w3id.org/COMON/COMON_000008> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000008> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obofoundry.org/obo/OBI_0000260> .
+<http://w3id.org/COMON/COMON_000008> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid15 .
+_:genid15 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000007> .
+_:genid15 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000054> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000008> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid16 .
+_:genid16 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000003> .
+_:genid16 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000059> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000008> <http://purl.obolibrary.org/obo/IAO_0000115> "A software entity that implements a specific CMO performance indicator in a concrete programming language or computational framework."@en .
+<http://w3id.org/COMON/COMON_000008> <http://www.w3.org/2000/01/rdf-schema#label> "CMO performance indicator implementation" .
+# 
+# http://w3id.org/COMON/COMON_000011
+<http://w3id.org/COMON/COMON_000011> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000011> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.ebi.ac.uk/efo/swo/SWO_0000393> .
+<http://w3id.org/COMON/COMON_000011> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid17 .
+_:genid17 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000012> .
+_:genid17 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000011> <http://purl.obolibrary.org/obo/IAO_0000115> "A single iteration, generation, or step within the execution of a CMO algorithm."@en .
+<http://w3id.org/COMON/COMON_000011> <http://www.w3.org/2000/01/rdf-schema#label> "CMO algorithm generation execution" .
+# 
+# http://w3id.org/COMON/COMON_000012
+<http://w3id.org/COMON/COMON_000012> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000012> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.ebi.ac.uk/efo/swo/SWO_0000393> .
+<http://w3id.org/COMON/COMON_000012> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid18 .
+_:genid18 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000007> .
+_:genid18 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000012> <http://purl.obolibrary.org/obo/IAO_0000115> "The act of computing the objective function values and constraint-related values for a candidate solution of a constrained multi-objective optimization problem."@en .
+<http://w3id.org/COMON/COMON_000012> <http://www.w3.org/2000/01/rdf-schema#label> "CMO solution set evaluation" .
+# 
+# http://w3id.org/COMON/COMON_000013
+<http://w3id.org/COMON/COMON_000013> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000013> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000109> .
+<http://w3id.org/COMON/COMON_000013> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid19 .
+_:genid19 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid19 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/ontoopt/has_value> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000013> <http://purl.obolibrary.org/obo/IAO_0000115> "A data item representing the value produced by a CMO performance indicator execution."@en .
+<http://w3id.org/COMON/COMON_000013> <http://www.w3.org/2000/01/rdf-schema#label> "CMO performance indicator datum"@en .
+<http://w3id.org/COMON/COMON_000013> <http://www.w3.org/2000/01/rdf-schema#seeAlso> "https://w3id.org/moody#QualityIndicatorValue"@en .
+# 
+# http://w3id.org/COMON/COMON_000014
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.ebi.ac.uk/efo/swo/SWO_0000393> .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid20 .
+_:genid20 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000006> .
+_:genid20 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid21 .
+_:genid21 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000017> .
+_:genid21 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000293> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid22 .
+_:genid22 <http://www.w3.org/2002/07/owl#someValuesFrom> <https://www.w3.org/ns/dcat#Dataset> .
+_:genid22 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000299> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid23 .
+_:genid23 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000080> .
+_:genid23 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000081> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid24 .
+_:genid24 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000086> .
+_:genid24 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000089> .
+_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000014> <http://purl.obolibrary.org/obo/IAO_0000115> "A concrete enactment of a CMO experiment implementation in which the specified algorithms, problems, indicators, and settings are actually run."@en .
+<http://w3id.org/COMON/COMON_000014> <http://www.w3.org/2000/01/rdf-schema#label> "CMO experiment execution" .
+# 
+# http://w3id.org/COMON/COMON_000015
+<http://w3id.org/COMON/COMON_000015> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000015> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obofoundry.org/obo/OBI_0000260> .
+<http://w3id.org/COMON/COMON_000015> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid25 .
+_:genid25 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000014> .
+_:genid25 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000054> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000015> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid26 .
+_:genid26 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000002> .
+_:genid26 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000059> .
+_:genid26 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000015> <http://purl.obolibrary.org/obo/IAO_0000115> "A software or workflow entity that specifies and operationalizes how a CMO experiment is to be executed."@en .
+<http://w3id.org/COMON/COMON_000015> <http://www.w3.org/2000/01/rdf-schema#label> "CMO experiment implementation" .
+# 
+# http://w3id.org/COMON/COMON_000016
+<http://w3id.org/COMON/COMON_000016> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000016> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000016> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid27 .
+_:genid27 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000026> .
+_:genid27 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid27 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000016> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid28 .
+_:genid28 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000043> .
+_:genid28 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000044> .
+_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000016> <http://purl.obolibrary.org/obo/IAO_0000115> "A problem in which one seeks values for decision variables that optimize one or more objective functions, possibly subject to constraints."@en .
+<http://w3id.org/COMON/COMON_000016> <http://www.w3.org/2000/01/rdf-schema#label> "Optimization problem" .
+# 
+# http://w3id.org/COMON/COMON_000017
+<http://w3id.org/COMON/COMON_000017> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000017> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000016> .
+<http://w3id.org/COMON/COMON_000017> <http://purl.obolibrary.org/obo/IAO_0000115> "An optimization problem that involves two or more objective functions to be optimized simultaneously."@en .
+<http://w3id.org/COMON/COMON_000017> <http://www.w3.org/2000/01/rdf-schema#label> "Multi-objective optimization problem" .
+# 
+# http://w3id.org/COMON/COMON_000018
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000017> .
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid29 .
+_:genid29 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000027> .
+_:genid29 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000051> .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid30 .
+_:genid30 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000077> .
+_:genid30 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000058> .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid31 .
+_:genid31 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000053> .
+_:genid31 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000052> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000018> <http://purl.obolibrary.org/obo/IAO_0000115> "A multi-objective optimization problem that includes one or more constraints restricting the feasible decision space."@en .
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/2000/01/rdf-schema#label> "CMO problem" .
+<http://w3id.org/COMON/COMON_000018> <http://www.w3.org/2000/01/rdf-schema#seeAlso> "https://w3id.org/BIGOWLProblems/Problem"@en .
+# 
+# http://w3id.org/COMON/COMON_000019
+<http://w3id.org/COMON/COMON_000019> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000019> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000022> .
+<http://w3id.org/COMON/COMON_000019> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid32 .
+_:genid32 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000075> .
+_:genid32 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000293> .
+_:genid32 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000019> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that measures solution quality over three separate states: infeasible, feasible but within a region of interest, and feasible within the region of interest."@en .
+<http://w3id.org/COMON/COMON_000019> <http://www.w3.org/2000/01/rdf-schema#label> "ICMOP" .
+# 
+# http://w3id.org/COMON/COMON_000020
+<http://w3id.org/COMON/COMON_000020> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000020> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000024> .
+<http://w3id.org/COMON/COMON_000020> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid33 .
+_:genid33 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000075> .
+_:genid33 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000293> .
+_:genid33 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000020> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that measures the size of the objective-space region dominated by a solution set and bounded by a reference point."@en .
+<http://w3id.org/COMON/COMON_000020> <http://www.w3.org/2000/01/rdf-schema#label> "HV" .
+<http://w3id.org/COMON/COMON_000020> <http://www.w3.org/2000/01/rdf-schema#label> "Hypervolume" .
+# 
+# http://w3id.org/COMON/COMON_000021
+<http://w3id.org/COMON/COMON_000021> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000021> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000024> .
+<http://w3id.org/COMON/COMON_000021> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid34 .
+_:genid34 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000074> .
+_:genid34 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000293> .
+_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000021> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that measures the average distance from points in a reference set to the nearest solution in an approximation set using the IGD+ distance formulation."@en .
+<http://w3id.org/COMON/COMON_000021> <http://www.w3.org/2000/01/rdf-schema#label> "IGD+" .
+# 
+# http://w3id.org/COMON/COMON_000022
+<http://w3id.org/COMON/COMON_000022> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000022> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000003> .
+<http://w3id.org/COMON/COMON_000022> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid35 .
+_:genid35 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000076> .
+_:genid35 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/OBI_0000293> .
+_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000022> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator that captures both objective-space quality and constraint-related aspects of a solution set or algorithm outcome."@en .
+<http://w3id.org/COMON/COMON_000022> <http://www.w3.org/2000/01/rdf-schema#label> "Mixed CMO performance indicator" .
+# 
+# http://w3id.org/COMON/COMON_000023
+<http://w3id.org/COMON/COMON_000023> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000023> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000025> .
+<http://w3id.org/COMON/COMON_000023> <http://purl.obolibrary.org/obo/IAO_0000115> "A measure of the overall amount by which a solution violates the constraints of a constrained optimization problem."@en .
+<http://w3id.org/COMON/COMON_000023> <http://www.w3.org/2000/01/rdf-schema#label> "CV" .
+<http://w3id.org/COMON/COMON_000023> <http://www.w3.org/2000/01/rdf-schema#label> "Total constraint violation" .
+# 
+# http://w3id.org/COMON/COMON_000024
+<http://w3id.org/COMON/COMON_000024> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000024> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000003> .
+<http://w3id.org/COMON/COMON_000024> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization objective."@en .
+<http://w3id.org/COMON/COMON_000024> <http://www.w3.org/2000/01/rdf-schema#label> "Objective-specific CMO performance indicator specification" .
+# 
+# http://w3id.org/COMON/COMON_000025
+<http://w3id.org/COMON/COMON_000025> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000025> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000003> .
+<http://w3id.org/COMON/COMON_000025> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO performance indicator specification that defines how the performance indicator is to be computed for a particular optimization constraint."@en .
+<http://w3id.org/COMON/COMON_000025> <http://www.w3.org/2000/01/rdf-schema#label> "Constraint-specific CMO performance indicator specification" .
+# 
+# http://w3id.org/COMON/COMON_000026
+<http://w3id.org/COMON/COMON_000026> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000026> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000026> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid36 .
+_:genid36 <http://www.w3.org/2002/07/owl#someValuesFrom> _:genid37 .
+_:genid37 <http://www.w3.org/2002/07/owl#withRestrictions> _:genid40 .
+_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid38 .
+_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid39 .
+_:genid39 <http://www.w3.org/2001/XMLSchema#maxInclusive> "1.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid38 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid41 .
+_:genid41 <http://www.w3.org/2001/XMLSchema#minInclusive> "0.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid37 <http://www.w3.org/2002/07/owl#onDatatype> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+_:genid36 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000028> .
+_:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000026> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid42 .
+_:genid42 <http://www.w3.org/2002/07/owl#someValuesFrom> _:genid43 .
+_:genid43 <http://www.w3.org/2002/07/owl#withRestrictions> _:genid46 .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid44 .
+_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid45 .
+_:genid45 <http://www.w3.org/2001/XMLSchema#maxInclusive> "1.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid47 .
+_:genid47 <http://www.w3.org/2001/XMLSchema#minInclusive> "0.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid43 <http://www.w3.org/2002/07/owl#onDatatype> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid43 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+_:genid42 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000029> .
+_:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000026> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid48 .
+_:genid48 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid48 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000030> .
+_:genid48 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000026> <http://purl.obolibrary.org/obo/IAO_0000115> "A function or criterion whose value is to be minimized or maximized in an optimization problem."@en .
+<http://w3id.org/COMON/COMON_000026> <http://www.w3.org/2000/01/rdf-schema#label> "Optimization objective" .
+# 
+# http://w3id.org/COMON/COMON_000027
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid49 .
+_:genid49 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/COMON/COMON_000046> .
+_:genid49 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000054> .
+_:genid49 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid50 .
+_:genid50 <http://www.w3.org/2002/07/owl#someValuesFrom> _:genid51 .
+_:genid51 <http://www.w3.org/2002/07/owl#withRestrictions> _:genid54 .
+_:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid52 .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid53 .
+_:genid53 <http://www.w3.org/2001/XMLSchema#maxInclusive> "1.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid55 .
+_:genid55 <http://www.w3.org/2001/XMLSchema#minInclusive> "0.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid51 <http://www.w3.org/2002/07/owl#onDatatype> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+_:genid50 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000028> .
+_:genid50 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid56 .
+_:genid56 <http://www.w3.org/2002/07/owl#someValuesFrom> _:genid57 .
+_:genid57 <http://www.w3.org/2002/07/owl#withRestrictions> _:genid60 .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid58 .
+_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid59 .
+_:genid59 <http://www.w3.org/2001/XMLSchema#maxInclusive> "1.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid58 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> _:genid61 .
+_:genid61 <http://www.w3.org/2001/XMLSchema#minInclusive> "0.0"^^<http://www.w3.org/2001/XMLSchema#double> .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid57 <http://www.w3.org/2002/07/owl#onDatatype> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid57 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+_:genid56 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000029> .
+_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid62 .
+_:genid62 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2001/XMLSchema#double> .
+_:genid62 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/COMON/COMON_000030> .
+_:genid62 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000027> <http://purl.obolibrary.org/obo/IAO_0000115> "A function-defined condition that candidate solutions of an optimization problem must satisfy in order to be considered feasible."@en .
+<http://w3id.org/COMON/COMON_000027> <http://www.w3.org/2000/01/rdf-schema#label> "Optimization constraint" .
+# 
+# http://w3id.org/COMON/COMON_000039
+<http://w3id.org/COMON/COMON_000039> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000039> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000039> <http://purl.obolibrary.org/obo/IAO_0000115> "A decision variable whose value is to be determined in order to define a candidate solution to an optimization problem."@en .
+<http://w3id.org/COMON/COMON_000039> <http://www.w3.org/2000/01/rdf-schema#label> "Problem variable" .
+# 
+# http://w3id.org/COMON/COMON_000040
+<http://w3id.org/COMON/COMON_000040> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000040> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000039> .
+<http://w3id.org/COMON/COMON_000040> <http://purl.obolibrary.org/obo/IAO_0000115> "A problem variable that can take values from a continuous domain."@en .
+<http://w3id.org/COMON/COMON_000040> <http://www.w3.org/2000/01/rdf-schema#label> "Continuous problem variable" .
+# 
+# http://w3id.org/COMON/COMON_000041
+<http://w3id.org/COMON/COMON_000041> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000041> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000039> .
+<http://w3id.org/COMON/COMON_000041> <http://purl.obolibrary.org/obo/IAO_0000115> "A problem variable whose possible values are discrete but possess a natural ordering."@en .
+<http://w3id.org/COMON/COMON_000041> <http://www.w3.org/2000/01/rdf-schema#label> "Ordered problem variable" .
+# 
+# http://w3id.org/COMON/COMON_000042
+<http://w3id.org/COMON/COMON_000042> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000042> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000039> .
+<http://w3id.org/COMON/COMON_000042> <http://purl.obolibrary.org/obo/IAO_0000115> "A problem variable whose possible values are chosen from a set of categories without an inherent numerical ordering."@en .
+<http://w3id.org/COMON/COMON_000042> <http://www.w3.org/2000/01/rdf-schema#label> "Categorical problem variable" .
+# 
+# http://w3id.org/COMON/COMON_000043
+<http://w3id.org/COMON/COMON_000043> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000043> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000043> <http://purl.obolibrary.org/obo/IAO_0000115> "A collection of optimization problems that share common structural characteristics, generation rules, or intended use."@en .
+<http://w3id.org/COMON/COMON_000043> <http://www.w3.org/2000/01/rdf-schema#label> "Problem family" .
+# 
+# http://w3id.org/COMON/COMON_000046
+<http://w3id.org/COMON/COMON_000046> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000046> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000033> .
+<http://w3id.org/COMON/COMON_000046> <http://purl.obolibrary.org/obo/IAO_0000115> "A class characterizing the mathematical form of an optimization constraint (e.g., equality or inequality)."@en .
+<http://w3id.org/COMON/COMON_000046> <http://www.w3.org/2000/01/rdf-schema#label> "ConstraintForm" .
+# 
+# http://w3id.org/COMON/COMON_000053
+<http://w3id.org/COMON/COMON_000053> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000053> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000053> <http://purl.obolibrary.org/obo/IAO_0000115> "A class representing a collection of optimization problems assembled and maintained as a benchmark set for experimentation, evaluation, or comparison."@en .
+<http://w3id.org/COMON/COMON_000053> <http://www.w3.org/2000/01/rdf-schema#label> "Problem suite" .
+# 
+# http://w3id.org/COMON/COMON_000057
+<http://w3id.org/COMON/COMON_000057> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000057> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000001> .
+<http://w3id.org/COMON/COMON_000057> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO algorithm that maintains and updates a single candidate solution at a time during its search process."@en .
+<http://w3id.org/COMON/COMON_000057> <http://www.w3.org/2000/01/rdf-schema#label> "Single-point CMO algorithm" .
+# 
+# http://w3id.org/COMON/COMON_000058
+<http://w3id.org/COMON/COMON_000058> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000058> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000057> .
+<http://w3id.org/COMON/COMON_000058> <http://purl.obolibrary.org/obo/IAO_0000115> "A single-point CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems."@en .
+<http://w3id.org/COMON/COMON_000058> <http://www.w3.org/2000/01/rdf-schema#label> "Single-point CMO algorithm that solves multiple CSOPs" .
+# 
+# http://w3id.org/COMON/COMON_000059
+<http://w3id.org/COMON/COMON_000059> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000059> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000057> .
+<http://w3id.org/COMON/COMON_000059> <http://purl.obolibrary.org/obo/IAO_0000115> "A single-point CMO algorithm that directly searches on the original constrained multi-objective optimization problem rather than decomposing it into multiple constrained single-objective problems."@en .
+<http://w3id.org/COMON/COMON_000059> <http://www.w3.org/2000/01/rdf-schema#label> "Single-point CMO algorithm that solves the original CMOP" .
+# 
+# http://w3id.org/COMON/COMON_000060
+<http://w3id.org/COMON/COMON_000060> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000060> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000001> .
+<http://w3id.org/COMON/COMON_000060> <http://purl.obolibrary.org/obo/IAO_0000115> "A CMO algorithm that maintains and evolves a population of candidate solutions during its search process."@en .
+<http://w3id.org/COMON/COMON_000060> <http://www.w3.org/2000/01/rdf-schema#label> "Population-based CMO algorithm" .
+# 
+# http://w3id.org/COMON/COMON_000061
+<http://w3id.org/COMON/COMON_000061> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000061> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000060> .
+<http://w3id.org/COMON/COMON_000061> <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that addresses a constrained multi-objective optimization problem by solving multiple constrained single-objective optimization problems."@en .
+<http://w3id.org/COMON/COMON_000061> <http://www.w3.org/2000/01/rdf-schema#label> "Population CMO algorithm that solves multiple CSOPs" .
+# 
+# http://w3id.org/COMON/COMON_000062
+<http://w3id.org/COMON/COMON_000062> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000062> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000060> .
+<http://w3id.org/COMON/COMON_000062> <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that directly searches on the original constrained multi-objective optimization problem."@en .
+<http://w3id.org/COMON/COMON_000062> <http://www.w3.org/2000/01/rdf-schema#label> "Population CMO algorithm that solves the original CMOP" .
+# 
+# http://w3id.org/COMON/COMON_000063
+<http://w3id.org/COMON/COMON_000063> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000063> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000062> .
+<http://w3id.org/COMON/COMON_000063> <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that solves the original constrained multi-objective optimization problem using a sequential search or update strategy."@en .
+<http://w3id.org/COMON/COMON_000063> <http://www.w3.org/2000/01/rdf-schema#label> "Population algorithm that solves the original CMOP sequentially" .
+# 
+# http://w3id.org/COMON/COMON_000064
+<http://w3id.org/COMON/COMON_000064> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000064> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://w3id.org/COMON/COMON_000062> .
+<http://w3id.org/COMON/COMON_000064> <http://purl.obolibrary.org/obo/IAO_0000115> "A population-based CMO algorithm that solves the original constrained multi-objective optimization problem in parallel by dividing the search among multiple subpopulations."@en .
+<http://w3id.org/COMON/COMON_000064> <http://www.w3.org/2000/01/rdf-schema#label> "Population algorithm that solves the original CMOP in parallel (using subpopulations)" .
+# 
+# http://w3id.org/COMON/COMON_000065
+<http://w3id.org/COMON/COMON_000065> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000065> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000030> .
+<http://w3id.org/COMON/COMON_000065> <http://purl.obolibrary.org/obo/IAO_0000115> "A class representing collection of algorithms that share common design principles, operators, or methodological characteristics."@en .
+<http://w3id.org/COMON/COMON_000065> <http://www.w3.org/2000/01/rdf-schema#label> "Algorithm family" .
+# 
+# http://w3id.org/COMON/COMON_000074
+<http://w3id.org/COMON/COMON_000074> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000074> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000027> .
+<http://w3id.org/COMON/COMON_000074> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid63 .
+_:genid63 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+_:genid63 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/ontoopt/has_value> .
+_:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000074> <http://purl.obolibrary.org/obo/IAO_0000115> "A set of solutions, points, or vectors used as a standard of comparison in computing one or more performance indicators."@en .
+<http://w3id.org/COMON/COMON_000074> <http://www.w3.org/2000/01/rdf-schema#label> "Reference set" .
+# 
+# http://w3id.org/COMON/COMON_000075
+<http://w3id.org/COMON/COMON_000075> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000075> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000027> .
+<http://w3id.org/COMON/COMON_000075> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid64 .
+_:genid64 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+_:genid64 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/ontoopt/has_value> .
+_:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000075> <http://purl.obolibrary.org/obo/IAO_0000115> "A point in objective space used as a parameter or bound in the computation of a performance indicator."@en .
+<http://w3id.org/COMON/COMON_000075> <http://www.w3.org/2000/01/rdf-schema#label> "Reference point" .
+# 
+# http://w3id.org/COMON/COMON_000076
+<http://w3id.org/COMON/COMON_000076> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000076> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000027> .
+<http://w3id.org/COMON/COMON_000076> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid65 .
+_:genid65 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.w3.org/2000/01/rdf-schema#Literal> .
+_:genid65 <http://www.w3.org/2002/07/owl#onProperty> <http://w3id.org/ontoopt/has_value> .
+_:genid65 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/COMON/COMON_000076> <http://purl.obolibrary.org/obo/IAO_0000115> "A constant parameter, denoted tau, used in the definition or computation of a the ICMOP performance indicator."@en .
+<http://w3id.org/COMON/COMON_000076> <http://www.w3.org/2000/01/rdf-schema#label> "Tau constant" .
+# 
+# http://w3id.org/COMON/COMON_000077
+<http://w3id.org/COMON/COMON_000077> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000077> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obofoundry.org/obo/OBI_0000260> .
+<http://w3id.org/COMON/COMON_000077> <http://purl.obolibrary.org/obo/IAO_0000115> "A software entity that implements a specific constrained multi-objective optimization problem in a concrete programming language or computational framework."@en .
+<http://w3id.org/COMON/COMON_000077> <http://www.w3.org/2000/01/rdf-schema#label> "CMO problem implementation" .
+# 
+# http://w3id.org/COMON/COMON_000080
+<http://w3id.org/COMON/COMON_000080> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000080> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000033> .
+<http://w3id.org/COMON/COMON_000080> <http://purl.obolibrary.org/obo/IAO_0000115> "A class of levels that characterize the amount or granularity of information recorded during a CMO experiment or execution."@en .
+<http://w3id.org/COMON/COMON_000080> <http://www.w3.org/2000/01/rdf-schema#label> "CMO experiment log level" .
+# 
+# http://w3id.org/COMON/COMON_000086
+<http://w3id.org/COMON/COMON_000086> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/COMON/COMON_000086> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/IAO_0000033> .
+<http://w3id.org/COMON/COMON_000086> <http://purl.obolibrary.org/obo/IAO_0000115> "A class of modes that specify which type of solution set is used to compute performance indicator values during a CMO experiment execution. Two modes are distinguished: an archive of all solutions evaluated so far, and the solutions in the current population." .
+<http://w3id.org/COMON/COMON_000086> <http://www.w3.org/2000/01/rdf-schema#label> "CMO experiment log mode" .
+# 
+# http://w3id.org/ontoopt/algorithm_execution
+<http://w3id.org/ontoopt/algorithm_execution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://w3id.org/ontoopt/algorithm_execution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.ebi.ac.uk/efo/swo/SWO_0000393> .
+<http://w3id.org/ontoopt/algorithm_execution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid66 .
+_:genid66 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://www.ontodm.com/OntoDM-core/OntoDM_112569> .
+_:genid66 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000055> .
+_:genid66 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://w3id.org/ontoopt/algorithm_execution> <http://www.w3.org/2000/01/rdf-schema#label> "algorithm execution"@en .
+# 
+# http://www.ebi.ac.uk/efo/swo/SWO_0000393
+<http://www.ebi.ac.uk/efo/swo/SWO_0000393> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.ebi.ac.uk/efo/swo/SWO_0000393> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obolibrary.org/obo/COB_0000035> .
+<http://www.ebi.ac.uk/efo/swo/SWO_0000393> <http://www.w3.org/2000/01/rdf-schema#label> "information processing"@en .
+# 
+# http://www.ontodm.com/OntoDM-core/OntoDM_112569
+<http://www.ontodm.com/OntoDM-core/OntoDM_112569> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.ontodm.com/OntoDM-core/OntoDM_112569> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.obofoundry.org/obo/OBI_0000260> .
+<http://www.ontodm.com/OntoDM-core/OntoDM_112569> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid67 .
+_:genid67 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://w3id.org/ontoopt/algorithm_execution> .
+_:genid67 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/BFO_0000054> .
+_:genid67 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.ontodm.com/OntoDM-core/OntoDM_112569> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid68 .
+_:genid68 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://purl.obolibrary.org/obo/IAO_0000064> .
+_:genid68 <http://www.w3.org/2002/07/owl#onProperty> <http://purl.obolibrary.org/obo/RO_0000059> .
+_:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://www.ontodm.com/OntoDM-core/OntoDM_112569> <http://www.w3.org/2000/01/rdf-schema#label> "algorithm implementation" .
+# 
+# http://www.w3.org/2006/vcard/ns#Individual
+<http://www.w3.org/2006/vcard/ns#Individual> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/vcard/ns#Individual> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2006/vcard/ns#Kind> .
+# 
+# http://www.w3.org/2006/vcard/ns#Kind
+<http://www.w3.org/2006/vcard/ns#Kind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://www.w3.org/2006/vcard/ns#Organization
+<http://www.w3.org/2006/vcard/ns#Organization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/vcard/ns#Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2006/vcard/ns#Kind> .
+# 
+# http://xmlns.com/foaf/0.1/Agent
+<http://xmlns.com/foaf/0.1/Agent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://xmlns.com/foaf/0.1/Organization
+<http://xmlns.com/foaf/0.1/Organization> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://xmlns.com/foaf/0.1/Organization> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://xmlns.com/foaf/0.1/Agent> .
+# 
+# http://xmlns.com/foaf/0.1/Person
+<http://xmlns.com/foaf/0.1/Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://xmlns.com/foaf/0.1/Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://xmlns.com/foaf/0.1/Agent> .
+# 
+# https://www.w3.org/ns/dcat#Dataset
+<https://www.w3.org/ns/dcat#Dataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://w3id.org/COMON/COMON_000048
+<http://w3id.org/COMON/COMON_000048> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000048> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000046> .
+<http://w3id.org/COMON/COMON_000048> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the ConstraintForm class representing the constraint form in which the constrained expression must equal a specified value."@en .
+<http://w3id.org/COMON/COMON_000048> <http://www.w3.org/2000/01/rdf-schema#label> "equality" .
+# 
+# http://w3id.org/COMON/COMON_000049
+<http://w3id.org/COMON/COMON_000049> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000049> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000046> .
+<http://w3id.org/COMON/COMON_000049> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the ConstraintForm class representing the constraint form in which the constrained expression must be less than, greater than, or bounded relative to a specified value."@en .
+<http://w3id.org/COMON/COMON_000049> <http://www.w3.org/2000/01/rdf-schema#label> "inequality" .
+# 
+# http://w3id.org/COMON/COMON_000082
+<http://w3id.org/COMON/COMON_000082> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000082> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000080> .
+<http://w3id.org/COMON/COMON_000082> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the 'CMO experiment log level' class representing the log level at which information is recorded only at the final stage or outcome of an execution."@en .
+<http://w3id.org/COMON/COMON_000082> <http://www.w3.org/2000/01/rdf-schema#label> "final" .
+# 
+# http://w3id.org/COMON/COMON_000083
+<http://w3id.org/COMON/COMON_000083> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000083> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000080> .
+<http://w3id.org/COMON/COMON_000083> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the 'CMO experiment log level' class representing the log level at which information is recorded at the end of each generation or iteration group during an execution."@en .
+<http://w3id.org/COMON/COMON_000083> <http://www.w3.org/2000/01/rdf-schema#label> "generation" .
+# 
+# http://w3id.org/COMON/COMON_000084
+<http://w3id.org/COMON/COMON_000084> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000084> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000080> .
+<http://w3id.org/COMON/COMON_000084> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the 'CMO experiment log level' class representing the log level at which information is recorded for each solution evaluation during an execution."@en .
+<http://w3id.org/COMON/COMON_000084> <http://www.w3.org/2000/01/rdf-schema#label> "evaluation" .
+# 
+# http://w3id.org/COMON/COMON_000087
+<http://w3id.org/COMON/COMON_000087> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000087> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000086> .
+<http://w3id.org/COMON/COMON_000087> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the archive, i.e. all solutions evaluated so far during an execution (abbreviated arch in the paper)." .
+<http://w3id.org/COMON/COMON_000087> <http://www.w3.org/2000/01/rdf-schema#label> "archive" .
+# 
+# http://w3id.org/COMON/COMON_000088
+<http://w3id.org/COMON/COMON_000088> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://w3id.org/COMON/COMON_000088> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://w3id.org/COMON/COMON_000086> .
+<http://w3id.org/COMON/COMON_000088> <http://purl.obolibrary.org/obo/IAO_0000115> "An individual of the CMO experiment log mode class representing the log mode in which performance indicators are computed on the current population only, i.e. the solutions in the population at that point in the execution (abbreviated pop in the paper)." .
+<http://w3id.org/COMON/COMON_000088> <http://www.w3.org/2000/01/rdf-schema#label> "population" .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

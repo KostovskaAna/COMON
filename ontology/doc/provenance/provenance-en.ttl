@@ -1,0 +1,12 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix : <> .
+<http://w3id.org/COMON/1.0.0> a prov:Entity;
+	 dc:title "COMON - COnstrained Multi-objective optimization ONtology";
+	 prov:wasAttributedTo :agent0;
+	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
+	 prov:specializationOf <http://w3id.org/COMON/>;
+	 prov:wasGeneratedAt "2025-10-01";
+.
+:agent0 a prov:Agent; foaf:name "Anonymous".

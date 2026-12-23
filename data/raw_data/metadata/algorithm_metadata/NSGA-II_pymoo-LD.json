@@ -1,5 +1,6 @@
 {
   "@context": {
+    "@version": 1.1,
     "owl":  "http://www.w3.org/2002/07/owl#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "xsd":  "http://www.w3.org/2001/XMLSchema#",
@@ -8,21 +9,24 @@
     "dcat": "http://www.w3.org/ns/dcat#",
     "COMON":"http://w3id.org/COMON/",
     "OBO": "http://purl.obolibrary.org/obo/",
+    "RO": {"@id": "http://purl.obolibrary.org/obo/RO_", "@prefix": true},
+    "IAO": {"@id": "http://purl.obolibrary.org/obo/IAO_", "@prefix": true},
+    "BFO": {"@id": "http://purl.obolibrary.org/obo/BFO_", "@prefix": true},
 
 
     "identifier": { "@id": "dc:identifier" },
     "label":      { "@id": "rdfs:label" },
 
-    "is_concretized_as": "OBO:OBI_0000297",
-		"is_about": "OBO:IAO_0000136",
+    "is_concretized_as": "RO:0000058",
+		"is_about": "IAO:0000136",
     "isMemberOfProblemFamily": "COMON:COMON_000066",
     "isRelatedToAlgorithm": "COMON:COMON_000067",
     "implementedInLanguage": "COMON:COMON_000068",
 
 
     "CMOAlgorithmImplementation": "COMON:COMON_000004",
-    "SoftwareLibrary": "OBO:IAO_0000593",
-	  "ProgrammingLanguage": "OBO:IAO_0000025",
+    "SoftwareLibrary": "IAO:0000593",
+	  "ProgrammingLanguage": "IAO:0000025",
     "CMOAlgorithm": "COMON:COMON_000001",
     "AlgorithmType1": "COMON:COMON_000058",
     "AlgorithmType2": "COMON:COMON_000059",
@@ -32,9 +36,9 @@
     "AlgorithmFamily": "COMON:COMON_000065"
   },
     "@graph": [
-      { "@id": "OBO:BFO_0000051",    "@type": "owl:ObjectProperty" },
-      { "@id": "OBO:OBI_0000297",    "@type": "owl:ObjectProperty" },
-      { "@id": "OBO:IAO_0000136",    "@type": "owl:ObjectProperty" },
+      { "@id": "BFO:0000051",    "@type": "owl:ObjectProperty" },
+      { "@id": "RO:0000058",    "@type": "owl:ObjectProperty" },
+      { "@id": "IAO:0000136",    "@type": "owl:ObjectProperty" },
       { "@id": "COMON:COMON_000066",    "@type": "owl:ObjectProperty" },
       { "@id": "COMON:COMON_000067",    "@type": "owl:ObjectProperty" },
       { "@id": "COMON:COMON_000068",    "@type": "owl:ObjectProperty" },
