@@ -70,3 +70,10 @@ COMON/
 **Querying infrastructure (`querying/`)** — The COMON KB is hosted on three SPARQL endpoints and exposed through a REST API for users who do not need to write SPARQL. See [querying/README.md](querying/README.md).
 
 **Use cases (`use_cases/`)** — Two notebooks showcasing the usability of the ontology: Use Case A (Automatic Data Integration) and Use Case B (Comparison of an algorithm across different implementations).
+
+## License
+
+This repository is dual-licensed:
+
+- **Ontology, SHACL shapes, data, and figures** (`ontology/`, `shapes/`, `data/`, `figures/`, `other_resources/`) are licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
+- **Code** (`knowledge_base_scripts/`, `experiments_scripts/`, `use_cases/`, `querying/`, `deprecated/`) is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). See [LICENSE](LICENSE).
