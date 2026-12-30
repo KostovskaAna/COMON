@@ -4,7 +4,7 @@ The COMON KB consists of **3 separate datasets**, each hosted on its own SPARQL 
 
 | Dataset | SPARQL Endpoint | Contents |
 |---------|----------------|----------|
-| COMON | `http://semanticannotations.ijs.si:3030/COMON/sparql` | All metadata (3 problems, 15 algorithms, 47 experiments) and the experiment data of 41 experiments (13 algorithms, 14 implementations) across 3 problem instances |
+| COMON | `http://semanticannotations.ijs.si:3030/COMON/sparql` | All metadata (3 problems, 14 algorithms, 44 experiments) and the experiment data of 38 experiments (12 algorithms, 13 implementations) across 3 problem instances |
 | COMON_DMulti-MADS-PB | `http://semanticannotations.ijs.si:3030/COMON_DMulti-MADS-PB/sparql` | Experiment data for DMulti-MADS-PB on 3 problem instances (3 experiments) |
 | COMON_MO-CMA-ES | `http://semanticannotations.ijs.si:3030/COMON_MO-CMA-ES/sparql` | Experiment data for MO-CMA-ES on 3 problem instances (3 experiments) |
 
@@ -259,7 +259,7 @@ WHERE {
   OPTIONAL { ?indicator rdfs:label ?indicatorLabel . }
 
   OPTIONAL {
-    ?indicator OBO:OBI_0000293 ?input .
+    ?indicator OBO:BFO_0000051 ?input .
     ?input rdf:type ?inputClass .
     ?inputClass rdfs:label ?inputTypeLabel .
     FILTER(?inputClass != owl:NamedIndividual)
@@ -337,7 +337,7 @@ WHERE {
 
 ### Get provenance information for a specific experiment dataset
 
-Replace `"BiCO_COBI2-2_gen-pop_PlatEMO_experiment"` with the label of the experiment you want.
+Replace `"BiCo_COBI2-2_gen-pop_PlatEMO_experiment"` with the label of the experiment you want.
 
 ```sparql
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
@@ -356,7 +356,7 @@ SELECT ?dataset ?version
        (GROUP_CONCAT(DISTINCT ?contactName; SEPARATOR="; ") AS ?contacts)
        ?versionNotes
 WHERE {
-  ?experiment rdfs:label "BiCO_COBI2-2_gen-pop_PlatEMO_experiment" .
+  ?experiment rdfs:label "BiCo_COBI2-2_gen-pop_PlatEMO_experiment" .
 
   ?execution OBO:BFO_0000055 ?implementation .
   ?experiment OBO:RO_0000058 ?implementation .

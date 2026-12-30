@@ -2,7 +2,8 @@
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
     <uri id="Imports Wizard Entry" name="http://purl.obolibrary.org/obo/iao/2020-06-10/iao.owl" uri="external/iao.owl"/>
     <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base="">
-        <uri id="Automatically generated entry, Timestamp=1798024481321" name="http://purl.obolibrary.org/obo/iao.owl" uri="external/iao.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1798024481321" name="http://w3id.org/COMON/" uri="COMON.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1798560139217" name="http://purl.obolibrary.org/obo/iao.owl" uri="external/iao.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1798560139217" name="http://w3id.org/COMON/" uri="COMON.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1798560139217" name="shadowed:http://w3id.org/COMON/" uri="doc/ontology.owl"/>
     </group>
 </catalog>

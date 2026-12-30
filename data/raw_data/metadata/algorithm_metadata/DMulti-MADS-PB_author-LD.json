@@ -55,7 +55,7 @@
           "@type":    "AlgorithmFamily",
           "label": "single-point algorithm family"
         },
-        "isRelatedToAlgorithm": {"@id":      "COMON:RD_algorithm"}
+        "isRelatedToAlgorithm": {"@id":      "COMON:RS_algorithm"}
       },
       {
         "@id":      "COMON:author",

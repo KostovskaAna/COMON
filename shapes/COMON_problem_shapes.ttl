@@ -358,30 +358,30 @@ COMON:ICMOPShape
         sh:message "ICMOP must have exactly one is_concretized_as linking to a CMOPerformanceIndicatorImplementation." ;
     ] ;
 
-    # --- has-specified-input: exactly 2 total (TauConstant + ReferencePoint) ---
+    # --- hasPart: exactly 2 total (TauConstant + ReferencePoint) ---
    sh:property [
-       sh:path OBO:OBI_0000293 ;
+       sh:path BFO:0000051 ;
        sh:minCount 2 ;
        sh:maxCount 2 ;
-       sh:message "ICMOP must have exactly 2 has-specified-input values (one TauConstant and one ReferencePoint)." ;
+       sh:message "ICMOP must have exactly 2 hasPart values (one TauConstant and one ReferencePoint)." ;
    ] ;
 
-   # --- has-specified-input: TauConstant (Mandatory, exactly 1) ---
+   # --- hasPart: TauConstant (Mandatory, exactly 1) ---
    sh:property [
-       sh:path OBO:OBI_0000293 ;
+       sh:path BFO:0000051 ;
        sh:qualifiedValueShape [ sh:class COMON:COMON_000076 ] ;
        sh:qualifiedMinCount 1 ;
        sh:qualifiedMaxCount 1 ;
-       sh:message "ICMOP must have exactly one TauConstant as has-specified-input." ;
+       sh:message "ICMOP must have exactly one TauConstant as hasPart." ;
    ] ;
 
-   # --- has-specified-input: ReferencePoint (Mandatory, exactly 1) ---
+   # --- hasPart: ReferencePoint (Mandatory, exactly 1) ---
    sh:property [
-       sh:path OBO:OBI_0000293 ;
+       sh:path BFO:0000051 ;
        sh:qualifiedValueShape [ sh:class COMON:COMON_000075 ] ;
        sh:qualifiedMinCount 1 ;
        sh:qualifiedMaxCount 1 ;
-       sh:message "ICMOP must have exactly one ReferencePoint as has-specified-input." ;
+       sh:message "ICMOP must have exactly one ReferencePoint as hasPart." ;
    ] .
 
 
@@ -411,13 +411,13 @@ COMON:HypervolumeShape
         sh:message "Hypervolume must have exactly one is_concretized_as linking to a CMOPerformanceIndicatorImplementation." ;
     ] ;
 
-    # --- has-specified-input: ReferencePoint (Mandatory, exactly 1) ---
+    # --- hasPart: ReferencePoint (Mandatory, exactly 1) ---
     sh:property [
-        sh:path OBO:OBI_0000293 ;
+        sh:path BFO:0000051 ;
         sh:qualifiedValueShape [ sh:class COMON:COMON_000075 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
-        sh:message "Hypervolume must have exactly one ReferencePoint as has-specified-input." ;
+        sh:message "Hypervolume must have exactly one ReferencePoint as hasPart." ;
     ] .
 
 
@@ -447,13 +447,13 @@ COMON:IGDPlusShape
         sh:message "IGD+ must have exactly one is_concretized_as linking to a CMOPerformanceIndicatorImplementation." ;
     ] ;
 
-    # --- has-specified-input: ReferenceSet (Mandatory, exactly 1) ---
+    # --- hasPart: ReferenceSet (Mandatory, exactly 1) ---
     sh:property [
-        sh:path OBO:OBI_0000293 ;
+        sh:path BFO:0000051 ;
         sh:qualifiedValueShape [ sh:class COMON:COMON_000074 ] ;
         sh:qualifiedMinCount 1 ;
         sh:qualifiedMaxCount 1 ;
-        sh:message "IGD+ must have exactly one ReferenceSet as has-specified-input." ;
+        sh:message "IGD+ must have exactly one ReferenceSet as hasPart." ;
     ] .
 
 

@@ -56,7 +56,7 @@
           "@type":    "AlgorithmFamily",
           "label": "coevolution algorithm family"
         },
-        "isRelatedToAlgorithm": {"@id":      "COMON:BiCO_algorithm"}
+        "isRelatedToAlgorithm": {"@id":      "COMON:BiCo_algorithm"}
       },
       {
         "@id":      "COMON:PlatEMO",

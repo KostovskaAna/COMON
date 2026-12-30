@@ -47,10 +47,12 @@
             "@type": "xsd:integer"
         },
         "has-specified-output": "OBO:OBI_0000299",
-        "has-specified-input": "OBO:OBI_0000293",
+        "hasPart": "BFO:0000051",
         "is_concretized_as": "RO:0000058",
         "realizes": "BFO:0000055",
         "uses": "COMON:COMON_000078",
+        "implementedInLanguage": "COMON:COMON_000068",
+        "ProgrammingLanguage": "IAO:0000025",
         "hasLogLevel": "COMON:COMON_000081",
         "hasLogMode": "COMON:COMON_000089"
     },
@@ -90,7 +92,7 @@
             "@type": "owl:ObjectProperty"
         },
         {
-            "@id": "OBO:OBI_0000293",
+            "@id": "BFO:0000051",
             "@type": "owl:ObjectProperty"
         },
         {
@@ -118,20 +120,20 @@
             "@type": "owl:ObjectProperty"
         },
         {
-            "@id": "COMON:BiCO_CRE31_gen-pop_PlatEMO_experiment",
+            "@id": "COMON:BiCo_CRE31_gen-pop_PlatEMO_experiment",
             "@type": "CMO_experiment",
-            "label": "BiCO_CRE31_gen-pop_PlatEMO_experiment",
+            "label": "BiCo_CRE31_gen-pop_PlatEMO_experiment",
             "maxNumberOfSolutionEvaluations": 70000,
             "costModel": "uniform",
             "populationSize": 100,
             "algorithmParameterSettings": "defaults=PlatEMO population_size=100",
             "stoppingCriteria": "max evaluations reached",
             "is_concretized_as": {
-                "@id": "COMON:BiCO_CRE31_gen-pop_PlatEMO_experiment_implementation"
+                "@id": "COMON:BiCo_CRE31_gen-pop_PlatEMO_experiment_implementation"
             },
-            "has-specified-input": [
+            "hasPart": [
                 {
-                    "@id": "COMON:BiCO_algorithm"
+                    "@id": "COMON:BiCo_algorithm"
                 },
                 {
                     "@id": "COMON:CRE31"
@@ -151,15 +153,15 @@
             ]
         },
         {
-            "@id": "COMON:BiCO_CRE31_gen-pop_PlatEMO_experiment_implementation",
+            "@id": "COMON:BiCo_CRE31_gen-pop_PlatEMO_experiment_implementation",
             "@type": "CMO_experiment_implementation",
-            "label": "BiCO_CRE31_gen-pop_PlatEMO_experiment_implementation",
+            "label": "BiCo_CRE31_gen-pop_PlatEMO_experiment_implementation",
             "uses": [
                 {
                     "@id": "COMON:CRE31_cre_problem_implementation"
                 },
                 {
-                    "@id": "COMON:BiCO_PlatEMO_algorithm_implementation"
+                    "@id": "COMON:BiCo_PlatEMO_algorithm_implementation"
                 },
                 {
                     "@id": "COMON:CRE31_ICMOP_implementation"
@@ -180,9 +182,9 @@
             }
         },
         {
-            "@id": "COMON:BiCO_CRE31_gen-pop_PlatEMO_experiment_execution",
+            "@id": "COMON:BiCo_CRE31_gen-pop_PlatEMO_experiment_execution",
             "@type": "CMO_experiment_execution",
-            "label": "BiCO_CRE31_gen-pop_PlatEMO_experiment_execution",
+            "label": "BiCo_CRE31_gen-pop_PlatEMO_experiment_execution",
             "hasLogLevel": {
                 "@id": "COMON:COMON_000083"
             },
@@ -190,12 +192,12 @@
                 "@id": "COMON:COMON_000088"
             },
             "realizes": {
-                "@id": "COMON:BiCO_CRE31_gen-pop_PlatEMO_experiment_implementation"
+                "@id": "COMON:BiCo_CRE31_gen-pop_PlatEMO_experiment_implementation"
             },
             "has-specified-output": {
-                "@id": "COMON:BiCO_CRE31_gen-pop_PlatEMO_dataset",
+                "@id": "COMON:BiCo_CRE31_gen-pop_PlatEMO_dataset",
                 "@type": "dcat:Dataset",
-                "label": "BiCO_CRE31_gen-pop_PlatEMO_dataset",
+                "label": "BiCo_CRE31_gen-pop_PlatEMO_dataset",
                 "dcat:version": "v1.0",
                 "dcat:keyword": [
                     "multiobjective",

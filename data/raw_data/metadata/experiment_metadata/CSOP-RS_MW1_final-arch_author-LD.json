@@ -47,10 +47,12 @@
             "@type": "xsd:string"
         },
         "has-specified-output": "OBO:OBI_0000299",
-        "has-specified-input": "OBO:OBI_0000293",
+        "hasPart": "BFO:0000051",
         "is_concretized_as": "RO:0000058",
         "realizes": "BFO:0000055",
         "uses": "COMON:COMON_000078",
+        "implementedInLanguage": "COMON:COMON_000068",
+        "ProgrammingLanguage": "IAO:0000025",
         "hasLogLevel": "COMON:COMON_000081",
         "hasLogMode": "COMON:COMON_000089"
     },
@@ -92,7 +94,7 @@
             "@type": "owl:ObjectProperty"
         },
         {
-            "@id": "OBO:OBI_0000293",
+            "@id": "BFO:0000051",
             "@type": "owl:ObjectProperty"
         },
         {
@@ -130,7 +132,7 @@
             "is_concretized_as": {
                 "@id": "COMON:CSOP-RS_MW1_final-arch_author_experiment_implementation"
             },
-            "has-specified-input": [
+            "hasPart": [
                 {
                     "@id": "COMON:CSOP-RS_algorithm"
                 },

@@ -24,7 +24,6 @@
     "is_concretized_as":       "RO:0000058",
     "is_about": "IAO:0000136",
     "implementedInLanguage": "COMON:COMON_000068",
-    "has-specified-input": "OBO:OBI_0000293",
 
     "normalization_min":         { "@id": "COMON:COMON_000028", "@type": "xsd:double" },
     "normalization_max":         { "@id": "COMON:COMON_000029", "@type": "xsd:double" },
@@ -66,7 +65,6 @@
     { "@id": "COMON:COMON_000054", "@type": "owl:ObjectProperty" },
     { "@id": "COMON:COMON_000068", "@type": "owl:ObjectProperty" },
     { "@id": "RO:0000058",    "@type": "owl:ObjectProperty" },
-    { "@id": "OBO:OBI_0000293",    "@type": "owl:ObjectProperty" },
     { "@id": "IAO:0000136",    "@type": "owl:ObjectProperty" },
     { "@id": "COMON:COMON_000068", "@type": "owl:ObjectProperty" },
     { "@id": "COMON:COMON_000028",           "@type": "owl:DatatypeProperty" },
@@ -91,7 +89,6 @@
       "gradientAvailablity":     false,
       "numberOfFidelityLevels":    1,
       "noise":                     false,
-      "paretoFrontApproximation":  "https://github.com/KostovskaAna/COMON/blob/main/data/raw_data/metadata/pareto_fronts/MW1.pf",
       "nadir":                     "[1.0, 1.0]",
       "ideal":                     "[0.0, 0.15]",
       "OPTION:number_of_objectives": 2,
@@ -319,7 +316,7 @@
     {
       "@id": "COMON:MW1_ICMOP",
       "@type": "ICMOP",
-      "has-specified-input": [
+      "hasPart": [
         { "@id": "COMON:MW1_tau_constant"},
         { "@id": "COMON:MW1_reference_point"}
       ],
@@ -336,14 +333,14 @@
       "@id": "COMON:MW1_Hypervolume",
       "@type": "Hypervolume",
       "is_about": { "@id": "COMON:MW1"},
-      "has-specified-input": { "@id": "COMON:MW1_reference_point"},
+      "hasPart": { "@id": "COMON:MW1_reference_point"},
       "is_concretized_as": { "@id": "COMON:MW1_Hypervolume_implementation"}
     },
     {
       "@id": "COMON:MW1_IGDPlus",
       "@type": "IGD+",
       "is_about": { "@id": "COMON:MW1"},
-      "has-specified-input": { "@id": "COMON:MW1_reference_set"},
+      "hasPart": { "@id": "COMON:MW1_reference_set"},
       "is_concretized_as": { "@id": "COMON:MW1_IGDPlus_implementation"}
     },
     {

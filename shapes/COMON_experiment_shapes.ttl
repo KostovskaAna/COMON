@@ -78,11 +78,11 @@ COMON:CMOExperimentShape
         sh:message "A CMO_experiment must have exactly one is_concretized_as linking to a CMO_experiment_implementation." ;
     ] ;
 
-    # --- has-specified-input (Mandatory, at least 3) ---
+    # --- hasPart (Mandatory, at least 3) ---
     sh:property [
-        sh:path OBO:OBI_0000293 ;
+        sh:path BFO:0000051 ;
         sh:minCount 3 ;
-        sh:message "A CMO_experiment must have at least three has-specified-input." ;
+        sh:message "A CMO_experiment must have at least three hasPart." ;
     ] .
 
 

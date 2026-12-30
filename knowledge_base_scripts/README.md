@@ -48,8 +48,8 @@ Each CSV is matched to its experiment metadata file `<csv_basename>-LD.json` in 
 Expected CSV header: `eval,gen,hv,igd+,icmop,cv,run`. For each row:
 
 - one **CMO algorithm execution** per run (`has part` of the experiment execution, `realizes` the algorithm implementation);
-- if `gen` is present, one **CMO algorithm iteration execution** per run and generation, with the **CMO solution set evaluation** as its part;
-- if `gen` is empty (evaluation-based logging), no iteration execution is created and the solution set evaluation is linked directly to the algorithm execution (`CMO algorithm execution has part CMO solution set evaluation`);
+- if `gen` is present, one **CMO algorithm generation execution** per run and generation, with the **CMO solution set evaluation** as its part;
+- if `gen` is empty (evaluation-based logging), no generation execution is created and the solution set evaluation is linked directly to the algorithm execution (`CMO algorithm execution has part CMO solution set evaluation`);
 - one **performance indicator execution** and **datum** for each non-empty indicator value (HV, IGD+, ICMOP, CV), realizing the corresponding implementation.
 
 Large graphs are split into multiple parts at a configurable triple threshold (default 5 000 000) before serialisation.

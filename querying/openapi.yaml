@@ -30,9 +30,9 @@ info:
 
     ## What data is available?
 
-    The COMON KB covers **3 benchmark problems** (COBI2-2, CRE31, MW1), **15 algorithms**
-    with **16 algorithm implementations** across platforms including PlatEMO, pymoo, jMetal,
-    jMetalPy, pycma, pymoode, SciPy, and custom author implementations, and **47 experiments**.
+    The COMON KB covers **3 benchmark problems** (COBI2-2, CRE31, MW1), **14 algorithms**
+    with **15 algorithm implementations** across platforms including PlatEMO, pymoo, jMetal,
+    jMetalPy, pycma, pymoode, SciPy, and custom author implementations, and **44 experiments**.
     For each experiment you can retrieve problem structure, algorithm metadata, and
     per-run performance indicator values
     (HV, IGD+, CV, ICMOP).
@@ -40,7 +40,7 @@ info:
     ## Dataset structure
 
     The data is split across three datasets hosted on separate SPARQL endpoints.
-    All metadata (problems, algorithms, experiments) as well as the experiment data of 41 experiments lives in the main **COMON** dataset.
+    All metadata (problems, algorithms, experiments) as well as the experiment data of 38 experiments lives in the main **COMON** dataset.
     Experiment data for DMulti-MADS-PB and MO-CMA-ES is stored in separate datasets, **COMON_DMulti-MADS-PB** and **COMON_MO-CMA-ES**, respectively.
     The `/comon_experiment_data` endpoint queries all three datasets automatically and merges the results.
 
@@ -344,7 +344,7 @@ paths:
 
         **Example request:**
         ```
-        GET http://semanticannotations.ijs.si:8080/comon_experiment_provenance?experiment=BiCO_COBI2-2_gen-pop_PlatEMO_experiment
+        GET http://semanticannotations.ijs.si:8080/comon_experiment_provenance?experiment=BiCo_COBI2-2_gen-pop_PlatEMO_experiment
         ```
       parameters:
         - name: experiment
@@ -353,7 +353,7 @@ paths:
           description: Label of the experiment
           schema:
             type: string
-          example: "BiCO_COBI2-2_gen-pop_PlatEMO_experiment"
+          example: "BiCo_COBI2-2_gen-pop_PlatEMO_experiment"
       responses:
         "200":
           description: Provenance information
@@ -585,7 +585,7 @@ components:
       type: object
       properties:
         experiment: { type: string, description: "Full IRI of the experiment individual" }
-        label:      { type: string, description: "Human-readable label, e.g. BiCO_COBI2-2_gen-pop_PlatEMO_experiment" }
+        label:      { type: string, description: "Human-readable label, e.g. BiCo_COBI2-2_gen-pop_PlatEMO_experiment" }
 
     Provenance:
       type: object

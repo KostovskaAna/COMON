@@ -25,13 +25,12 @@ COMON:CMOAlgorithmShape
         sh:message "A CMOAlgorithm must have exactly one rdfs:label of type xsd:string." ;
     ] ;
 
-    # --- is_concretized_as (Mandatory, exactly 1, CMOAlgorithmImplementation) ---
+    # --- is_concretized_as (Mandatory, at least 1, CMOAlgorithmImplementation) ---
     sh:property [
         sh:path RO:0000058 ;
         sh:class COMON:COMON_000004 ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "A CMOAlgorithm must have exactly one is_concretized_as linking to a CMOAlgorithmImplementation." ;
+        sh:message "A CMOAlgorithm must have at least one is_concretized_as linking to a CMOAlgorithmImplementation." ;
     ] ;
 
     # --- isMemberOfAlgorithmFamily (Optional, if present must link to AlgorithmFamily) ---
@@ -140,11 +139,16 @@ COMON:SoftwareLibraryShape
         sh:message "SoftwareLibrary rdfs:label must be of type xsd:string." ;
     ] ;
 
-    # --- is_about (Optional, if present must link to CMOAlgorithmImplementation, at most 1) ---
+    # --- is_about (Optional, if present must link to a CMO implementation) ---
     sh:property [
         sh:path IAO:0000136 ;
-        sh:class COMON:COMON_000004 ;
-        sh:message "SoftwareLibrary is_about must link to a CMOAlgorithmImplementation." ;
+        sh:or (
+            [ sh:class COMON:COMON_000004 ]   # CMOAlgorithmImplementation
+            [ sh:class COMON:COMON_000077 ]   # CMOProblemImplementation
+            [ sh:class COMON:COMON_000008 ]   # CMOPerformanceIndicatorImplementation
+            [ sh:class COMON:COMON_000015 ]   # CMOExperimentImplementation
+        ) ;
+        sh:message "SoftwareLibrary is_about must link to a CMO algorithm, problem, performance indicator or experiment implementation." ;
     ] ;
 
     # --- implementedInLanguage (Optional, if present must link to ProgrammingLanguage, at most 1) ---
